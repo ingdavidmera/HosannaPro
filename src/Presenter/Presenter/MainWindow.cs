@@ -1,0 +1,2444 @@
+﻿/*
+ *   PraiseBase Presenter
+ *   The open source lyrics and image projection software for churches
+ *
+ *   http://praisebase.org
+ *
+ *   This program is free software; you can redistribute it and/or
+ *   modify it under the terms of the GNU General Public License
+ *   as published by the Free Software Foundation; either version 2
+ *   of the License, or (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU General Public License for more details.
+ *
+ *   You should have received a copy of the GNU General Public License
+ *   along with this program; if not, write to the Free Software
+ *   Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ *
+ */
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Presentador.Controls;
+using Presentador.Editor;
+using Presentador.Forms;
+using Presentador.Importer;
+using Presentador.Manager;
+using Presentador.Model;
+using Presentador.Model.Bible;
+using Presentador.Model.Song;
+using Presentador.Persistence;
+using Presentador.Setlists;
+using Presentador.Projection;
+using Presentador.Properties;
+using Presentador.Util;
+using Timer = System.Windows.Forms.Timer;
+using System.ComponentModel;
+
+namespace Presentador
+{
+    /// <summary>
+    /// The main window class provides the central
+    /// gui of this software, including the songlist,
+    /// setlist, imagelist and the diashow interface.
+    /// </summary>
+    public partial class MainWindow : Form
+    {
+
+        private static Serilog.ILogger log => Serilog.Log.ForContext(typeof(MainWindow));
+
+        private Timer _diaTimer;
+        private List<String> _imageSearchResults;
+
+        private bool _linkLayers = true;
+
+        private SongEditor _songEditor;
+
+        private readonly ISongFiles _songFiles;
+        private readonly ISetlistStore _setlistStore;
+        private readonly IUserSettingsStore _settingsStore;
+        private readonly SetlistSession _setlist;
+
+        private readonly string _originalFormTitle;
+
+        private readonly SongManager _songManager;
+
+        private readonly ImageManager _imgManager;
+
+        private readonly BibleManager _bibleManager;
+
+        public MainWindow(SongManager songManager, ImageManager imgManager, BibleManager bibleManager,
+            ISongFiles songFiles, ISetlistStore setlistStore, string setlistFile, IUserSettingsStore settingsStore = null)
+        {
+            _songManager = songManager;
+            _imgManager = imgManager;
+            _bibleManager = bibleManager;
+
+            _songFiles = songFiles;
+            _setlistStore = setlistStore;
+            _settingsStore = settingsStore;
+            _setlist = new SetlistSession(setlistStore);
+
+            InitializeComponent();
+            _originalFormTitle = Text;
+            InitializeAppearance();
+            ConfigureMaintenanceMenu();
+            RefreshSetlist();
+
+            Size = Settings.Default.MainWindowSize;
+
+            // Load setlist file if specified
+            LoadSetListIfExists(setlistFile);
+
+            songDetailElement.ImageManager = imgManager;
+
+            songDetailElement.AvailableSongCaption = Settings.Default.SongParts;
+        }
+
+        /// <summary>
+        /// Initializes some basic form stuff
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            ProjectionManager.Instance.MonitorScreens(this);
+
+            var newThread = new Thread(DoUpdateCheck) { Name = "UpdateChecker" };
+            newThread.Start();
+
+            LoadBiblesInBackground();
+
+            WindowState = Settings.Default.ViewerWindowState;
+            //Text += " " + Assembly.GetExecutingAssembly().GetName().Version;
+
+            if (Settings.Default.LayerContentSplitterPosition > 0)
+            {
+                var split = splitContainerLayerContent;
+                var length = split.Orientation == Orientation.Horizontal ? split.ClientSize.Height : split.ClientSize.Width;
+                var max = length - split.Panel2MinSize - split.SplitterWidth;
+                if (max >= split.Panel1MinSize)
+                    split.SplitterDistance = Math.Clamp(Settings.Default.LayerContentSplitterPosition, split.Panel1MinSize, max);
+            }
+            splitContainerLayerContent.Panel1Collapsed = !Settings.Default.MainWindowForegroundSectionShown;
+            splitContainerLayerContent.Panel2Collapsed = !Settings.Default.MainWindowBackgroundSectionShown;
+
+            tabControl1.SelectedTab = tabPage3;
+            LoadSongList();
+
+            ImageTreeViewInit();
+
+            trackBarFadeTime.Value = Settings.Default.ProjectionFadeTime / 500;
+            labelFadeTime.Text = (trackBarFadeTime.Value * 0.5) + @" s";
+
+            trackBarFadeTimeLayer1.Value = Settings.Default.ProjectionFadeTimeLayer1 / 500;
+            labelFadeTimeLayer1.Text = (trackBarFadeTimeLayer1.Value * 0.5) + @" s";
+
+            _linkLayers = Settings.Default.LinkLayers;
+            SetLinkLayerUi();
+
+            if (Settings.Default.SongSearchMode == SongSearchMode.Title)
+            {
+                titelToolStripMenuItem.Checked = true;
+                titelUndTextToolStripMenuItem.Checked = false;
+            }
+            else
+            {
+                titelToolStripMenuItem.Checked = false;
+                titelUndTextToolStripMenuItem.Checked = true;
+            }
+
+
+            UpdatePresenterSongViewModeButtons(Settings.Default.PresenterSongViewMode);
+
+            ProjectionManager.Instance.ProjectionChanged += Instance_ProjectionChanged;
+
+            listViewBibleVerses.AutoResizeColumn(0, ColumnHeaderAutoResizeStyle.HeaderSize);
+
+            checkBoxBibleAutoShowVerse.Checked = Settings.Default.AutoShowBibleVerse;
+
+            comboBoxWebVideoService.DataSource = Enum.GetValues(typeof(WebVideoService));
+
+            ToggleChromaKeying(Settings.Default.ChromaKeyingEnabled);
+        }
+
+        #region SongEditor
+
+        private SongEditor GetSongEditor()
+        {
+            if (_songEditor == null || _songEditor.IsDisposed)
+            {
+                _songEditor = CreateSongEditorInstance();
+            }
+            return _songEditor;
+        }
+
+        private SongEditor CreateSongEditorInstance()
+        {
+            var se = new SongEditor(Settings.Default, _imgManager, _songFiles, null);
+            se.SongSaved += SongEditorWndOnSongSaved;
+            se.DataDirChanged += se_DataDirChanged;
+            return se;
+        }
+
+        private void SongEditorWndOnSongSaved(object sender, SongSavedEventArgs songSavedEventArgs)
+        {
+            UpdateSongListItem(songSavedEventArgs.FileName);
+        }
+
+        private void UpdateSongListItem(string filename)
+        {
+            var relativePath = Path.GetRelativePath(_songManager.SongDirPath, filename);
+            if (Path.IsPathRooted(relativePath) || relativePath == ".." ||
+                relativePath.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                return;
+
+            var item = _songManager.GetSongItemByPath(filename);
+            if (item != null)
+            {
+                _songManager.ReloadSongItem(item);
+                if (_songManager.CurrentSong == item)
+                {
+                    ShowCurrentSongDetails();
+                }
+            }
+            else
+            {
+                _songManager.Reload();
+            }
+            SearchSongs(songSearchTextBox.Text);
+            RelinkSetlistSongs();
+        }
+
+        void se_DataDirChanged(object sender, EventArgs e)
+        {
+            UpdateDataDir();
+        }
+
+        private void ShowAndFocusSongEditor()
+        {
+            var se = GetSongEditor();
+            se.Show();
+            se.Focus();
+        }
+
+        private void ShowAndBringSongEditorToFront()
+        {
+            var se = GetSongEditor();
+            se.Show();
+            se.BringToFront();
+        }
+
+        private void OpenSongInSongEditor(Song song)
+        {
+            ShowAndBringSongEditorToFront();
+            var se = GetSongEditor();
+            se.OpenNewSongObject(song);
+        }
+
+        #endregion
+
+        #region UpdateCheck
+
+        /// <summary>
+        /// Checks if there is an update available. If yes, shows an info message
+        /// </summary>
+        void DoUpdateCheck()
+        {
+            UpdateChecker uc = new UpdateChecker();
+            UpdateInformation ui = uc.GetNewVersion(Settings.Default.UpdateCheckUrl);
+            if (ui.UpdateAvailable)
+            {
+                // Return if user already has hidden notifications about this update
+                if (Settings.Default.HideUpdateVersion != String.Empty)
+                {
+                    Version hideVer = new Version(Settings.Default.HideUpdateVersion);
+                    if (hideVer == ui.OnlineVersion)
+                    {
+                        return;
+                    }
+                }
+
+                // ask the user if he would like to download the new version
+                UpdateCheckDialog ucdlg = new UpdateCheckDialog(ui);
+                if (ucdlg.ShowDialog() == DialogResult.Yes)
+                {
+                    // navigate the default web browser to our app
+                    // homepage (the url comes from the xml content)
+                    WindowsShell.Open(ui.DownloadUrl);
+                }
+                else
+                {
+                    if (ucdlg.HideNotification)
+                    {
+                        Settings.Default.HideUpdateVersion = ui.OnlineVersion.ToString();
+                        Settings.Default.Save();
+                    }
+                }
+            }
+        }
+
+        #endregion
+
+        void Instance_ProjectionChanged(object sender, ProjectionManager.ProjectionChangedEventArgs e)
+        {
+            var previous = pictureBoxbeamerPreview.Image;
+            pictureBoxbeamerPreview.Image = e.Image;
+            previous?.Dispose();
+        }
+
+        private void beendenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void infoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var ab = new AboutDialog(Settings.Default.UpdateCheckUrl, Settings.Default.AuthorInfo);
+            ab.ShowDialog(this);
+        }
+
+        private void songSearchBox_TextChanged(object sender, EventArgs e)
+        {
+            SearchSongs(songSearchTextBox.Text);
+        }
+
+        /**
+         * Load Songs
+         */
+
+        private void LoadSongList()
+        {
+            SearchSongs(null);
+        }
+
+        private void SearchSongs(string needle)
+        {
+            listViewSongs.BeginUpdate();
+            listViewSongs.SuspendLayout();
+            listViewSongs.Items.Clear();
+
+            var lviList = new List<ListViewItem>();
+
+            // Fill list of songs
+            int cnt = 0;
+            if (!string.IsNullOrEmpty(needle))
+            {
+                // Search matching songs
+                foreach (var elem in _songManager.GetSearchResults(needle, Settings.Default.SongSearchMode))
+                {
+                    var lvi = new ListViewItem(elem.Value.Song.Title)
+                    {
+                        Tag = elem.Key
+                    };
+                    lviList.Add(lvi);
+                    cnt++;
+                }
+            }
+            else
+            {
+                // Load all songs
+                foreach (var elem in _songManager.SongList)
+                {
+                    var lvi = new ListViewItem(elem.Value.Song.Title)
+                    {
+                        Tag = elem.Key
+                    };
+                    lviList.Add(lvi);
+                    cnt++;
+                }
+            }
+            listViewSongs.Items.AddRange(lviList.ToArray());
+
+            // If only one song remains, set this as current song
+            if (cnt == 1)
+                listViewSongs.Items[0].Selected = true;
+
+            listViewSongs.Columns[0].Width = -2;
+            listViewSongs.ResumeLayout();
+            listViewSongs.EndUpdate();
+            _emptySongList.Text = string.IsNullOrWhiteSpace(needle)
+                ? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
+                : "No hay resultados. Prueba con otras palabras.";
+            _emptySongList.Visible = cnt == 0;
+        }
+
+        private void ToggleProjection(object sender, EventArgs e)
+        {
+            // Disable projection
+            if (((ToolStripItem)sender).Name == "toolStripButtonProjectionOff"
+                || ((ToolStripItem)sender).Name == "präsentationausToolStripMenuItem")
+            {
+                toolStripButtonProjectionOff.CheckState = CheckState.Checked;
+                toolStripButtonProjectionOn.CheckState = CheckState.Unchecked;
+                toolStripButtonBlackout.CheckState = CheckState.Unchecked;
+                
+                ProjectionManager.Instance.HideProjectionWindow();
+            }
+            // Blackout
+            else if (((ToolStripItem)sender).Name == "toolStripButtonBlackout"
+                     || ((ToolStripItem)sender).Name == "blackoutToolStripMenuItem")
+            {
+                toolStripButtonProjectionOff.CheckState = CheckState.Unchecked;
+                toolStripButtonBlackout.CheckState = CheckState.Checked;
+                toolStripButtonProjectionOn.CheckState = CheckState.Unchecked;
+                
+                ProjectionManager.Instance.ShowBlackout();
+            }
+            // Show projection
+            else if (((ToolStripItem)sender).Name == "toolStripButtonProjectionOn"
+                     || ((ToolStripItem)sender).Name == "präsentationeinToolStripMenuItem")
+            {
+                toolStripButtonProjectionOff.CheckState = CheckState.Unchecked;
+                toolStripButtonBlackout.CheckState = CheckState.Unchecked;
+                toolStripButtonProjectionOn.CheckState = CheckState.Checked;
+
+                ProjectionManager.Instance.ShowProjectionWindow();
+            }
+            UpdateProjectionStatus();
+            songSearchTextBox.Focus();
+        }
+
+        private void optionenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenSettingsDialog();
+        }
+
+        private void toolStripButton4_Click(object sender, EventArgs e)
+        {
+            OpenSettingsDialog();
+        }
+
+        private void OpenSettingsDialog()
+        {
+            String dataDirectory = Settings.Default.DataDirectory;
+            new ProgramSettingsDialog(Settings.Default).ShowDialog(this);
+
+            // Reload songs and images if data directory changed
+            if (dataDirectory != Settings.Default.DataDirectory)
+            {
+                UpdateDataDir();
+            }
+        }
+
+        private void UpdateDataDir()
+        {
+            _songManager.SongDirPath = SettingsUtil.GetSongDirPath(Settings.Default);
+            _imgManager.ImageDirPath = SettingsUtil.GetImageDirPath(Settings.Default);
+            _imgManager.ThumbDirPath = SettingsUtil.GetThumbDirPath(Settings.Default);
+            _bibleManager.BibleDirectory = SettingsUtil.GetBibleDirPath(Settings.Default);
+            ReloadSongList();
+            ReloadImageList();
+            CheckThumbnails();
+            reloadBibles();
+        }
+
+        private void liederlisteNeuLadenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ReloadSongList();
+        }
+
+        private void ReloadSongList()
+        {
+            songSearchTextBox.Text = "";
+            _songManager.Reload();
+            LoadSongList();
+
+            RelinkSetlistSongs();
+
+            songSearchTextBox.Focus();
+            GC.Collect();
+        }
+
+        private void listViewSongs_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right && listViewSongs.GetItemAt(e.X, e.Y)?.Tag is string key)
+                AddSongToSetList(key);
+        }
+
+        private void ShowSelectedLibrarySong()
+        {
+            buttonSetListAdd.Enabled = listViewSongs.SelectedItems.Count > 0;
+            if (buttonSetListAdd.Enabled && listViewSongs.SelectedItems[0].Tag is string key &&
+                _songManager.SongList.TryGetValue(key, out var item) &&
+                (!ReferenceEquals(_songManager.CurrentSong, item) || _emptySongDetails.Visible))
+            {
+                _songManager.CurrentSong = item;
+                ShowCurrentSongDetails();
+            }
+        }
+
+        private void ShowCurrentSongDetails(Song previousSong = null, Song nextSong = null)
+        {
+            _emptySongDetails.Visible = false;
+            label3.Text = _songManager.CurrentSong.Song.Title;
+            songDetailElement.SetSong(_songManager.CurrentSong.Song, previousSong, nextSong);
+
+            toolStripButtonQA.Enabled = true;
+            UpdateQaButtonState();
+            qaSpellingToolStripMenuItem.Checked = _songManager.CurrentSong.Song.QualityIssues.Contains(SongQualityAssuranceIndicator.Spelling);
+            qaTranslationToolStripMenuItem.Checked = _songManager.CurrentSong.Song.QualityIssues.Contains(SongQualityAssuranceIndicator.Translation);
+            qaImagesToolStripMenuItem.Checked = _songManager.CurrentSong.Song.QualityIssues.Contains(SongQualityAssuranceIndicator.Images);
+            qaSegmentationToolStripMenuItem.Checked = _songManager.CurrentSong.Song.QualityIssues.Contains(SongQualityAssuranceIndicator.Segmentation);
+
+            if (_songManager.CurrentSong.Song.HasTranslation())
+            {
+                toolStripButtonToggleTranslationText.Enabled = true;
+                toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation,
+                    _songManager.CurrentSong.SwitchTextAndTranlation ? WorkspaceStyle.Accent : WorkspaceStyle.Ink);
+            }
+            else
+            {
+                toolStripButtonToggleTranslationText.Enabled = false;
+                toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Ink);
+            }
+        }
+
+        private void songDetailElement_SlideClicked(object sender, SlideClickEventArgs e) => TryPresentSongSlide(e);
+
+        internal bool TryPresentSongSlide(SlideClickEventArgs e)
+        {
+            var song = _songManager.CurrentSong?.Song;
+            if (song == null || !ReferenceEquals(song, e.Song) || e.PartNumber < 0 || e.PartNumber >= song.Parts.Count ||
+                e.SlideNumber < 0 || e.SlideNumber >= song.Parts[e.PartNumber].Slides.Count)
+                return false;
+
+            try
+            {
+                PresentSongSlide(e);
+                log.Information("Diapositiva preparada para proyección: {Archivo}, sección {Seccion}, diapositiva {Diapositiva}",
+                    Path.GetFileName(_songManager.CurrentSong.Filename), e.PartNumber + 1, e.SlideNumber + 1);
+                return true;
+            }
+            catch (Exception error)
+            {
+                log.Error(error, "No se pudo preparar la diapositiva {Diapositiva} de {Archivo}",
+                    e.SlideNumber + 1, _songManager.CurrentSong?.Filename);
+                MessageBox.Show(this, "No se pudo presentar la diapositiva. Consulta el registro de actividad.",
+                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
+
+        private void PresentSongSlide(SlideClickEventArgs e)
+        {
+            var s = _songManager.CurrentSong.Song;
+
+            if (listViewSongHistory.Items.Count == 0 || (string)listViewSongHistory.Items[0].Tag != _songManager.CurrentSong.Filename)
+            {
+                var lvi = new ListViewItem(s.Title)
+                {
+                    Tag = _songManager.CurrentSong.Filename
+                };
+                listViewSongHistory.Items.Insert(0, lvi);
+                listViewSongHistory.Columns[0].Width = -2;
+            }
+
+            SongSlide cs = s.Parts[e.PartNumber].Slides[e.SlideNumber];
+
+            SlideTextFormatting slideFormatting = new SlideTextFormatting();
+
+            AdditionalInformationPosition copyrightPosition;
+            AdditionalInformationPosition licenseNumberPosition;
+            AdditionalInformationPosition songBookPosition;
+            AdditionalInformationPosition authorPosition;
+            AdditionalInformationPosition publisherPosition;
+
+            // Formatting based on master styling
+            if (Settings.Default.ProjectionUseMaster|| s.Formatting == null)
+            {
+                ISlideTextFormattingMapper<Settings> mapper = new SettingsSlideTextFormattingMapper();
+                mapper.Map(Settings.Default, ref slideFormatting);
+                licenseNumberPosition = Settings.Default.ProjectionMasterLicenseNumberPosition;
+                copyrightPosition = Settings.Default.ProjectionMasterCopyrightPosition;
+                songBookPosition = Settings.Default.ProjectionMasterSongBookPosition;
+                authorPosition = Settings.Default.ProjectionMasterAuthorPosition;
+                publisherPosition = Settings.Default.ProjectionMasterPublisherPosition;
+            }
+            // Formatting based on song settings
+            else
+            {
+                ISlideTextFormattingMapper<Song> mapper = new SongSlideTextFormattingMapper();
+                mapper.Map(s, ref slideFormatting);
+                licenseNumberPosition = s.Formatting.LicenseNumberPosition;
+                copyrightPosition = s.Formatting.CopyrightPosition;
+                songBookPosition = s.Formatting.SongBookPosition;
+                authorPosition = s.Formatting.AuthorPosition;
+                publisherPosition = s.Formatting.PublisherPosition;
+            }
+            slideFormatting.ScaleFontSize = Settings.Default.ProjectionFontScaling;
+            slideFormatting.SmoothShadow = Settings.Default.ProjectionSmoothShadow;
+
+            TextLayer ssl = new TextLayer(slideFormatting);
+            ssl.DrawBordersForDebugging = Settings.Default.DebugMode;
+
+            // Set text and translation (based on translation switch state)
+            if (cs.Translated && _songManager.CurrentSong.SwitchTextAndTranlation)
+            {
+                ssl.MainText = cs.Translation.ToArray();
+                ssl.SubText = cs.Lines.ToArray();
+            }
+            else
+            {
+                ssl.MainText = cs.Lines.ToArray();
+                ssl.SubText = cs.Translation.ToArray();
+            }
+
+            // Set header text (song book, author)
+            List<string> headerLines = new List<string>();
+            // Song book
+            if (s.SongBooks.Count > 0 && (
+                songBookPosition == AdditionalInformationPosition.FirstSlide && e.isFirst ||
+                songBookPosition == AdditionalInformationPosition.LastSlide && e.isLast ||
+                songBookPosition == AdditionalInformationPosition.Always))
+            {
+                headerLines.Add(s.SongBooks.ToString());
+            }
+            // Author
+            if (s.Authors.Count > 0 && (
+                authorPosition == AdditionalInformationPosition.FirstSlide && e.isFirst ||
+                authorPosition == AdditionalInformationPosition.LastSlide && e.isLast ||
+                authorPosition == AdditionalInformationPosition.Always))
+            {
+                headerLines.Add(s.Authors.ToString());
+            }
+            if (headerLines.Count > 0)
+            {
+                ssl.HeaderText = headerLines.ToArray();
+            }
+
+            // Set footer text (copyright, CCLI #, publisher)
+            List<string> footerLines = new List<string>();
+            // Copyright
+            if (s.Copyright != null && (
+                copyrightPosition == AdditionalInformationPosition.FirstSlide && e.isFirst ||
+                copyrightPosition == AdditionalInformationPosition.LastSlide && e.isLast ||
+                copyrightPosition == AdditionalInformationPosition.Always))
+            {
+                footerLines.AddRange(s.Copyright.Split(new[] { Environment.NewLine }, StringSplitOptions.None).ToList());
+            }
+            if (s.Publisher != null && (
+                publisherPosition == AdditionalInformationPosition.FirstSlide && e.isFirst ||
+                publisherPosition == AdditionalInformationPosition.LastSlide && e.isLast ||
+                publisherPosition == AdditionalInformationPosition.Always))
+            {
+                footerLines.Add(s.Publisher);
+            }
+            // License number
+            if (!string.IsNullOrEmpty(s.CcliIdentifier) && (
+                licenseNumberPosition == AdditionalInformationPosition.FirstSlide && e.isFirst ||
+                licenseNumberPosition == AdditionalInformationPosition.LastSlide && e.isLast ||
+                licenseNumberPosition == AdditionalInformationPosition.Always))
+            {
+                footerLines.Add("CCLI #" + s.CcliIdentifier);
+            }
+            if (footerLines.Count > 0)
+            {
+                ssl.FooterText = footerLines.ToArray();
+            }
+
+            // CTRL pressed, use image stack
+            if ((ModifierKeys & Keys.Control) == Keys.Control)
+            {
+                if (listViewImageQueue.Items.Count > 0)
+                {
+                    ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor);
+                    IBackground bg = (IBackground)listViewImageQueue.Items[0].Tag;
+                    iml.Image = _imgManager.GetImage(bg);
+                    ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+                    ProjectionManager.Instance.DisplayText(ssl);
+                    if (bg != null && bg.GetType() == typeof(ImageBackground))
+                    {
+                        ImageHistoryAdd(((ImageBackground)bg).ImagePath);
+                    }
+                    listViewImageQueue.Items[0].Remove();
+                }
+                else
+                {
+                    ProjectionManager.Instance.DisplayText(ssl);
+                }
+            }
+
+                // SHIFT pressed, use current slide
+            else if (!_linkLayers ^ ((ModifierKeys & Keys.Shift) == Keys.Shift))
+            {
+                ProjectionManager.Instance.DisplayText(ssl);
+            }
+
+                // Current slide + attached image
+            else
+            {
+                ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                {
+                    Image = _imgManager.GetImage(cs.Background)
+                };
+                ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+                ProjectionManager.Instance.DisplayText(ssl);
+
+                if (cs.Background != null && cs.Background.GetType() == typeof(ImageBackground))
+                {
+                    ImageHistoryAdd(((ImageBackground)cs.Background).ImagePath);
+                }
+            }
+        }
+
+        private void songDetailElement_ImageClicked(object sender, SlideImageClickEventArgs e)
+        {
+            Application.DoEvents();
+
+            // Stack
+            if ((ModifierKeys & Keys.Control) == Keys.Control)
+            {
+                listViewImageQueue.LargeImageList.Images.Add(_imgManager.GetThumb(e.Background));
+                var lvi = new ListViewItem("")
+                {
+                    Tag = e.Background,
+                    ImageIndex = listViewImageQueue.LargeImageList.Images.Count - 1
+                };
+                listViewImageQueue.Items.Add(lvi);
+            }
+
+            // Favorite
+            else if ((ModifierKeys & Keys.Alt) == Keys.Alt)
+            {
+                if (e.Background != null && e.Background.GetType() == typeof(ImageBackground))
+                {
+                    ImageFavoriteAdd(((ImageBackground)e.Background).ImagePath);
+                }
+            }
+            else
+            {
+                // Hide text if layers are linked OR shift is pressed and the layers are not linked
+                if (!(!_linkLayers ^ ((ModifierKeys & Keys.Shift) == Keys.Shift)))
+                {
+                    ProjectionManager.Instance.HideText();
+                }
+
+                // Show image
+                ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                {
+                    Image = _imgManager.GetImage(e.Background)
+                };
+                ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+
+                if (e.Background != null && e.Background.GetType() == typeof(ImageBackground))
+                {
+                    ImageHistoryAdd(((ImageBackground)e.Background).ImagePath);
+                }
+            }
+        }
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabControlTextLayer.SelectedIndex == 0)
+            {
+                songSearchTextBox.Focus();
+            }
+            else if (tabControlTextLayer.SelectedIndex == 1)
+            {
+                textBoxLiveText.Focus();
+            }
+            else if (tabControlTextLayer.SelectedIndex == 3)
+            {
+                textBoxWebVideoID.Focus();
+                textBoxWebVideoID.SelectAll();
+            }
+        }
+
+        private void webToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.Weburl);
+        }
+
+        public void ImageTreeViewInit()
+        {
+            string rootDir = _imgManager.ImageDirPath;
+            treeViewImageDirectories.Nodes.Clear();
+            PopulateTreeView(rootDir, null);
+            treeViewImageDirectories.ExpandAll();
+            treeViewImageDirectories.Nodes.Add(StringResources.SearchResults);
+            treeViewImageDirectories.SelectedNode = treeViewImageDirectories.Nodes[0];
+
+            _imageSearchResults = new List<String>();
+
+            var iml = new ImageList
+            {
+                ImageSize = Settings.Default.ThumbSize,
+                ColorDepth = ColorDepth.Depth32Bit
+            };
+            listViewImageHistory.LargeImageList = iml;
+            listViewImageHistory.TileSize = new Size(Settings.Default.ThumbSize.Width + 8,
+                                                     Settings.Default.ThumbSize.Height + 5);
+
+            var iml2 = new ImageList
+            {
+                ImageSize = Settings.Default.ThumbSize,
+                ColorDepth = ColorDepth.Depth32Bit
+            };
+            listViewImageQueue.LargeImageList = iml2;
+            listViewImageQueue.TileSize = new Size(Settings.Default.ThumbSize.Width + 8,
+                                                   Settings.Default.ThumbSize.Height + 5);
+
+            if (Settings.Default.ImageFavorites == null)
+                Settings.Default.ImageFavorites = new ArrayList();
+
+            var iml3 = new ImageList
+            {
+                ImageSize = Settings.Default.ThumbSize,
+                ColorDepth = ColorDepth.Depth32Bit
+            };
+            listViewFavorites.LargeImageList = iml3;
+            listViewFavorites.TileSize = new Size(Settings.Default.ThumbSize.Width + 8,
+                                                  Settings.Default.ThumbSize.Height + 5);
+
+            foreach (string relImagePath in Settings.Default.ImageFavorites)
+            {
+                listViewFavorites.LargeImageList.Images.Add(_imgManager.GetThumbFromRelPath(relImagePath));
+                var lvi = new ListViewItem("")
+                {
+                    Tag = relImagePath,
+                    ImageIndex = listViewFavorites.LargeImageList.Images.Count - 1
+                };
+                listViewFavorites.Items.Add(lvi);
+                listViewFavorites.EnsureVisible(listViewFavorites.Items.Count - 1);
+            }
+            tabPageImageFavorites.Text = StringResources.Favorites + @" (" + Settings.Default.ImageFavorites.Count + @")";
+        }
+
+        public void PopulateTreeView(string directoryValue, TreeNode parentNode)
+        {
+            try
+            {
+                if (Directory.Exists(directoryValue))
+                {
+                    if (parentNode == null)
+                    {
+                        var myNode = new TreeNode(StringResources.TopDirectory)
+                        {
+                            Tag = ""
+                        };
+                        treeViewImageDirectories.Nodes.Add(myNode);
+                        parentNode = myNode;
+                    }
+
+                    string[] directoryArray =
+                        Directory.GetDirectories(directoryValue);
+
+                    if (directoryArray.Length != 0)
+                    {
+                        int subLen = (_imgManager.ImageDirPath + Path.DirectorySeparatorChar).Length;
+                        foreach (string directory in directoryArray)
+                        {
+                            string dName = Path.GetFileName(directory);
+                            if (dName.Substring(0, 1) != "[" && dName.Substring(0, 1) != ".")
+                            {
+                                var myNode = new TreeNode(dName)
+                                {
+                                    Tag = directory.Substring(subLen)
+                                };
+
+                                if (parentNode == null)
+                                    treeViewImageDirectories.Nodes.Add(myNode);
+                                else
+                                    parentNode.Nodes.Add(myNode);
+                                PopulateTreeView(directory, myNode);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+            } // end catch
+        }
+
+        private void treeViewImageDirectories_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            if (treeViewImageDirectories.Nodes.Count > 1)
+            {
+                // Search
+                if (treeViewImageDirectories.SelectedNode.Level == 0 && treeViewImageDirectories.SelectedNode.Index == treeViewImageDirectories.Nodes.Count - 1)
+                {
+                    PopulateImageListFromSearch(_imageSearchResults);
+                }
+                else
+                {
+                    string relativeImageDir = ((string)treeViewImageDirectories.SelectedNode.Tag) + Path.DirectorySeparatorChar;
+                    PopulateImageListFromDirectory(relativeImageDir);
+                }
+            }
+        }
+
+        private void PrepareImageListViewUpdate()
+        {
+            listViewDirectoryImages.BeginUpdate();
+            listViewDirectoryImages.SuspendLayout();
+            listViewDirectoryImages.Items.Clear();
+            if (listViewDirectoryImages.LargeImageList != null)
+            {
+                listViewDirectoryImages.LargeImageList.Dispose();
+            }
+        }
+
+        private void FinishImageListViewUpdate()
+        {
+            listViewDirectoryImages.ResumeLayout();
+            listViewDirectoryImages.EndUpdate();
+        }
+
+        private void PopulateImageListFromSearch(List<string> searchResults)
+        {
+            PrepareImageListViewUpdate();
+
+            var imList = new ImageList
+            {
+                ImageSize = Settings.Default.ThumbSize,
+                ColorDepth = ColorDepth.Depth32Bit
+            };
+
+            var lviList = new List<ListViewItem>();
+
+            int i = 0;
+
+            foreach (string file in searchResults)
+            {
+                var lvi = new ListViewItem(Path.GetFileNameWithoutExtension(file))
+                {
+                    Tag = file,
+                    ImageIndex = i
+                };
+                imList.Images.Add(_imgManager.GetThumbFromRelPath(file));
+                lviList.Add(lvi);
+                i++;
+            }
+            listViewDirectoryImages.Items.AddRange(lviList.ToArray());
+            listViewDirectoryImages.LargeImageList = imList;
+
+            listViewDirectoryImages.Tag = null;
+
+            labelImgDirName.Text = StringResources.SearchResults + @" (" + i + @" " + StringResources.Images + @")";
+
+            FinishImageListViewUpdate();
+        }
+
+        private void PopulateImageListFromDirectory(string relativeImageDir)
+        {
+            string imDir = _imgManager.ThumbDirPath + Path.DirectorySeparatorChar + relativeImageDir;
+            if (Directory.Exists(imDir))
+            {
+                PrepareImageListViewUpdate();
+
+                var imList = new ImageList
+                {
+                    ImageSize = Settings.Default.ThumbSize,
+                    ColorDepth = ColorDepth.Depth32Bit
+                };
+
+                var imagePaths = ImageManager.GetImageFiles(imDir, SearchOption.TopDirectoryOnly);
+                int i = 0;
+                foreach (string file in imagePaths)
+                {
+                    var lvi = new ListViewItem(Path.GetFileNameWithoutExtension(file))
+                    {
+                        Tag = relativeImageDir + Path.GetFileName(file),
+                        ImageIndex = i
+                    };
+                    listViewDirectoryImages.Items.Add(lvi);
+                    imList.Images.Add(_imgManager.GetThumbFromRelPath(relativeImageDir + Path.GetFileName(file)));
+                    i++;
+                }
+                listViewDirectoryImages.LargeImageList = imList;
+
+                string categoryName;
+                if (treeViewImageDirectories.SelectedNode.Level == 0)
+                {
+                    categoryName = StringResources.TopDirectory;
+                }
+                else
+                {
+                    categoryName = StringResources.Category + " '" + Path.GetFileName(((string)treeViewImageDirectories.SelectedNode.Tag));
+                }
+
+                labelImgDirName.Text = categoryName + @"' (" + i + @" " + StringResources.Images + @"):";
+
+                listViewDirectoryImages.Tag = relativeImageDir;
+
+                FinishImageListViewUpdate();
+            }
+        }
+
+        private void listViewDirectoryImages_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listViewDirectoryImages.SelectedIndices.Count > 0)
+            {
+                Application.DoEvents();
+                int idx = listViewDirectoryImages.SelectedIndices[0];
+
+                // Stack
+                if ((ModifierKeys & Keys.Control) == Keys.Control)
+                {
+                    listViewImageQueue.LargeImageList.Images.Add(
+                        _imgManager.GetThumbFromRelPath((string)listViewDirectoryImages.Items[idx].Tag));
+                    var lvi = new ListViewItem("")
+                    {
+                        Tag = listViewDirectoryImages.Items[idx].Tag,
+                        ImageIndex = listViewImageQueue.LargeImageList.Images.Count - 1
+                    };
+                    listViewImageQueue.Items.Add(lvi);
+
+                    //listViewImageQueue.EnsureVisible(listViewImageHistory.Items.Count - 1);
+                }
+
+                // Favorite
+                else if ((ModifierKeys & Keys.Alt) == Keys.Alt)
+                {
+                    ImageFavoriteAdd((string)listViewDirectoryImages.Items[idx].Tag);
+                }
+                else
+                {
+                    // Linked layers
+                    if (
+                        !(!_linkLayers ^
+                           ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
+                    {
+                        ProjectionManager.Instance.HideText(Settings.Default.ProjectionFadeTime);
+                    }
+
+                    ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                    {
+                        Image = _imgManager.GetImageFromRelPath((string) listViewDirectoryImages.Items[idx].Tag)
+                    };
+                    ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+
+                    // Add image to history
+                    ImageHistoryAdd((string)listViewDirectoryImages.Items[idx].Tag);
+                }
+            }
+        }
+
+        private void ImageHistoryAdd(string relImagePath)
+        {
+            if (listViewImageHistory.Items.Count == 0 ||
+                (string)listViewImageHistory.Items[listViewImageHistory.Items.Count - 1].Tag != relImagePath)
+            {
+                for (int i = 0; i < listViewImageHistory.Items.Count; i++)
+                {
+                    if ((string)listViewImageHistory.Items[i].Tag == relImagePath)
+                    {
+                        listViewImageHistory.Items.RemoveAt(i);
+                    }
+                }
+                var img = _imgManager.GetThumbFromRelPath(relImagePath);
+                if (img != null)
+                {
+                    listViewImageHistory.LargeImageList.Images.Add(img);
+                    var lvi = new ListViewItem("")
+                    {
+                        Tag = relImagePath,
+                        ImageIndex = listViewImageHistory.LargeImageList.Images.Count - 1
+                    };
+                    listViewImageHistory.Items.Add(lvi);
+                    listViewImageHistory.EnsureVisible(listViewImageHistory.Items.Count - 1);
+                }
+            }
+        }
+
+        private void ImageFavoriteAdd(string relImagePath)
+        {
+            if (!Settings.Default.ImageFavorites.Contains(relImagePath))
+            {
+                listViewFavorites.LargeImageList.Images.Add(_imgManager.GetThumbFromRelPath(relImagePath));
+                var lvi = new ListViewItem("")
+                {
+                    Tag = relImagePath,
+                    ImageIndex = listViewFavorites.LargeImageList.Images.Count - 1
+                };
+                listViewFavorites.Items.Add(lvi);
+                listViewFavorites.EnsureVisible(listViewFavorites.Items.Count - 1);
+                Settings.Default.ImageFavorites.Add(relImagePath);
+                Settings.Default.Save();
+                tabPageImageFavorites.Text = StringResources.Favorites +  @" (" + Settings.Default.ImageFavorites.Count + @")";
+            }
+        }
+
+        private void ImageFavoriterRemove(string relImagePath)
+        {
+            if (Settings.Default.ImageFavorites.Contains(relImagePath))
+            {
+                Settings.Default.ImageFavorites.Remove(relImagePath);
+                Settings.Default.Save();
+                tabPageImageFavorites.Text = StringResources.Favorites + @" (" + Settings.Default.ImageFavorites.Count + @")";
+            }
+        }
+
+        private void bilderlisteNeuLadenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ReloadImageList();
+        }
+
+        private void ReloadImageList()
+        {
+            ImageTreeViewInit();
+            listViewDirectoryImages.Items.Clear();
+            GC.Collect();
+
+            if (listViewDirectoryImages.Tag != null)
+            {
+                PopulateImageListFromDirectory((string)listViewDirectoryImages.Tag);
+            }
+        }
+
+        private void toolStripButton5_Click(object sender, EventArgs e)
+        {
+            ShowAndFocusSongEditor();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            var dlg = new FolderBrowserDialog();
+            if (listViewDias.Tag != null)
+                dlg.SelectedPath = (string)listViewDias.Tag;
+            else
+                dlg.SelectedPath = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                LoadDias(dlg.SelectedPath);
+                labelDiaDirectory.Text = dlg.SelectedPath;
+                listViewDias.Tag = dlg.SelectedPath;
+            }
+        }
+
+        private void LoadDias(string searchDir)
+        {
+            if (Directory.Exists(searchDir))
+            {
+                listViewDias.Items.Clear();
+                if (listViewDias.LargeImageList != null)
+                {
+                    listViewDias.LargeImageList.Dispose();
+                }
+
+                var imList = new ImageList
+                {
+                    ImageSize = Settings.Default.ThumbSize,
+                    ColorDepth = ColorDepth.Depth32Bit
+                };
+
+                string[] extensions = { "*.jpg", "*.jpeg", "*.png", "*.bmp", "*.gif" };
+                int i = 0;
+                foreach (string ext in extensions)
+                {
+                    string[] filePaths = Directory.GetFiles(searchDir, ext, SearchOption.TopDirectoryOnly);
+                    foreach (string file in filePaths)
+                    {
+                        var lvi = new ListViewItem(Path.GetFileNameWithoutExtension(file))
+                        {
+                            Tag = file,
+                            ImageIndex = i,
+                            Checked = true
+                        };
+                        listViewDias.Items.Add(lvi);
+                        i++;
+                    }
+                    foreach (string file in filePaths)
+                    {
+                        Application.DoEvents();
+                        imList.Images.Add(Image.FromFile(file));
+                    }
+                }
+                listViewDias.LargeImageList = imList;
+            }
+        }
+
+        private void buttonEnableAllDias_Click(object sender, EventArgs e)
+        {
+            if (listViewDias.Items.Count > 0)
+            {
+                foreach (ListViewItem lvi in listViewDias.Items)
+                {
+                    lvi.Checked = true;
+                }
+            }
+        }
+
+        private void buttonDisableAllDias_Click(object sender, EventArgs e)
+        {
+            if (listViewDias.Items.Count > 0)
+            {
+                foreach (ListViewItem lvi in listViewDias.Items)
+                {
+                    lvi.Checked = false;
+                }
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (_diaTimer != null && _diaTimer.Enabled)
+            {
+                _diaTimer.Stop();
+                ProjectionManager.Instance.HideImage();
+                buttonDiaShow.Text = StringResources.StartSlideshow;
+                return;
+            }
+
+            if (listViewDias.Items.Count == 0)
+            {
+                MessageBox.Show(StringResources.NoImagesSelected, StringResources.Error);
+                return;
+            }
+            buttonDiaShow.Text = StringResources.StopSlideshow;
+
+            if (radioButtonAutoDiaShow.Checked)
+            {
+                int duration;
+                try
+                {
+                    duration = int.Parse(textBoxDiaDuration.Text);
+                }
+                catch
+                {
+                    duration = 3;
+                }
+                duration = duration > 0 ? duration : 3;
+                textBoxDiaDuration.Text = duration.ToString();
+
+                _diaTimer = new Timer
+                {
+                    Interval = duration*1000
+                };
+                _diaTimer.Tick += diaTimer_Tick;
+
+                var diaStack = new Queue<string>();
+                foreach (ListViewItem lvi in listViewDias.Items)
+                {
+                    if (lvi.Checked)
+                    {
+                        diaStack.Enqueue((string)lvi.Tag);
+                    }
+                }
+                if (diaStack.Count == 0)
+                {
+                    MessageBox.Show(StringResources.NoImagesSelected, StringResources.Error);
+                    return;
+                }
+                _diaTimer.Tag = diaStack;
+                ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                {
+                    Image = Image.FromFile(diaStack.Dequeue())
+                };
+                ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+                _diaTimer.Start();
+            }
+        }
+
+        private void diaTimer_Tick(object sender, EventArgs e)
+        {
+            if (((Queue<string>)((Timer)sender).Tag).Count == 0)
+            {
+                ((Timer)sender).Stop();
+                ProjectionManager.Instance.HideImage();
+                buttonDiaShow.Text = StringResources.StartSlideshow;
+                return;
+            }
+            ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+            {
+                Image = Image.FromFile(((Queue<string>) ((Timer) sender).Tag).Dequeue())
+            };
+            ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+        }
+
+        private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxDiaDuration.Enabled = true;
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxDiaDuration.Enabled = false;
+        }
+
+        private void listViewDirectoryImages_Leave(object sender, EventArgs e)
+        {
+            if (listViewDirectoryImages.SelectedIndices.Count > 0)
+            {
+                int idx = listViewDirectoryImages.SelectedIndices[0];
+                listViewDirectoryImages.Items[idx].Selected = false;
+            }
+        }
+
+        /// <summary>
+        /// Show image from history
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void listViewImageHistory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listViewImageHistory.SelectedIndices.Count > 0)
+            {
+                Application.DoEvents();
+                int idx = listViewImageHistory.SelectedIndices[0];
+
+                // Stack
+                if ((ModifierKeys & Keys.Control) == Keys.Control)
+                {
+                    listViewImageQueue.LargeImageList.Images.Add(
+                        _imgManager.GetThumbFromRelPath((string)listViewImageHistory.Items[idx].Tag));
+                    var lvi = new ListViewItem("")
+                    {
+                        Tag = listViewImageHistory.Items[idx].Tag,
+                        ImageIndex = listViewImageQueue.LargeImageList.Images.Count - 1
+                    };
+                    listViewImageQueue.Items.Add(lvi);
+                }
+                else if ((ModifierKeys & Keys.Alt) == Keys.Alt)
+                {
+                    ImageFavoriteAdd((string)listViewImageHistory.Items[idx].Tag);
+                }
+                else
+                {
+                    if (
+                        !(!_linkLayers ^
+                          ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
+                    {
+                        ProjectionManager.Instance.HideText();
+                    }
+
+                    ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                    {
+                        Image = _imgManager.GetImageFromRelPath((string) listViewImageHistory.Items[idx].Tag)
+                    };
+                    ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+                }
+            }
+        }
+
+        private void buttonClearImageHistory_Click(object sender, EventArgs e)
+        {
+            listViewImageHistory.Items.Clear();
+            listViewImageHistory.LargeImageList.Images.Clear();
+            GC.Collect();
+        }
+
+        private void searchTextBoxImages_TextChanged(object sender, EventArgs e)
+        {
+            string needle = searchTextBoxImages.Text.ToLower().Trim();
+            if (needle != String.Empty && needle.Length > 2)
+            {
+                treeViewImageDirectories.SelectedNode = null;
+                _imageSearchResults.Clear();
+                log.Debug("Search: "+ needle);
+                foreach (string ims in _imgManager.SearchImages(needle))
+                {
+                    log.Debug("Found: " + ims);
+                    _imageSearchResults.Add(ims);
+                }
+                treeViewImageDirectories.SelectedNode = treeViewImageDirectories.Nodes[treeViewImageDirectories.Nodes.Count - 1];
+            }
+        }
+
+        private void mainWindow_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (!ConfirmSetlistReplacement())
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            // Remember last active bible
+            if (comboBoxBible.SelectedItem != null)
+            {
+                var bi = ((KeyValuePair<string, BibleManager.BibleItem>)comboBoxBible.SelectedItem);
+                Settings.Default.LastActiveBible = bi.Value.Bible.Identifier;
+            }
+
+            Settings.Default.ViewerWindowState = WindowState;
+            if (WindowState == FormWindowState.Normal)
+            {
+                Settings.Default.MainWindowSize = Size;
+            }
+            Settings.Default.AutoShowBibleVerse = checkBoxBibleAutoShowVerse.Checked;
+            Settings.Default.ChromaKeyingEnabled = ProjectionManager.Instance.ChromaKeyingEnabled;
+            Settings.Default.LayerContentSplitterPosition = splitContainerLayerContent.SplitterDistance;
+            Settings.Default.MainWindowForegroundSectionShown = !splitContainerLayerContent.Panel1Collapsed;
+            Settings.Default.MainWindowBackgroundSectionShown = !splitContainerLayerContent.Panel2Collapsed;
+            Settings.Default.Save();
+
+            ProjectionManager.Instance.Dispose();
+            var preview = pictureBoxbeamerPreview.Image;
+            pictureBoxbeamerPreview.Image = null;
+            preview?.Dispose();
+        }
+
+        private void datenverzeichnisOeffnenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.DataDirectory);
+        }
+
+        private void toolStripButtonDisplaySettings_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                WindowsShell.Open(Settings.Default.DisplaySwitchCommand);
+            }
+            catch
+            {
+                WindowsShell.Open(Settings.Default.SystemControlCommand, Settings.Default.DisplayControlCommand);
+            }
+        }
+
+        private void liederToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.DataDirectory + Path.DirectorySeparatorChar + Settings.Default.SongDir);
+        }
+
+        private void bilderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(_imgManager.ImageDirPath);
+        }
+
+        private void setlistenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.DataDirectory + Path.DirectorySeparatorChar + Settings.Default.SetListDir);
+        }
+
+        private void toolStripMenuItem3_Click(object sender, EventArgs e)
+        {
+            SongBrowserDialog dlg = new SongBrowserDialog(_songManager)
+            {
+                Tags = Settings.Default.Tags
+            };
+            dlg.ShowDialog(this);
+            if (dlg.SelectedAction == SongBrowserDialog.SongBrowseDialogAction.OpenInEditor && dlg.SelectedItems.Any())
+            {
+                foreach (var fn in dlg.SelectedItems)
+                {
+                    GetSongEditor().OpenSong(fn);
+                }
+                ShowAndBringSongEditorToFront();
+            }
+            else if (dlg.SelectedAction == SongBrowserDialog.SongBrowseDialogAction.LoadInSetList && dlg.SelectedItems.Any())
+            {
+                foreach (var fn in dlg.SelectedItems)
+                {
+                    AddSongToSetList(fn);
+                }
+            }
+        }
+
+        private void fehlerMeldenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.BugReportUrl);
+        }
+
+        private void praiseBoxDatenbankToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenSongImporter(ImportFormat.PraiseBox);
+        }
+
+        private void worToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenSongImporter(ImportFormat.WorshipSystem);
+        }
+
+        private void OpenSongImporter(ImportFormat format)
+        {
+            var dlg = new SongImporter(Settings.Default, _songFiles, format);
+            if (dlg.ShowDialog(this) == DialogResult.OK)
+            {
+                ReloadSongList();
+                if (dlg.OpenInEditor.Any())
+                {
+                    foreach (var fn in dlg.OpenInEditor)
+                    {
+                        GetSongEditor().OpenSong(fn);
+                    }
+                    ShowAndBringSongEditorToFront();
+                }
+            }
+        }
+
+        private void miniaturbilderPrüfenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CheckThumbnails();
+        }
+
+        private void CheckThumbnails()
+        {
+            SimpleProgressWindow wnd = new SimpleProgressWindow(StringResources.Thumbnails);
+            wnd.SetLabel(StringResources.CreatingThumbnails + "...");
+            wnd.Show();
+
+            BackgroundWorker bw = new BackgroundWorker();
+
+            // what to do in the background thread
+            bw.DoWork += new DoWorkEventHandler(
+            delegate (object o, DoWorkEventArgs args)
+            {
+                BackgroundWorker b = o as BackgroundWorker;
+                _imgManager.CheckThumbs(true);
+            });
+
+            // what to do when worker completes its task (notify the user)
+            bw.RunWorkerCompleted += new RunWorkerCompletedEventHandler(
+            delegate (object o, RunWorkerCompletedEventArgs args)
+            {
+                wnd.Close();
+            });
+
+            bw.RunWorkerAsync();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            listViewImageQueue.Items.Clear();
+            listViewImageQueue.LargeImageList.Images.Clear();
+        }
+
+        /// <summary>
+        /// Show image from image queue
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void listViewImageQueue_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listViewImageQueue.SelectedIndices.Count > 0)
+            {
+                Application.DoEvents();
+
+                if (
+                    !((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null))
+                {
+                    ProjectionManager.Instance.HideText();
+                }
+
+                int idx = listViewImageQueue.SelectedIndices[0];
+                ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                {
+                    Image = _imgManager.GetImageFromRelPath((string) listViewImageQueue.Items[idx].Tag)
+                };
+                ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
+            }
+        }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+            _linkLayers = !_linkLayers;
+            Settings.Default.LinkLayers = _linkLayers;
+            Settings.Default.Save();
+            SetLinkLayerUi();
+        }
+
+        private void SetLinkLayerUi()
+        {
+            buttonToggleLayerMode.Image = WorkspaceIcons.Get(_linkLayers ? WorkspaceIcon.Link : WorkspaceIcon.Unlink,
+                _linkLayers ? WorkspaceStyle.Accent : WorkspaceStyle.Muted, buttonToggleLayerMode.LogicalToDeviceUnits(16));
+            var action = _linkLayers ? "Separar primer plano y fondo" : "Vincular primer plano y fondo";
+            buttonToggleLayerMode.AccessibleName = action;
+            toolTipMyTooltip.SetToolTip(buttonToggleLayerMode, action);
+        }
+
+        private void listViewFavorites_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listViewFavorites.SelectedIndices.Count > 0)
+            {
+                Application.DoEvents();
+                int idx = listViewFavorites.SelectedIndices[0];
+
+                // Stack
+                if ((ModifierKeys & Keys.Control) == Keys.Control)
+                {
+                    listViewImageQueue.LargeImageList.Images.Add(
+                        _imgManager.GetThumbFromRelPath((string)listViewFavorites.Items[idx].Tag));
+                    var lvi = new ListViewItem("")
+                    {
+                        Tag = listViewFavorites.Items[idx].Tag,
+                        ImageIndex = listViewImageQueue.LargeImageList.Images.Count - 1
+                    };
+                    listViewImageQueue.Items.Add(lvi);
+                }
+
+                // ALT remove from favorites
+                else if ((ModifierKeys & Keys.Alt) == Keys.Alt)
+                {
+                    ImageFavoriterRemove((string)listViewFavorites.Items[idx].Tag);
+                    listViewFavorites.Items.RemoveAt(idx);
+                }
+                else
+                {
+                    if (
+                        !(!_linkLayers ^
+                           ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
+                    {
+                        ProjectionManager.Instance.HideText();
+                    }
+                    ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
+                    {
+                        Image = _imgManager.GetImageFromRelPath((string) listViewFavorites.Items[idx].Tag)
+                    };
+                    ProjectionManager.Instance.DisplayImage(iml);
+
+                    // Add image to history
+                    ImageHistoryAdd((string)listViewFavorites.Items[idx].Tag);
+                }
+            }
+        }
+
+        private void buttonShowLiveText_Click(object sender, EventArgs e)
+        {
+            String text = textBoxLiveText.SelectedText != String.Empty
+                                 ? textBoxLiveText.SelectedText
+                                 : textBoxLiveText.Text;
+
+            // TODO Dedicated formatting for live text
+            SlideTextFormatting slideFormatting = new SlideTextFormatting();
+            ISlideTextFormattingMapper<Settings> mapper = new SettingsSlideTextFormattingMapper();
+            mapper.Map(Settings.Default, ref slideFormatting);
+            slideFormatting.ScaleFontSize = Settings.Default.ProjectionFontScaling;
+            slideFormatting.SmoothShadow = Settings.Default.ProjectionSmoothShadow;
+            
+            slideFormatting.LineWrap = true;
+
+            TextLayer lt = new TextLayer(slideFormatting)
+            {
+                MainText = text.Split(new[] {Environment.NewLine}, StringSplitOptions.None)
+            };
+            lt.DrawBordersForDebugging = Settings.Default.DebugMode;
+
+            ProjectionManager.Instance.DisplayText(lt);
+        }
+
+        private void liedSuchenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            timerElementHighlight.Tag = songSearchTextBox;
+            timerElementHighlight.Start();
+            songSearchTextBox.Text = "";
+            songSearchTextBox.Focus();
+        }
+
+        private void toolStripMenuItem2_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.HelpUrl);
+        }
+
+        private void timerSearchBoxHL_Tick(object sender, EventArgs e)
+        {
+            ((Control)((Timer)sender).Tag).BackColor = SystemColors.Window;
+            ((Timer)sender).Stop();
+        }
+
+        private void bildschirmeSuchenToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (!ProjectionManager.Instance.InitializeWindows())
+            {
+                MessageBox.Show(StringResources.NoSecondScreenFoundUsingMainScreen, StringResources.Projection, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+        }
+
+        private void listViewFavorites_Leave(object sender, EventArgs e)
+        {
+            if (((ListView)sender).SelectedIndices.Count > 0)
+            {
+                ((ListView)sender).Items[((ListView)sender).SelectedIndices[0]].Selected = false;
+            }
+        }
+
+        private void listViewImageHistory_Leave_1(object sender, EventArgs e)
+        {
+            if (((ListView)sender).SelectedIndices.Count > 0)
+            {
+                ((ListView)sender).Items[((ListView)sender).SelectedIndices[0]].Selected = false;
+            }
+        }
+
+        private void trackBarFadeTime_Scroll(object sender, EventArgs e)
+        {
+            labelFadeTime.Text = (trackBarFadeTime.Value * 0.5) + @" s";
+            Settings.Default.ProjectionFadeTime = trackBarFadeTime.Value * 500;
+        }
+
+        private void trackBarFadeTimeLayer1_Scroll(object sender, EventArgs e)
+        {
+            labelFadeTimeLayer1.Text = (trackBarFadeTimeLayer1.Value * 0.5) + @" s";
+            Settings.Default.ProjectionFadeTimeLayer1 = trackBarFadeTimeLayer1.Value * 500;
+        }
+
+        private void listViewSongHistory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listViewSongHistory.SelectedIndices.Count > 0)
+            {
+                var key = (string) listViewSongHistory.SelectedItems[0].Tag;
+                _songManager.CurrentSong = _songManager.SongList[key];
+                ShowCurrentSongDetails();
+            }
+        }
+
+        #region Bible
+
+        private int _bookIdx = -1, _chapterIdx = -1;
+        private int _verseIdx = -1, _verseToIdx = -1;
+        private int _chapterJumpIdx = -1, _verseJumpIdx = -1;
+        private async void LoadBiblesInBackground()
+        {
+            try
+            {
+                await Task.Run(_bibleManager.LoadBibleInfo);
+                if (!IsDisposed)
+                    PopulateBibleList(_bibleManager);
+            }
+            catch (Exception error)
+            {
+                log.Error(error, "No se pudo cargar la biblioteca bíblica");
+                if (!IsDisposed)
+                    labelBibleSearchMsg.Text = "No se pudieron cargar las Biblias. Consulta el registro.";
+            }
+        }
+
+        private void reloadBibles()
+        {
+            _bibleManager.LoadBibleInfo();
+            PopulateBibleList(_bibleManager);
+        }
+
+        private void PopulateBibleList(BibleManager bibleManager)
+        {
+            comboBoxBible.DataSource = null;
+            comboBoxBible.Items.Clear();
+            comboBoxBible.DisplayMember = "Value";
+            comboBoxBible.ValueMember = "Key";
+            comboBoxBible.DataSource = new BindingSource(bibleManager.BibleList.ToList(), null);
+            var selected = bibleManager.BibleList.Keys.ToList().IndexOf(Settings.Default.LastActiveBible ?? string.Empty);
+            if (comboBoxBible.Items.Count > 0)
+                comboBoxBible.SelectedIndex = Math.Max(0, selected);
+            searchTextBoxBible.Enabled = comboBoxBible.Items.Count > 0 && listBoxBibleBook.Items.Count > 0;
+            log.Information("Ediciones bíblicas disponibles: {Ediciones}", bibleManager.BibleList.Count);
+        }
+
+        private void comboBoxBible_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            listViewBibleVerses.Items.Clear();
+            listBoxBibleChapter.Items.Clear();
+
+            listBoxBibleBook.Items.Clear();
+            listBoxBibleBook.DisplayMember = "Name";
+
+            searchTextBoxBible.Enabled = false;
+            if (comboBoxBible.SelectedItem is KeyValuePair<string, BibleManager.BibleItem> bi)
+            {
+                if (bi.Value.Bible.Books == null && !_bibleManager.LoadBibleData(bi.Key))
+                {
+                    labelBibleSearchMsg.Text = "No se pudieron abrir los versículos de esta edición.";
+                    return;
+                }
+
+                searchTextBoxBible.Enabled = true;
+                labelBibleSearchMsg.Text = string.Empty;
+
+                foreach (BibleBook bk in bi.Value.Bible.Books)
+                {
+                    listBoxBibleBook.Items.Add(bk);
+                }
+
+                if (_bookIdx >= 0 && _bookIdx < listBoxBibleBook.Items.Count)
+                {
+                    listBoxBibleBook.SelectedIndex = _bookIdx;
+                }
+            }
+
+        }
+
+        private void listBoxBibleBook_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            buttonBibleTextShow.Enabled = false;
+            labelBibleTextName.Text = string.Empty;
+
+            var bk = ((BibleBook)listBoxBibleBook.SelectedItem);
+            if (bk == null)
+            {
+                return;
+            }
+
+            listViewBibleVerses.Items.Clear();
+
+            listBoxBibleChapter.Items.Clear();
+            listBoxBibleChapter.DisplayMember = "Number";
+
+            foreach (BibleChapter cp in bk.Chapters)
+            {
+                listBoxBibleChapter.Items.Add(cp);
+            }
+
+            if (_chapterJumpIdx >= 0 && _chapterJumpIdx < listBoxBibleChapter.Items.Count)
+            {
+                listBoxBibleChapter.SelectedIndex = _chapterJumpIdx;
+                _chapterJumpIdx = -1;
+            }
+            else if (_bookIdx == listBoxBibleBook.SelectedIndex && _chapterIdx >= 0 && listBoxBibleChapter.Items.Count > _chapterIdx)
+            {
+                listBoxBibleChapter.SelectedIndex = _chapterIdx;
+            }
+
+            _bookIdx = listBoxBibleBook.SelectedIndex;
+        }
+
+        private void listBoxBibleChapter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            buttonBibleTextShow.Enabled = false;
+            labelBibleTextName.Text = string.Empty;
+
+            // Get number of selected chapter
+            var cp = ((BibleChapter)listBoxBibleChapter.SelectedItem);
+            if (cp == null)
+            {
+                return;
+            }
+
+            // Populate listview with verses from selected chapter
+            listViewBibleVerses.Items.Clear();
+            foreach (BibleVerse v in cp.Verses)
+            {
+                ListViewItem lvi = new ListViewItem(new string[]{v.Number.ToString(), v.Text});
+                lvi.Tag = v;
+                listViewBibleVerses.Items.Add(lvi);
+            }
+
+            if (_verseJumpIdx >= 0 && _verseJumpIdx < listViewBibleVerses.Items.Count)
+            {
+                listViewBibleVerses.SelectedIndices.Clear();
+                listViewBibleVerses.SelectedIndices.Add(_verseJumpIdx);
+                listViewBibleVerses.EnsureVisible(_verseJumpIdx);
+                _verseJumpIdx = -1;
+            }
+            else if (_chapterIdx == listBoxBibleChapter.SelectedIndex && _verseIdx >= 0 && listViewBibleVerses.Items.Count > _verseIdx)
+            {
+                listViewBibleVerses.SelectedIndices.Clear();
+                listViewBibleVerses.SelectedIndices.Add(_verseIdx);
+                listViewBibleVerses.EnsureVisible(_verseIdx);
+                buttonBibleTextShow.Enabled = true;
+            }
+
+            // Remember current chapter number
+            _chapterIdx = listBoxBibleChapter.SelectedIndex;
+        }
+
+        private void listViewBibleVerses_Resize(object sender, EventArgs e)
+        {
+            // Resize verse text column so that it spans the width of the listview (minus the width of the verse number column)
+            listViewBibleVerses.Columns[1].Width = listViewBibleVerses.ClientSize.Width - listViewBibleVerses.Columns[0].Width;
+        }
+
+        private void listViewBibleVerses_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_selectingBiblePassage)
+                return;
+            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
+            buttonBibleTextShow.Enabled = selectedVersesCount > 0;
+            buttonAddToBibleVerseList.Enabled = selectedVersesCount > 0;
+            if (selectedVersesCount > 0)
+            {
+                BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
+                BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
+
+                _verseIdx = listViewBibleVerses.SelectedIndices[0];
+                _verseToIdx = listViewBibleVerses.SelectedIndices[selectedVersesCount - 1];
+
+                BibleVerseSelection vs = new BibleVerseSelection(first, last);
+                labelBibleTextName.Text = vs.ToString();
+
+                if (checkBoxBibleAutoShowVerse.Checked)
+                {
+                    displayBibleVerseSelection(vs);
+                }
+            }
+            else
+            {
+                labelBibleTextName.Text = string.Empty;
+            }
+        }
+
+        private void buttonBibleTextShow_Click(object sender, EventArgs e)
+        {
+            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
+            if (selectedVersesCount == 0) return;
+
+            BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
+            BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
+            BibleVerseSelection vs = new BibleVerseSelection(first, last);
+
+            displayBibleVerseSelection(vs);
+        }
+
+        private void displayBibleVerseSelection(BibleVerseSelection vs)
+        {
+            var bible = vs.Chapter.Book.Bible;
+            List<string> copyrightItems = new List<string>
+            {
+                bible.Title
+            };
+            if (!string.IsNullOrEmpty(bible.Publisher)
+                && bible.Publisher != "nobody")
+            {
+                copyrightItems.Add(bible.Publisher);
+            }
+
+            string title = vs.ToString();
+            log.Information("Se seleccionó {Pasaje} de {Edicion} para proyectar", title, bible.Title);
+            string text = vs.Text;
+
+            // TODO Dedicated formatting for bible text
+            SlideTextFormatting slideFormatting = new SlideTextFormatting();
+            ISlideTextFormattingMapper<Settings> mapper = new SettingsSlideTextFormattingMapper();
+            mapper.Map(Settings.Default, ref slideFormatting);
+            slideFormatting.ScaleFontSize = Settings.Default.ProjectionFontScaling;
+            slideFormatting.SmoothShadow = Settings.Default.ProjectionSmoothShadow;
+
+            slideFormatting.LineWrap = true;
+
+            TextLayer lt = new TextLayer(slideFormatting)
+            {
+                MainText = text.Split(new[] { Environment.NewLine }, StringSplitOptions.None),
+                HeaderText = new[] { title },
+                FooterText = copyrightItems.ToArray()
+            };
+            lt.DrawBordersForDebugging = Settings.Default.DebugMode;
+
+            ProjectionManager.Instance.DisplayText(lt);
+        }
+
+        private void buttonAddToBibleVerseList_Click(object sender, EventArgs e)
+        {
+            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
+            if (selectedVersesCount == 0) return;
+
+            BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
+            BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
+            BibleVerseSelection vs = new BibleVerseSelection(first, last);
+
+            var lvi = new ListViewItem(vs.ToString())
+            {
+                Tag = vs
+            };
+            listViewBibleVerseList.Items.Add(lvi);
+            listViewBibleVerseList.Columns[0].Width = -2;
+        }
+
+        private void buttonRemoveFromBibleVerseList_Click(object sender, EventArgs e)
+        {
+            if (listViewBibleVerseList.SelectedItems.Count > 0)
+            {
+                listViewBibleVerseList.Items.RemoveAt(listViewBibleVerseList.SelectedIndices[0]);
+
+                if (listViewBibleVerseList.Items.Count == 0)
+                    buttonRemoveFromBibleVerseList.Enabled = false;
+
+                listViewBibleVerseList.Columns[0].Width = -2;
+            }
+        }
+
+        private bool _selectingBiblePassage;
+
+        private void listViewBibleVerseList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            buttonRemoveFromBibleVerseList.Enabled = listViewBibleVerseList.SelectedItems.Count > 0;
+            if (!buttonRemoveFromBibleVerseList.Enabled)
+                return;
+
+            var verses = (BibleVerseSelection)listViewBibleVerseList.SelectedItems[0].Tag;
+            for (var editionIndex = 0; editionIndex < comboBoxBible.Items.Count; editionIndex++)
+            {
+                var edition = (KeyValuePair<string, BibleManager.BibleItem>)comboBoxBible.Items[editionIndex];
+                if (!ReferenceEquals(edition.Value.Bible, verses.Chapter.Book.Bible))
+                    continue;
+
+                comboBoxBible.SelectedIndex = editionIndex;
+                SelectBiblePassage(verses.Chapter.Book, verses.Chapter, verses.StartVerse, verses.EndVerse);
+                break;
+            }
+
+            if (checkBoxBibleShowVerseFromListDirectly.Checked && !checkBoxBibleAutoShowVerse.Checked)
+                displayBibleVerseSelection(verses);
+        }
+
+        private void searchTextBoxBible_TextChanged(object sender, EventArgs e)
+        {
+            if (comboBoxBible.SelectedItem is not KeyValuePair<string, BibleManager.BibleItem> edition)
+                return;
+
+            var result = _bibleManager.SearchPassage(edition.Value.Bible, searchTextBoxBible.Text);
+            labelBibleSearchMsg.Text = result.Status == BibleManager.BiblePassageSearchStatus.NotFound
+                ? "No se encontró el pasaje." : string.Empty;
+            labelBibleSearchMsg.ForeColor = result.Status == BibleManager.BiblePassageSearchStatus.NotFound
+                ? WorkspaceStyle.Warning : WorkspaceStyle.Ink;
+            if (result.Status == BibleManager.BiblePassageSearchStatus.Found)
+            {
+                var passage = result.Passage;
+                SelectBiblePassage(passage.Book, passage.Chapter, passage.Verse, passage.EndVerse);
+            }
+        }
+
+        private void SelectBiblePassage(BibleBook book, BibleChapter chapter, BibleVerse start, BibleVerse end)
+        {
+            _selectingBiblePassage = true;
+            try
+            {
+                listBoxBibleBook.SelectedItem = book;
+                if (chapter != null)
+                    listBoxBibleChapter.SelectedItem = chapter;
+                if (start == null)
+                    return;
+
+                listViewBibleVerses.SelectedIndices.Clear();
+                foreach (ListViewItem item in listViewBibleVerses.Items)
+                {
+                    var verse = (BibleVerse)item.Tag;
+                    if (verse.Number >= start.Number && verse.Number <= (end?.Number ?? start.Number))
+                        item.Selected = true;
+                    if (verse == start)
+                        item.EnsureVisible();
+                }
+            }
+            finally
+            {
+                _selectingBiblePassage = false;
+            }
+
+            listViewBibleVerses_SelectedIndexChanged(this, EventArgs.Empty);
+        }
+
+        #endregion Bible
+
+        private void buttonToggleLayer2_Click(object sender, EventArgs e)
+        {
+            ProjectionManager.Instance.HideText();
+        }
+
+        private void buttonToggleLayer1_Click(object sender, EventArgs e)
+        {
+            ProjectionManager.Instance.HideImage();
+        }
+
+        private void titelToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Settings.Default.SongSearchMode = SongSearchMode.Title;
+            titelToolStripMenuItem.Checked = true;
+            titelUndTextToolStripMenuItem.Checked = false;
+            SearchSongs(songSearchTextBox.Text);
+        }
+
+        private void titelUndTextToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Settings.Default.SongSearchMode = SongSearchMode.TitleAndText;
+            titelToolStripMenuItem.Checked = false;
+            titelUndTextToolStripMenuItem.Checked = true;
+            SearchSongs(songSearchTextBox.Text);
+        }
+
+        private void toolStripButtonDataFolder_Click(object sender, EventArgs e)
+        {
+            WindowsShell.Open(Settings.Default.DataDirectory);
+        }
+
+        private void toolStripButtonToggleTranslationText_Click(object sender, EventArgs e)
+        {
+            if (_songManager.CurrentSong != null)
+            {
+                if (_songManager.CurrentSong.SwitchTextAndTranlation)
+                {
+                    toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Ink);
+                    _songManager.CurrentSong.SwitchTextAndTranlation = false;
+                }
+                else
+                {
+                    toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Accent);
+                    _songManager.CurrentSong.SwitchTextAndTranlation = true;
+                }
+            }
+        }
+
+        private void openSongEditorToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if ((listViewSongs.SelectedItems.Count > 0 || listViewSetList.SelectedItems.Count > 0) && _songManager.CurrentSong != null)
+            {
+                String fn = _songManager.CurrentSong.Filename;
+                GetSongEditor().OpenSong(fn);
+            }
+            ShowAndFocusSongEditor();
+        }
+
+        private void qaSpellingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _songManager.CurrentSong.Song.QualityIssues.Set(SongQualityAssuranceIndicator.Spelling, qaSpellingToolStripMenuItem.Checked);
+            if (SaveCurrentSong())
+            {
+                UpdateQaButtonState();
+            }
+        }
+
+        private void qaTranslationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _songManager.CurrentSong.Song.QualityIssues.Set(SongQualityAssuranceIndicator.Translation, qaTranslationToolStripMenuItem.Checked);
+            if (SaveCurrentSong())
+            {
+                UpdateQaButtonState();
+            }
+        }
+
+        private void qaImagesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _songManager.CurrentSong.Song.QualityIssues.Set(SongQualityAssuranceIndicator.Images, qaImagesToolStripMenuItem.Checked);
+            if (SaveCurrentSong())
+            {
+                UpdateQaButtonState();
+            }
+        }
+
+        private void qaSegmentationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            _songManager.CurrentSong.Song.QualityIssues.Set(SongQualityAssuranceIndicator.Segmentation, qaSegmentationToolStripMenuItem.Checked);
+            if (SaveCurrentSong())
+            {
+                UpdateQaButtonState();
+            }
+        }
+
+        private bool SaveCurrentSong()
+        {
+            try
+            {
+                _songManager.SaveCurrentSong();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, StringResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        private void UpdateQaButtonState()
+        {
+            if (_songManager.CurrentSong.Song.Comment != String.Empty || _songManager.CurrentSong.Song.QualityIssues.Any())
+            {
+                toolStripButtonQA.Image = WorkspaceIcons.Get(WorkspaceIcon.Alert, WorkspaceStyle.Warning);
+            }
+            else
+            {
+                toolStripButtonQA.Image = WorkspaceIcons.Get(WorkspaceIcon.Check, WorkspaceStyle.Ink);
+            }
+        }
+
+        /// <summary>
+        /// Shows a dialog box for editing a song comment
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void qAcommentsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (_songManager.CurrentSong != null)
+            {
+                CommentDialog qd = new CommentDialog
+                {
+                    Comment = _songManager.CurrentSong.Song.Comment
+                };
+                qd.ShowDialog(this);
+                if (qd.DialogResult == DialogResult.OK)
+                {
+                    _songManager.CurrentSong.Song.Comment = qd.Comment;
+                    if (SaveCurrentSong())
+                    {
+                        UpdateQaButtonState();
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show(StringResources.NoActiveSong);
+            }
+        }
+
+        private void songDetailElement_PreviousSongClicked(object sender, SongSwitchEventArgs e)
+        {
+            if (e.Song != null)
+            {
+                int idx = listViewSetList.SelectedIndices[0];
+                if (idx > 0)
+                {
+                    listViewSetList.Items[idx - 1].Selected = true;
+                    songDetailElement.Focus();
+                }
+            }
+        }
+
+        private void songDetailElement_NextSongClicked(object sender, SongSwitchEventArgs e)
+        {
+            if (e.Song != null)
+            {
+                int idx = listViewSetList.SelectedIndices[0];
+                if (idx < listViewSetList.Items.Count - 1)
+                {
+                    listViewSetList.Items[idx + 1].Selected = true;
+                    songDetailElement.Focus();
+                }
+            }
+        }
+
+        private void buttonToggleSongViewMode_Click(object sender, EventArgs e)
+        {
+            UpdatePresenterSongViewModeButtons(SongViewMode.Structure);
+            UpdatePresenterSongViewMode(SongViewMode.Structure);
+        }
+
+        private void toolStripMenuItemLogFile_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var file = AppLogging.LatestFile();
+                if (file == null)
+                {
+                    MessageBox.Show(this, "Todavía no hay un archivo de registro disponible.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                using var viewer = new TextFileViewer { FilePath = file, Text = "Registro de actividad de Presentador" };
+                viewer.ShowDialog(this);
+            }
+            catch (Exception error)
+            {
+                log.Error(error, "No se pudo abrir el registro de actividad");
+                MessageBox.Show(this, "No se pudo abrir el registro de actividad.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void cCLISongSelectDateiToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DoImportSong();
+        }
+
+        private void Importer_SongSaved(object sender, SongSavedEventArgs e)
+        {
+            UpdateSongListItem(e.FileName);
+        }
+
+        private void toolStripButtonImportFile_Click(object sender, EventArgs e)
+        {
+            DoImportSong();
+        }
+
+        private void DoImportSong()
+        {
+            try
+            {
+                SongFileImporter importer = new SongFileImporter(Settings.Default, _songFiles);
+                importer.SongSaved += Importer_SongSaved;
+                importer.ImportDialog(this);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message, StringResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void textBoxWebVideoID_TextChanged(object sender, EventArgs e)
+        {
+            buttonPlayWebVideo.Enabled = textBoxWebVideoID.Text.Length > 0;
+        }
+
+        private void buttonPlayWebVideo_Click(object sender, EventArgs e)
+        {
+            string videoID = textBoxWebVideoID.Text;
+            Uri uri = null;
+
+            // YouTube
+            if ((WebVideoService)comboBoxWebVideoService.SelectedItem == WebVideoService.YouTube)
+            {
+                // See API documentation at https://developers.google.com/youtube/player_parameters
+                uri = new Uri("https://www.youtube.com/embed/" + videoID + "?autoplay=1&amp;controls=0&amp;modestbranding=1&amp;rel=0&amp;showinfo=0");
+            }
+            // Vimeo
+            if ((WebVideoService)comboBoxWebVideoService.SelectedItem == WebVideoService.Vimeo)
+            {
+                // See API documentation at https://developer.vimeo.com/player/embedding
+                uri = new Uri("https://player.vimeo.com/video/" + videoID + "?autoplay=1&badge=0&byline=0&portrait=0&title=0&api=0&player_id=Presentador");
+            }
+
+            if (uri != null)
+            {
+                buttonStopWebVideo.Enabled = true;
+                ProjectionManager.Instance.DisplayWebsite(uri);
+            }
+        }
+
+        private void buttonStopWebVideo_Click(object sender, EventArgs e)
+        {
+            buttonStopWebVideo.Enabled = false;
+            ProjectionManager.Instance.HideWebsite();
+        }
+
+        private void comboBoxWebVideoService_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            textBoxWebVideoID.Focus();
+        }
+
+        private void toolStripMenuItemChromaKeying_Click(object sender, EventArgs e)
+        {
+            ToggleChromaKeying(!toolStripMenuItemChromaKeying.Checked);
+        }
+
+        private void ToggleChromaKeying(bool enable)
+        {
+            ProjectionManager.Instance.ChromaKeyingEnabled = enable;
+            ProjectionManager.Instance.RedrawLayers();
+            toolStripButtonChromaKeying.Checked = enable;
+            toolStripMenuItemChromaKeying.Checked = enable;
+        }
+
+        private void toolStripMenuItemImportText_Click(object sender, EventArgs e)
+        {
+            TextImportDialog dlg = new TextImportDialog(Settings.Default);
+            DialogResult result = dlg.ShowDialog(this);
+            if (result == DialogResult.OK)
+            {
+                OpenSongInSongEditor(dlg.ImportedSong);
+            }
+        }
+
+        private void toolStripButtonImportFile_ButtonClick(object sender, EventArgs e)
+        {
+            toolStripMenuItemImportText_Click(sender, e);
+        }
+
+        private void toolStripMenuItemSongStatistics_Click(object sender, EventArgs e)
+        {
+            SongStatsticsViewer window = new SongStatsticsViewer(_songManager, _setlistStore);
+            window.SongDoubleClicked += SongStatisticsViewer_SongDoubleClicked;
+            window.Show();
+        }
+
+        private void SongStatisticsViewer_SongDoubleClicked(string title)
+        {
+            string key = _songManager.GetKeyByTitle(title);
+            if (key != null && _songManager.SongList.TryGetValue(key, out var si))
+            {
+                GetSongEditor().OpenSong(si.Filename);
+                ShowAndBringSongEditorToFront();
+            }
+        }
+
+        private void toolStripMenuItemMetadataEditor_Click(object sender, EventArgs e)
+        {
+            using var window = new SongMetadataEditor(_songManager);
+            window.ShowDialog(this);
+            LoadSongList();
+            RelinkSetlistSongs();
+        }
+
+        private void importImageToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlg = new OpenFileDialog
+            {
+                Title = StringResources.ImportImages,
+                Filter = StringResources.Images + @" (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
+                Multiselect = true
+            };
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                string dir = null;
+                if (listViewDirectoryImages.Tag != null)
+                {
+                    dir = (string)listViewDirectoryImages.Tag;
+                }
+                foreach (string file in dlg.FileNames)
+                {
+                    if (File.Exists(file))
+                    {
+                        _imgManager.ImportImage(file, dir);
+                    }
+                }
+                ReloadImageList();
+            }
+        }
+
+        private void importBibleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var dlg = new OpenFileDialog
+            {
+                Title = "Importar una edición bíblica",
+                Filter = "Biblias XML Zefania, OSIS o USFX (*.xml;*.osis;*.usfx)|*.xml;*.osis;*.usfx"
+            };
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    _bibleManager.ImportFile(dlg.FileName);
+                    log.Information("Se importó la edición bíblica {Archivo}", Path.GetFileName(dlg.FileName));
+                    reloadBibles();
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex, "No se pudo importar la edición bíblica {Archivo}", dlg.FileName);
+                    MessageBox.Show(ex.Message, StringResources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+        
+        private void vordergrundToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            splitContainerLayerContent.Panel1Collapsed = !splitContainerLayerContent.Panel1Collapsed;
+        }
+
+        private void hintergrundToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            splitContainerLayerContent.Panel2Collapsed = !splitContainerLayerContent.Panel2Collapsed;
+        }
+
+        private void splitContainerLayerContent_Panel1_ClientSizeChanged(object sender, EventArgs e)
+        {
+            hintergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel2Collapsed;
+        }
+
+        private void splitContainerLayerContent_Panel2_ClientSizeChanged(object sender, EventArgs e)
+        {
+            vordergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel1Collapsed;
+        }
+
+        private void tabPage1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonSongViewModeSequence_Click(object sender, EventArgs e)
+        {
+            UpdatePresenterSongViewModeButtons(SongViewMode.Sequence);
+            UpdatePresenterSongViewMode(SongViewMode.Sequence);
+        }
+
+        private void UpdatePresenterSongViewModeButtons(SongViewMode mode)
+        {
+            StyleViewModeButtons(mode);
+            songDetailElement.SongViewMode = mode;
+
+            if (_songManager.CurrentSong != null)
+            {
+                ShowCurrentSongDetails();
+            }
+        }
+
+        private void UpdatePresenterSongViewMode(SongViewMode mode)
+        {
+            Settings.Default.PresenterSongViewMode = mode;
+            Settings.Default.Save();
+        }
+
+    }
+}

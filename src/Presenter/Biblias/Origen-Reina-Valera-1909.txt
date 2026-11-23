@@ -1,0 +1,4 @@
+Santa Biblia — Reina Valera 1909. Dominio público.
+Fuente y declaración de derechos: https://ebible.org/spaRV1909/copyright.htm
+USFX original: https://ebible.org/Scriptures/spaRV1909_usfx.zip
+El archivo distribuido contiene el XML USFX original comprimido en GZip.

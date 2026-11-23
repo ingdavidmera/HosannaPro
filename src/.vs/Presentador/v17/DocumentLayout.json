@@ -1,0 +1,187 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Programa_Iglesia_2024\\Presentador\\src\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\properties\\settings.settings||{6D2695F9-5365-4A78-89ED-F205C045BFE6}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\properties\\settings.settings||{6D2695F9-5365-4A78-89ED-F205C045BFE6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\properties\\resources.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\properties\\resources.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\properties\\fileresources.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\properties\\fileresources.resx||{FF4D6ACA-9352-4A5F-821E-F4D6EBDCAB11}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\settings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\settings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\settingsutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\settingsutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\editor\\songeditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\editor\\songeditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\presenter\\mainwindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\presenter\\mainwindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|d:\\programa_iglesia_2024\\presentador\\src\\presenter\\constants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}|Presenter\\Presentador.csproj|solutionrelative:presenter\\constants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{67651B76-5ABD-4040-9A8F-3833130FC77D}|Core\\CoreLibraries.csproj|d:\\programa_iglesia_2024\\presentador\\src\\core\\persistence\\abstractdatabaseimporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67651B76-5ABD-4040-9A8F-3833130FC77D}|Core\\CoreLibraries.csproj|solutionrelative:core\\persistence\\abstractdatabaseimporter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Resources.resx",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\Resources.resx",
+              "RelativeDocumentMoniker": "Presenter\\Properties\\Resources.resx",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\Resources.resx",
+              "RelativeToolTip": "Presenter\\Properties\\Resources.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2024-03-25T03:07:13.49Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FileResources.resx",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\FileResources.resx",
+              "RelativeDocumentMoniker": "Presenter\\Properties\\FileResources.resx",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\FileResources.resx",
+              "RelativeToolTip": "Presenter\\Properties\\FileResources.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2024-03-25T03:07:11.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Settings.settings",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\Settings.settings",
+              "RelativeDocumentMoniker": "Presenter\\Properties\\Settings.settings",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Properties\\Settings.settings",
+              "RelativeToolTip": "Presenter\\Properties\\Settings.settings",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002767|",
+              "WhenOpened": "2024-03-25T03:06:43.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Program.cs",
+              "RelativeDocumentMoniker": "Presenter\\Program.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Program.cs",
+              "RelativeToolTip": "Presenter\\Program.cs",
+              "ViewState": "AQIAACEAAAAAAAAAAAAAAEEAAABxAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:05:51.875Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Settings.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Settings.cs",
+              "RelativeDocumentMoniker": "Presenter\\Settings.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Settings.cs",
+              "RelativeToolTip": "Presenter\\Settings.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:05:46.62Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SettingsUtil.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\SettingsUtil.cs",
+              "RelativeDocumentMoniker": "Presenter\\SettingsUtil.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\SettingsUtil.cs",
+              "RelativeToolTip": "Presenter\\SettingsUtil.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:05:43.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "SongEditor.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Editor\\SongEditor.cs",
+              "RelativeDocumentMoniker": "Presenter\\Editor\\SongEditor.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Editor\\SongEditor.cs",
+              "RelativeToolTip": "Presenter\\Editor\\SongEditor.cs",
+              "ViewState": "AQIAADsDAAAAAAAAAAAAADsDAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:04:32.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MainWindow.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Presenter\\MainWindow.cs",
+              "RelativeDocumentMoniker": "Presenter\\Presenter\\MainWindow.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Presenter\\MainWindow.cs",
+              "RelativeToolTip": "Presenter\\Presenter\\MainWindow.cs",
+              "ViewState": "AQIAAIoAAAAAAAAAAAAAAJMAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:04:26.798Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AbstractDatabaseImporter.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Core\\Persistence\\AbstractDatabaseImporter.cs",
+              "RelativeDocumentMoniker": "Core\\Persistence\\AbstractDatabaseImporter.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Core\\Persistence\\AbstractDatabaseImporter.cs",
+              "RelativeToolTip": "Core\\Persistence\\AbstractDatabaseImporter.cs",
+              "ViewState": "AQIAAA4AAAAAAAAAAAAAAA4AAAAxAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:03:31.279Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Constants.cs",
+              "DocumentMoniker": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Constants.cs",
+              "RelativeDocumentMoniker": "Presenter\\Constants.cs",
+              "ToolTip": "D:\\Programa_Iglesia_2024\\Presentador\\src\\Presenter\\Constants.cs",
+              "RelativeToolTip": "Presenter\\Constants.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAA6AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-03-25T03:03:07.392Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

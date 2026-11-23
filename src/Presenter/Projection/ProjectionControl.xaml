@@ -1,0 +1,12 @@
+﻿<UserControl x:Class="Presentador.Projection.ProjectionControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid RenderOptions.BitmapScalingMode="HighQuality" SnapsToDevicePixels="True" UseLayoutRounding="True">
+        <Image Name="projectionImageBack" Stretch="Fill" />
+        <Image Name="projectionImage" Stretch="Fill" />
+        <WebBrowser Name="webBrowser" Visibility="Collapsed" />
+        <Image Name="textImageBack" Stretch="Fill" />
+        <Image Name="textImage" Stretch="Fill" />
+        <Rectangle Name="blackoutImage" Fill="Black" Opacity="0" />
+    </Grid>
+</UserControl>

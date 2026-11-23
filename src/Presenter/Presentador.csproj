@@ -1,0 +1,339 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Presentador</RootNamespace>
+    <StartupObject>PraiseBase.Presenter.Program</StartupObject>
+    <ApplicationIcon>Resources\Computer.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationDefaultFont>Microsoft Sans Serif, 8.25pt</ApplicationDefaultFont>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Presentador.Infrastructure.csproj" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <None Update="Biblias\Reina-Valera 1909.xml.gz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Controls\CustomGroupBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\CustomGroupBox.Designer.cs">
+      <DependentUpon>CustomGroupBox.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Controls\DragAndDropListView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Controls\SearchTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Controls\SearchTextBox.Designer.cs">
+      <DependentUpon>SearchTextBox.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Editor\SongEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Editor\SongEditor.Designer.cs">
+      <DependentUpon>SongEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Editor\SongEditorChild.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Editor\SongEditorChild.Designer.cs">
+      <DependentUpon>SongEditorChild.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\AboutDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\AboutDialog.Designer.cs">
+      <DependentUpon>AboutDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\CommentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\CommentDialog.Designer.cs">
+      <DependentUpon>CommentDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\ImageDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ImageDialog.Designer.cs">
+      <DependentUpon>ImageDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\InputDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\InputDialog.Designer.cs">
+      <DependentUpon>InputDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\LocalizableForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgramSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgramSettingsDialog.Designer.cs">
+      <DependentUpon>ProgramSettingsDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\SimpleProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\SimpleProgressWindow.Designer.cs">
+      <DependentUpon>SimpleProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\SongMetadataEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\SongMetadataEditor.Designer.cs">
+      <DependentUpon>SongMetadataEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\SongStatsticsViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\SongStatsticsViewer.Designer.cs">
+      <DependentUpon>SongStatsticsViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\TextFileViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TextFileViewer.Designer.cs">
+      <DependentUpon>TextFileViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\TextImportDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TextImportDialog.Designer.cs">
+      <DependentUpon>TextImportDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\UpdateCheckDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\UpdateCheckDialog.Designer.cs">
+      <DependentUpon>UpdateCheckDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\FileResources.Designer.cs">
+      <DependentUpon>FileResources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DependentUpon>Settings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Update="Properties\StringResources.es-ES.Designer.cs">
+      <DependentUpon>StringResources.es-ES.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Update="Properties\StringResources.Designer.cs">
+      <DependentUpon>StringResources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Update="Controls\SongDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="Controls\SongDetail.Designer.cs">
+      <DependentUpon>SongDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\LoadingScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\LoadingScreen.Designer.cs">
+      <DependentUpon>LoadingScreen.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Presenter\MainWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Presenter\MainWindow.Designer.cs">
+      <DependentUpon>MainWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Forms\ProgressWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgressWindow.Designer.cs">
+      <DependentUpon>ProgressWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Importer\SongImporter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Importer\SongImporter.Designer.cs">
+      <DependentUpon>SongImporter.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Projection\ProjectionWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Projection\ProjectionWindow.Designer.cs">
+      <DependentUpon>ProjectionWindow.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Projection\ProjectionControl.xaml.cs">
+      <DependentUpon>ProjectionControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Presenter\SongBrowserDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Presenter\SongBrowserDialog.Designer.cs">
+      <DependentUpon>SongBrowserDialog.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Controls\CustomGroupBox.resx">
+      <DependentUpon>CustomGroupBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Controls\SearchTextBox.resx">
+      <DependentUpon>SearchTextBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Editor\SongEditor.en-US.resx">
+      <DependentUpon>SongEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Editor\SongEditor.resx">
+      <DependentUpon>SongEditor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Editor\SongEditorChild.en-US.resx">
+      <DependentUpon>SongEditorChild.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Editor\SongEditorChild.resx">
+      <DependentUpon>SongEditorChild.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\AboutDialog.en-US.resx">
+      <DependentUpon>AboutDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\AboutDialog.resx">
+      <DependentUpon>AboutDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\CommentDialog.en-US.resx">
+      <DependentUpon>CommentDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\CommentDialog.resx">
+      <DependentUpon>CommentDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\ImageDialog.en-US.resx">
+      <DependentUpon>ImageDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\ImageDialog.resx">
+      <DependentUpon>ImageDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\InputDialog.resx">
+      <DependentUpon>InputDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\LocalizableForm.resx">
+      <DependentUpon>LocalizableForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\ProgramSettingsDialog.en-US.resx">
+      <DependentUpon>ProgramSettingsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\ProgramSettingsDialog.resx">
+      <DependentUpon>ProgramSettingsDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SimpleProgressWindow.resx">
+      <DependentUpon>SimpleProgressWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SongMetadataEditor.en-US.resx">
+      <DependentUpon>SongMetadataEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SongMetadataEditor.resx">
+      <DependentUpon>SongMetadataEditor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SongStatsticsViewer.en-US.resx">
+      <DependentUpon>SongStatsticsViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SongStatsticsViewer.resx">
+      <DependentUpon>SongStatsticsViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\TextFileViewer.en-US.resx">
+      <DependentUpon>TextFileViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\TextFileViewer.resx">
+      <DependentUpon>TextFileViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\TextImportDialog.en-US.resx">
+      <DependentUpon>TextImportDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\TextImportDialog.resx">
+      <DependentUpon>TextImportDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\UpdateCheckDialog.en-US.resx">
+      <DependentUpon>UpdateCheckDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\UpdateCheckDialog.resx">
+      <DependentUpon>UpdateCheckDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\FileResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>FileResources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\StringResources.es-ES.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringResources.es-ES.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\StringResources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>StringResources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Controls\SongDetail.resx">
+      <DependentUpon>SongDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\LoadingScreen.resx">
+      <DependentUpon>LoadingScreen.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Presenter\MainWindow.en-US.resx">
+      <DependentUpon>MainWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Presenter\MainWindow.resx">
+      <DependentUpon>MainWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\ProgressWindow.resx">
+      <DependentUpon>ProgressWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Presenter\SongBrowserDialog.en-US.resx">
+      <DependentUpon>SongBrowserDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Importer\SongImporter.en-US.resx">
+      <DependentUpon>SongImporter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Importer\SongImporter.resx">
+      <DependentUpon>SongImporter.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Projection\ProjectionWindow.resx">
+      <DependentUpon>ProjectionWindow.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Presenter\SongBrowserDialog.resx">
+      <DependentUpon>SongBrowserDialog.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Update="Properties\Settings.settings">
+      <Generator>PublicSettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+</Project>
