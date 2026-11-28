@@ -529,7 +529,7 @@ namespace Presentador.Properties {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Lista de canciones del presentador de PraiseBase.
+        ///   Busca una cadena traducida similar a Lista de canciones de HosannaPro.
         /// </summary>
         public static string SetlistFile {
             get {
@@ -813,15 +813,6 @@ namespace Presentador.Properties {
         public static string UnableToRemoveLastElement {
             get {
                 return ResourceManager.GetString("UnableToRemoveLastElement", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Hay disponible una actualización a la versión {0} (tienes la versión {1})..
-        /// </summary>
-        public static string UpdateAvailable {
-            get {
-                return ResourceManager.GetString("UpdateAvailable", resourceCulture);
             }
         }
         

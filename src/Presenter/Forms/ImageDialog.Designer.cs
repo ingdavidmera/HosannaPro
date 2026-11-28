@@ -31,18 +31,18 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ImageDialog));
             this.treeViewDirs = new System.Windows.Forms.TreeView();
             this.listViewImages = new System.Windows.Forms.ListView();
-            this.buttonCancel = new System.Windows.Forms.Button();
-            this.buttonOK = new System.Windows.Forms.Button();
-            this.checkBoxForAll = new System.Windows.Forms.CheckBox();
-            this.tabControlBackgroundType = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.buttonSelectColor = new System.Windows.Forms.Button();
-            this.pictureBoxColor = new System.Windows.Forms.PictureBox();
+            this.buttonCancel = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonOK = new DevExpress.XtraEditors.SimpleButton();
+            this.checkBoxForAll = new DevExpress.XtraEditors.CheckEdit();
+            this.tabControlBackgroundType = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPage1 = new DevExpress.XtraTab.XtraTabPage();
+            this.tabPage2 = new DevExpress.XtraTab.XtraTabPage();
+            this.buttonSelectColor = new DevExpress.XtraEditors.SimpleButton();
+            this.pictureBoxColor = new DevExpress.XtraEditors.ColorEdit();
             this.tabControlBackgroundType.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxColor)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxColor.Properties)).BeginInit();
             this.SuspendLayout();
             // 
             // treeViewDirs
@@ -67,30 +67,27 @@
             resources.ApplyResources(this.buttonCancel, "buttonCancel");
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // buttonOK
             // 
             resources.ApplyResources(this.buttonOK, "buttonOK");
             this.buttonOK.Name = "buttonOK";
-            this.buttonOK.UseVisualStyleBackColor = true;
             this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
             // 
             // checkBoxForAll
             // 
             resources.ApplyResources(this.checkBoxForAll, "checkBoxForAll");
             this.checkBoxForAll.Name = "checkBoxForAll";
-            this.checkBoxForAll.UseVisualStyleBackColor = true;
             // 
             // tabControlBackgroundType
             // 
-            this.tabControlBackgroundType.Controls.Add(this.tabPage1);
-            this.tabControlBackgroundType.Controls.Add(this.tabPage2);
+            this.tabControlBackgroundType.TabPages.Add(this.tabPage1);
+            this.tabControlBackgroundType.TabPages.Add(this.tabPage2);
             resources.ApplyResources(this.tabControlBackgroundType, "tabControlBackgroundType");
             this.tabControlBackgroundType.Name = "tabControlBackgroundType";
-            this.tabControlBackgroundType.SelectedIndex = 0;
-            this.tabControlBackgroundType.SelectedIndexChanged += new System.EventHandler(this.tabControlBackgroundType_SelectedIndexChanged);
+            this.tabControlBackgroundType.SelectedTabPageIndex = 0;
+            this.tabControlBackgroundType.SelectedPageChanged += this.tabControlBackgroundType_SelectedIndexChanged;
             // 
             // tabPage1
             // 
@@ -98,7 +95,6 @@
             this.tabPage1.Controls.Add(this.listViewImages);
             resources.ApplyResources(this.tabPage1, "tabPage1");
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.UseVisualStyleBackColor = true;
             // 
             // tabPage2
             // 
@@ -106,24 +102,18 @@
             this.tabPage2.Controls.Add(this.pictureBoxColor);
             resources.ApplyResources(this.tabPage2, "tabPage2");
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // buttonSelectColor
             // 
             resources.ApplyResources(this.buttonSelectColor, "buttonSelectColor");
             this.buttonSelectColor.Name = "buttonSelectColor";
-            this.buttonSelectColor.UseVisualStyleBackColor = true;
             this.buttonSelectColor.Click += new System.EventHandler(this.buttonSelectColor_Click);
             // 
             // pictureBoxColor
             // 
-            this.pictureBoxColor.BackColor = System.Drawing.Color.Black;
-            this.pictureBoxColor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBoxColor.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.pictureBoxColor, "pictureBoxColor");
+            this.pictureBoxColor.Color = System.Drawing.Color.Black;
             this.pictureBoxColor.Name = "pictureBoxColor";
-            this.pictureBoxColor.TabStop = false;
-            this.pictureBoxColor.Click += new System.EventHandler(this.pictureBoxColor_Click);
             // 
             // ImageDialog
             // 
@@ -143,7 +133,7 @@
             this.tabControlBackgroundType.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxColor)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxColor.Properties)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -153,13 +143,13 @@
 
 		private System.Windows.Forms.TreeView treeViewDirs;
 		private System.Windows.Forms.ListView listViewImages;
-		private System.Windows.Forms.Button buttonCancel;
-        private System.Windows.Forms.Button buttonOK;
-		private System.Windows.Forms.CheckBox checkBoxForAll;
-        private System.Windows.Forms.TabControl tabControlBackgroundType;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.TabPage tabPage2;
-        private System.Windows.Forms.Button buttonSelectColor;
-        private System.Windows.Forms.PictureBox pictureBoxColor;
+		private DevExpress.XtraEditors.SimpleButton buttonCancel;
+        private DevExpress.XtraEditors.SimpleButton buttonOK;
+		private DevExpress.XtraEditors.CheckEdit checkBoxForAll;
+        private DevExpress.XtraTab.XtraTabControl tabControlBackgroundType;
+        private DevExpress.XtraTab.XtraTabPage tabPage1;
+        private DevExpress.XtraTab.XtraTabPage tabPage2;
+        private DevExpress.XtraEditors.SimpleButton buttonSelectColor;
+        private DevExpress.XtraEditors.ColorEdit pictureBoxColor;
 	}
 }

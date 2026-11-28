@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -27,7 +25,7 @@ using Presentador.Properties;
 
 namespace Presentador.Projection
 {
-    public partial class ProjectionWindow : Form
+    public partial class ProjectionWindow : DevExpress.XtraEditors.XtraForm
     {
         private Bitmap _previewImage;
         private Bitmap _previewText;
@@ -35,6 +33,7 @@ namespace Presentador.Projection
 
         internal string DeviceName { get; private set; }
         internal bool IsShowingWebsite => Control.IsShowingWebsite;
+        protected override bool ShowWithoutActivation => true;
 
         public ProjectionWindow(Screen screen)
         {
@@ -65,9 +64,10 @@ namespace Presentador.Projection
             Control.BlackOut(enable, animate ? Settings.Default.ProjectionFadeTime : 0);
         }
 
-        public void DisplayImage(Bitmap bitmap, int fadeTime)
+        public void DisplayImage(Bitmap bitmap, int fadeTime, ProjectionTransition? transition = null)
         {
-            ReplaceFrame(ref _previewImage, bitmap, frame => Control.SetProjectionImage(frame, fadeTime, Settings.Default.ProjectionTransition));
+            ReplaceFrame(ref _previewImage, bitmap, frame =>
+                Control.SetProjectionImage(frame, fadeTime, transition ?? Settings.Default.ProjectionTransition));
         }
 
         public void HideImage(int fadeTime)

@@ -3,8 +3,8 @@ using Presentador.Model.Statistics;
 
 namespace Presentador.Persistence
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for StatisticsReaderTest and is intended
     ///to contain all StatisticsReaderTest Unit Tests
@@ -56,7 +56,7 @@ namespace Presentador.Persistence
         {
             StatisticsReader target = new StatisticsReader();
             string filename = "Resources/statistics/statistics.xml";
-            
+
             Statistics expected = new Statistics();
 
             var date = new StatisticsDate(2012, 12, 15);
@@ -92,7 +92,7 @@ namespace Presentador.Persistence
                 Count = 1
             };
             date.Items.Add(item.Identifier, item);
-            
+
             expected.Dates.Add(date.Identifier, date);
 
             Statistics actual = target.read(filename);

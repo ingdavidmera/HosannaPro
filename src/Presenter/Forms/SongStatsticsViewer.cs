@@ -1,20 +1,21 @@
-﻿using Presentador.Manager;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+using DevExpress.XtraGrid.Views.Grid;
+using Presentador.Controls;
+using Presentador.Manager;
 using Presentador.Model;
 using Presentador.Model.Song;
 using Presentador.Persistence;
-using Presentador.Setlists;
 using Presentador.Properties;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Windows.Forms;
+using Presentador.Setlists;
 
 namespace Presentador.Forms
 {
-    public partial class SongStatsticsViewer : Form
+    public partial class SongStatsticsViewer : DevExpress.XtraEditors.XtraForm
     {
         private static Serilog.ILogger log => Serilog.Log.ForContext(typeof(SongStatsticsViewer));
 
@@ -22,7 +23,7 @@ namespace Presentador.Forms
         private readonly SongManager _songManager;
         private readonly ISetlistStore _setlistStore;
 
-        private int sortColumn = 0;
+        private readonly GridView _view;
 
         public delegate void SongDoubleClick(string message);
         public event SongDoubleClick SongDoubleClicked;
@@ -30,6 +31,49 @@ namespace Presentador.Forms
         public SongStatsticsViewer(SongManager songManager, ISetlistStore setlistStore)
         {
             InitializeComponent();
+            Padding = new Padding(8);
+            listViewTable.Dock = DockStyle.Fill;
+            statusStrip1.Dock = DockStyle.Bottom;
+            var dates = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top, AutoSize = true, ColumnCount = 4, RowCount = 1
+            };
+            dates.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            dates.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            dates.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            dates.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            labelStartDate.AutoSize = labelEndDate.AutoSize = true;
+            labelStartDate.Anchor = labelEndDate.Anchor = AnchorStyles.Left;
+            dateTimePickerStart.Dock = dateTimePickerEnd.Dock = DockStyle.Fill;
+            dates.Controls.Add(labelStartDate, 0, 0);
+            dates.Controls.Add(dateTimePickerStart, 1, 0);
+            dates.Controls.Add(labelEndDate, 2, 0);
+            dates.Controls.Add(dateTimePickerEnd, 3, 0);
+            Controls.Add(dates);
+            listViewTable.BringToFront();
+            _view = WorkspaceStyle.CreateReadOnlyGrid(listViewTable);
+            var labels = new ComponentResourceManager(typeof(SongStatsticsViewer));
+            var title = _view.Columns.AddVisible(nameof(SongStatisticsItem.Title), labels.GetString("columnHeaderName.Text"));
+            title.Width = 240;
+            title.SortOrder = DevExpress.Data.ColumnSortOrder.Ascending;
+            _view.Columns.AddVisible(nameof(SongStatisticsItem.Author), labels.GetString("columnHeaderAuthor.Text")).Width = 160;
+            _view.Columns.AddVisible(nameof(SongStatisticsItem.CCLI), labels.GetString("columnHeaderCCLI.Text")).Width = 85;
+            _view.Columns.AddVisible(nameof(SongStatisticsItem.Count), labels.GetString("columnHeaderNumber.Text")).Width = 65;
+            var last = _view.Columns.AddVisible(nameof(SongStatisticsItem.LastUsed), labels.GetString("columnHeaderLatestUsed.Text"));
+            last.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            last.DisplayFormat.FormatString = "d";
+            _view.RowCellClick += (_, _) => CopyFocusedTitle();
+            _view.FocusedRowChanged += (_, _) =>
+            {
+                if (listViewTable.ContainsFocus)
+                    CopyFocusedTitle();
+            };
+            _view.DoubleClick += (_, _) =>
+            {
+                if (_view.CalcHitInfo(listViewTable.PointToClient(MousePosition)).InRow &&
+                    _view.GetFocusedRow() is SongStatisticsItem song)
+                    SongDoubleClicked?.Invoke(song.Title);
+            };
             _songManager = songManager;
             _setlistStore = setlistStore;
             _setlistDir = Settings.Default.DataDirectory + Path.DirectorySeparatorChar + Settings.Default.SetListDir;
@@ -40,18 +84,16 @@ namespace Presentador.Forms
             var startTime = new DateTime(DateTime.Now.Year, 1, 1, 0, 0, 0);
             var endTime = DateTime.Now;
 
-            dateTimePickerStart.Value = startTime;
-            dateTimePickerEnd.Value = endTime;
-
-            PopulateTable(_setlistDir, startTime, endTime);
+            dateTimePickerStart.DateTime = startTime;
+            dateTimePickerEnd.DateTime = endTime;
         }
 
         private void PopulateTable(string setlistDir, DateTime startTime, DateTime endTime)
         {
             if (Directory.Exists(setlistDir))
             {
-                listViewTable.Items.Clear();
-                if (startTime <= endTime)
+                listViewTable.DataSource = null;
+                if (startTime.Date <= endTime.Date)
                 {
                     Dictionary<string, SongStatisticsItem> entries = new Dictionary<string, SongStatisticsItem>();
                     var myFiles = Directory.EnumerateFiles(setlistDir, "*", SearchOption.AllDirectories)
@@ -59,7 +101,7 @@ namespace Presentador.Forms
                     foreach (string f in myFiles)
                     {
                         var fileWriteTime = File.GetLastWriteTime(f);
-                        if (startTime < fileWriteTime && endTime > fileWriteTime)
+                        if (startTime.Date <= fileWriteTime.Date && fileWriteTime.Date <= endTime.Date)
                         {
                             foreach (Song s in ReadSetListFile(f).DistinctBy(item => item.Title))
                             {
@@ -73,7 +115,9 @@ namespace Presentador.Forms
                                 }
                                 else
                                 {
-                                    entries.Add(s.Title, new SongStatisticsItem() {
+                                    entries.Add(s.Title, new SongStatisticsItem()
+                                    {
+                                        Title = s.Title,
                                         Count = 1,
                                         LastUsed = fileWriteTime,
                                         CCLI = s.CcliIdentifier,
@@ -84,24 +128,8 @@ namespace Presentador.Forms
                         }
                     }
 
-                    int numSongs = 0;
-                    int numTotal = 0;
-                    var keys = entries.Keys.ToList();
-                    keys.Sort();
-                    foreach (var key in keys)
-                    {
-                        var entry = entries[key];
-                        ListViewItem listitem = new ListViewItem(key);
-                        listitem.SubItems.Add(entry.Author);
-                        listitem.SubItems.Add(entry.CCLI);
-                        listitem.SubItems.Add(entry.Count.ToString());
-                        listitem.SubItems.Add(entry.LastUsed.ToString("d"));
-                        listViewTable.Items.Add(listitem);
-                        numSongs++;
-                        numTotal += entry.Count;
-                    }
-
-                    toolStripStatusLabelSongs.Text = string.Format(StringResources.SongsCount, numSongs);
+                    listViewTable.DataSource = entries.Values.ToList();
+                    toolStripStatusLabelSongs.Text = string.Format(StringResources.SongsCount, entries.Count);
                     toolStripStatusLabelTimeRange.Text = string.Format(StringResources.TimeRangeFromTo, startTime.ToString("d"), endTime.ToString("d"));
                 }
                 else
@@ -130,7 +158,8 @@ namespace Presentador.Forms
                         }
                         else
                         {
-                            list.Add(new Song() {
+                            list.Add(new Song()
+                            {
                                 Title = i
                             });
                             log.Warning("La canción {Titulo} de la lista {Archivo} no está en la biblioteca", i, fileName);
@@ -145,24 +174,18 @@ namespace Presentador.Forms
             return list;
         }
 
-        private void dateTimePickerStart_ValueChanged(object sender, EventArgs e)
+        private void DateRangeChanged(object sender, EventArgs e)
         {
-            PopulateTable(_setlistDir, dateTimePickerStart.Value, dateTimePickerEnd.Value);
+            if (dateTimePickerStart.EditValue is DateTime start && dateTimePickerEnd.EditValue is DateTime end)
+                PopulateTable(_setlistDir, start, end);
         }
 
-        private void dateTimePickerEnd_ValueChanged(object sender, EventArgs e)
+        private void CopyFocusedTitle()
         {
-            PopulateTable(_setlistDir, dateTimePickerStart.Value, dateTimePickerEnd.Value);
-        }
-
-        private void listViewTable_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ListView lv = (ListView)sender;
-            if (lv.SelectedItems.Count > 0)
+            if (_view.GetFocusedRow() is SongStatisticsItem { Title.Length: > 0 } song)
             {
-                var selectedSong = lv.SelectedItems[0].Text;
-                Clipboard.SetText(selectedSong);
-                ShowNotification(string.Format(StringResources.CopiedIntoClipBoard, selectedSong));
+                Clipboard.SetText(song.Title);
+                ShowNotification(string.Format(StringResources.CopiedIntoClipBoard, song.Title));
             }
         }
 
@@ -179,123 +202,15 @@ namespace Presentador.Forms
             timerNotification.Stop();
         }
 
-        private void listViewTable_ColumnClick(object sender, ColumnClickEventArgs e)
-        {
-            // Determine whether the column is the same as the last column clicked.
-            if (e.Column != sortColumn)
-            {
-                // Set the sort column to the new column.
-                sortColumn = e.Column;
-                // Set the sort order to ascending by default.
-                listViewTable.Sorting = SortOrder.Ascending;
-            }
-            else
-            {
-                // Determine what the last sort order was and change it.
-                if (listViewTable.Sorting == SortOrder.Ascending)
-                    listViewTable.Sorting = SortOrder.Descending;
-                else
-                    listViewTable.Sorting = SortOrder.Ascending;
-            }
-
-            // Call the sort method to manually sort.
-            listViewTable.Sort();
-            // Set the ListViewItemSorter property to a new ListViewItemComparer
-            // object.
-            if (e.Column == 4)
-            {
-                listViewTable.ListViewItemSorter = new ListViewDateItemComparer(e.Column, listViewTable.Sorting);
-            }
-            else
-            {
-                listViewTable.ListViewItemSorter = new ListViewItemComparer(e.Column, listViewTable.Sorting);
-            }
-        }
-
-        private void listViewTable_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            ListView lv = (ListView)sender;
-            if (lv.SelectedItems.Count > 0)
-            {
-                var selectedSong = lv.SelectedItems[0].Text;
-                SongDoubleClicked?.Invoke(selectedSong);
-            }
-        }
     }
 
     class SongStatisticsItem
     {
+        public string Title { get; init; }
         public string Author { get; set; }
         public string CCLI { get; set; }
         public int Count { get; set; }
         public DateTime LastUsed { get; set; }
     }
 
-    // Implements the manual sorting of items by columns.
-    class ListViewItemComparer : IComparer
-    {
-        private int col;
-        private SortOrder order;
-        public ListViewItemComparer()
-        {
-            col = 0;
-            order = SortOrder.Ascending;
-        }
-        public ListViewItemComparer(int column, SortOrder order)
-        {
-            col = column;
-            this.order = order;
-        }
-        public int Compare(object x, object y)
-        {
-            int returnVal = -1;
-            returnVal = string.Compare(((ListViewItem)x).SubItems[col].Text, ((ListViewItem)y).SubItems[col].Text);
-            // Determine whether the sort order is descending.
-            if (order == SortOrder.Descending)
-                // Invert the value returned by String.Compare.
-                returnVal *= -1;
-            return returnVal;
-        }
-    }
-
-    class ListViewDateItemComparer : IComparer
-    {
-        private int col;
-        private SortOrder order;
-        public ListViewDateItemComparer()
-        {
-            col = 0;
-            order = SortOrder.Ascending;
-        }
-        public ListViewDateItemComparer(int column, SortOrder order)
-        {
-            col = column;
-            this.order = order;
-        }
-        public int Compare(object x, object y)
-        {
-            int returnVal;
-            // Determine whether the type being compared is a date type.
-            try
-            {
-                // Parse the two objects passed as a parameter as a DateTime.
-                DateTime firstDate = DateTime.Parse(((ListViewItem)x).SubItems[col].Text);
-                DateTime secondDate = DateTime.Parse(((ListViewItem)y).SubItems[col].Text);
-                // Compare the two dates.
-                returnVal = DateTime.Compare(firstDate, secondDate);
-            }
-            // If neither compared object has a valid date format, compare
-            // as a string.
-            catch
-            {
-                // Compare the two items as a string.
-                returnVal = string.Compare(((ListViewItem)x).SubItems[col].Text, ((ListViewItem)y).SubItems[col].Text);
-            }
-            // Determine whether the sort order is descending.
-            if (order == SortOrder.Descending)
-                // Invert the value returned by String.Compare.
-                returnVal *= -1;
-            return returnVal;
-        }
-    }
 }

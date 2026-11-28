@@ -15,20 +15,24 @@ public partial class MainWindow
         {
             GetSongEditor().CreateNewSong();
             ShowAndBringSongEditorToFront();
-        }) { Name = "newSongMenuItem" };
+        })
+        { Name = "newSongMenuItem" };
         dateiToolStripMenuItem.DropDownItems.Insert(0, newSong);
 
         var review = new ToolStripMenuItem("Mantenimiento de la biblioteca…",
             WorkspaceIcons.Get(WorkspaceIcon.Check, WorkspaceStyle.Ink), (_, _) => ShowLibraryMaintenance())
-            { Name = "libraryMaintenanceMenuItem" };
+        { Name = "libraryMaintenanceMenuItem" };
         dateiToolStripMenuItem.DropDownItems.Insert(dateiToolStripMenuItem.DropDownItems.IndexOf(toolStripMenuItemMetadataEditor), review);
 
         var backup = new ToolStripMenuItem("Guardar copia de configuración…",
             WorkspaceIcons.Get(WorkspaceIcon.Save, WorkspaceStyle.Ink), (_, _) => BackupConfiguration())
-            { Name = "backupConfigurationMenuItem", Enabled = _settingsStore != null };
+        { Name = "backupConfigurationMenuItem", Enabled = _settingsStore != null };
         einstellungenToolStripMenuItem.DropDownItems.Add(backup);
 
-        var bible = new ToolStripMenuItem("Reina-Valera SBT 2023 en el sitio oficial…", null, (_, _) => OpenCurrentReinaValera());
+        var bible = new ToolStripMenuItem("Reina-Valera SBT 2023 en el sitio oficial…", null, (_, _) => OpenCurrentReinaValera())
+        {
+            Name = "reinaValeraOnlineMenuItem"
+        };
         importToolStripMenuItem.DropDownItems.Insert(importToolStripMenuItem.DropDownItems.IndexOf(importBibleToolStripMenuItem) + 1, bible);
     }
 

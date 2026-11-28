@@ -1,8 +1,6 @@
-﻿/*
- *   PraiseBase Presenter
+/*
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -25,16 +23,15 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using Presentador.Model;
-using Presentador.Properties;
-using Presentador.Projection;
-using PraiseBase.Presenter;
 using Presentador.Controls;
+using Presentador.Model;
+using Presentador.Projection;
+using Presentador.Properties;
 using Presentador.Setlists;
 
 namespace Presentador.Forms
 {
-    public partial class ProgramSettingsDialog : Form
+    public partial class ProgramSettingsDialog : DevExpress.XtraEditors.XtraForm
     {
         private readonly Settings _settings;
 
@@ -45,6 +42,9 @@ namespace Presentador.Forms
             InitializeComponent();
             BackColor = WorkspaceStyle.Canvas;
             WorkspaceStyle.StyleTabs(tabControl1);
+            WorkspaceStyle.StyleTabPage(tabPage1, WorkspaceIcon.Settings);
+            WorkspaceStyle.StyleTabPage(tabPage3, WorkspaceIcon.Monitor);
+            WorkspaceStyle.StyleTabPage(tabPage5, WorkspaceIcon.Folder);
             WorkspaceStyle.StyleButtons(this);
             WorkspaceStyle.StyleButton(exitButton, primary: true);
             ArrangeResizableDialog();
@@ -64,7 +64,7 @@ namespace Presentador.Forms
                 actions.Controls.Add(button);
             }
 
-            foreach (TabPage page in tabControl1.TabPages)
+            foreach (DevExpress.XtraTab.XtraTabPage page in tabControl1.TabPages)
             {
                 page.AutoScrollMinSize = page.ClientSize;
                 page.AutoScroll = true;
@@ -108,7 +108,7 @@ namespace Presentador.Forms
 
             // Line spacing
             UpdateLineSpacing();
-            
+
             // Text orientation
             UpdateOrientation();
 
@@ -226,7 +226,7 @@ namespace Presentador.Forms
 
         private void settingsWindow_Load(object sender, EventArgs e)
         {
-            tabControl1.SelectedIndex = _settings.SettingsLastTabIndex;
+            tabControl1.SelectedTabPageIndex = Math.Clamp(_settings.SettingsLastTabIndex, 0, tabControl1.TabPages.Count - 1);
             UpdateLabels();
         }
 
@@ -321,7 +321,7 @@ namespace Presentador.Forms
         {
             for (int i = 0; i < listBoxTags.Items.Count; i++)
             {
-                if (listBoxTags.GetSelected(i))
+                if (listBoxTags.SelectedIndices.Contains(i))
                 {
                     _settings.Tags.Remove(listBoxTags.Items[i].ToString());
                 }
@@ -356,7 +356,7 @@ namespace Presentador.Forms
         {
             for (int i = 0; i < listBoxLanguages.Items.Count; i++)
             {
-                if (listBoxLanguages.GetSelected(i))
+                if (listBoxLanguages.SelectedIndices.Contains(i))
                 {
                     _settings.Languages.Remove(listBoxLanguages.Items[i].ToString());
                 }
@@ -391,7 +391,7 @@ namespace Presentador.Forms
         {
             for (int i = 0; i < listBoxSongParts.Items.Count; i++)
             {
-                if (listBoxSongParts.GetSelected(i))
+                if (listBoxSongParts.SelectedIndices.Contains(i))
                 {
                     _settings.SongParts.Remove(listBoxSongParts.Items[i].ToString());
                 }
@@ -464,7 +464,7 @@ namespace Presentador.Forms
                 UpdateLabels();
             }
         }
-        
+
         private void buttonSourceFont_Click(object sender, EventArgs e)
         {
             FontDialog fontDlg = new FontDialog
@@ -500,7 +500,7 @@ namespace Presentador.Forms
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            _settings.SettingsLastTabIndex = tabControl1.SelectedIndex;
+            _settings.SettingsLastTabIndex = tabControl1.SelectedTabPageIndex;
         }
 
         private void checkBoxUseMasterFormat_CheckedChanged(object sender, EventArgs e)
@@ -534,10 +534,10 @@ namespace Presentador.Forms
         {
             _settings.ProjectionMasterLineSpacing = (int)numericUpDownLineSpacing.Value;
         }
-        
+
         private void checkBoxOutlineEnabled_CheckedChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterOutlineEnabled = ((CheckBox)sender).Checked;
+            _settings.ProjectionMasterOutlineEnabled = ((DevExpress.XtraEditors.CheckEdit)sender).Checked;
             EnableOutlineFormElements(_settings.ProjectionMasterOutlineEnabled);
         }
 
@@ -564,12 +564,12 @@ namespace Presentador.Forms
 
         private void numericUpDownOutlineSize_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterOutlineSize = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterOutlineSize = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
-        
+
         private void checkBoxShadowEnabled_CheckedChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterShadowEnabled = ((CheckBox)sender).Checked;
+            _settings.ProjectionMasterShadowEnabled = ((DevExpress.XtraEditors.CheckEdit)sender).Checked;
             EnableShadowFormElements(_settings.ProjectionMasterShadowEnabled);
         }
 
@@ -600,17 +600,17 @@ namespace Presentador.Forms
 
         private void numericUpDownShadowDistance_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterShadowDistance = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterShadowDistance = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownShadowSize_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterShadowSize = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterShadowSize = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownShadowDirection_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterShadowDirection = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterShadowDirection = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void buttonProjectionBackgroundColor_Click(object sender, EventArgs e)
@@ -628,55 +628,55 @@ namespace Presentador.Forms
 
         private void numericUpDownHorizontalTextPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterHorizontalTextPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterHorizontalTextPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownVerticalTextPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterVerticalTextPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterVerticalTextPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownHorizontalHeaderPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterHorizontalHeaderPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterHorizontalHeaderPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownVerticalHeaderPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterVerticalHeaderPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterVerticalHeaderPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownHorizontalFooterPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterHorizontalFooterPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterHorizontalFooterPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void numericUpDownVerticalFooterPadding_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterVerticalFooterPadding = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterVerticalFooterPadding = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void comboBoxTextOrientation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int index = ((ComboBox)sender).SelectedIndex;
+            int index = ((DevExpress.XtraEditors.ComboBoxEdit)sender).SelectedIndex;
             _settings.ProjectionMasterHorizontalTextOrientation = getHorizontalOrientationByIndex(index);
         }
 
         private void comboBoxVerticalTextOrientation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int index = ((ComboBox)sender).SelectedIndex;
+            int index = ((DevExpress.XtraEditors.ComboBoxEdit)sender).SelectedIndex;
             _settings.ProjectionMasterVerticalTextOrientation = getVerticalTextOrientationByIndex(index);
         }
-        
+
         private void comboBoxHeaderOrientation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int index = ((ComboBox)sender).SelectedIndex;
+            int index = ((DevExpress.XtraEditors.ComboBoxEdit)sender).SelectedIndex;
             _settings.ProjectionMasterHorizontalHeaderOrientation = getHorizontalOrientationByIndex(index);
         }
 
         private void comboBoxFooterOrientation_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int index = ((ComboBox)sender).SelectedIndex;
+            int index = ((DevExpress.XtraEditors.ComboBoxEdit)sender).SelectedIndex;
             _settings.ProjectionMasterHorizontalFooterOrientation = getHorizontalOrientationByIndex(index);
         }
 
@@ -779,12 +779,12 @@ namespace Presentador.Forms
 
         private void numericUpDownHorizontalTranslationTextOffset_ValueChanged(object sender, EventArgs e)
         {
-            _settings.ProjectionMasterHorizontalTranslationTextOffset = (int)((NumericUpDown)sender).Value;
+            _settings.ProjectionMasterHorizontalTranslationTextOffset = (int)((DevExpress.XtraEditors.SpinEdit)sender).Value;
         }
 
         private void comboBoxProjectionBackgroundImageFit_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int index = ((ComboBox)sender).SelectedIndex;
+            int index = ((DevExpress.XtraEditors.ComboBoxEdit)sender).SelectedIndex;
             _settings.ProjectionBackgroundImageFit = getProjectionBackgroundImageFitByIndex(index);
         }
 

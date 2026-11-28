@@ -370,7 +370,7 @@
     <value>buttonAddItem</value>
   </data>
   <data name="&gt;&gt;buttonAddItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonAddItem.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -406,7 +406,7 @@
     <value>buttonAddSlide</value>
   </data>
   <data name="&gt;&gt;buttonAddSlide.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonAddSlide.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -478,7 +478,7 @@
     <value>buttonDuplicateSlide</value>
   </data>
   <data name="&gt;&gt;buttonDuplicateSlide.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonDuplicateSlide.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -544,7 +544,7 @@
     <value>buttonMoveUp</value>
   </data>
   <data name="&gt;&gt;buttonMoveUp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonMoveUp.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -580,7 +580,7 @@
     <value>buttonMoveDown</value>
   </data>
   <data name="&gt;&gt;buttonMoveDown.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonMoveDown.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -616,7 +616,7 @@
     <value>buttonDelItem</value>
   </data>
   <data name="&gt;&gt;buttonDelItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonDelItem.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel1</value>
@@ -667,7 +667,7 @@
     <value>buttonSequencePartRemove</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartRemove.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartRemove.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel2</value>
@@ -703,7 +703,7 @@
     <value>buttonSequencePartDown</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartDown.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartDown.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel2</value>
@@ -739,7 +739,7 @@
     <value>buttonSequencePartUp</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartUp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartUp.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel2</value>
@@ -775,7 +775,7 @@
     <value>buttonSequencePartAdd</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartAdd.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSequencePartAdd.Parent" xml:space="preserve">
     <value>splitContainerStrctureSequence.Panel2</value>

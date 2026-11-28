@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -38,7 +36,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
 
         protected override void ParseAdditionalFields(XmlElement xmlRoot, PowerPraiseSong sng)
         {
-            var song = (ExtendedPowerPraiseSong) sng;
+            var song = (ExtendedPowerPraiseSong)sng;
 
             // Comment
             if (xmlRoot["general"] != null && xmlRoot["general"]["comment"] != null)
@@ -94,9 +92,9 @@ namespace Presentador.Persistence.PowerPraise.Extended
                 if (elem.Name == "issue")
                 {
                     foreach (
-                        SongQualityAssuranceIndicator i in Enum.GetValues(typeof (SongQualityAssuranceIndicator)))
+                        SongQualityAssuranceIndicator i in Enum.GetValues(typeof(SongQualityAssuranceIndicator)))
                     {
-                        if (elem.InnerText == Enum.GetName(typeof (SongQualityAssuranceIndicator), i))
+                        if (elem.InnerText == Enum.GetName(typeof(SongQualityAssuranceIndicator), i))
                         {
                             song.QualityIssues.Add(i);
                         }
@@ -110,7 +108,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
             var list = new SongAuthors();
             var i = 0;
             list.AddRange(
-                value.Split(new[] {';'}, StringSplitOptions.RemoveEmptyEntries)
+                value.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
                     .Select(s => ParseAuthorFromString(i++, s)));
             return list;
         }

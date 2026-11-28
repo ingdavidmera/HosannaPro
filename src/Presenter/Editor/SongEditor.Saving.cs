@@ -18,9 +18,11 @@ public partial class SongEditor
     {
         saveAsToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.Shift | Keys.S;
         var copy = new ToolStripMenuItem("Guardar una copia…", WorkspaceIcons.Get(WorkspaceIcon.Duplicate, WorkspaceStyle.Ink),
-            (_, _) => SaveActive(SaveMode.Copy)) { Name = "saveSongCopyMenuItem" };
+            (_, _) => SaveActive(SaveMode.Copy))
+        { Name = "saveSongCopyMenuItem" };
         var all = new ToolStripMenuItem("Guardar todas las canciones", WorkspaceIcons.Get(WorkspaceIcon.Save, WorkspaceStyle.Ink),
-            (_, _) => SaveAll()) { Name = "saveAllSongsMenuItem", ShortcutKeys = Keys.Control | Keys.Alt | Keys.S };
+            (_, _) => SaveAll())
+        { Name = "saveAllSongsMenuItem", ShortcutKeys = Keys.Control | Keys.Alt | Keys.S };
         var index = fileMenu.DropDownItems.IndexOf(saveAsToolStripMenuItem) + 1;
         fileMenu.DropDownItems.Insert(index, copy);
         fileMenu.DropDownItems.Insert(index + 1, all);

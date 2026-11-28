@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -63,7 +61,7 @@ namespace Presentador.Util
 
             var ic = new ImageConverter();
             var btImage1 = new byte[1];
-            btImage1 = (byte[]) ic.ConvertTo(bmp, btImage1.GetType());
+            btImage1 = (byte[])ic.ConvertTo(bmp, btImage1.GetType());
             var hash = SHA256.HashData(btImage1);
 
             return BitConverter.ToString(hash);
@@ -91,7 +89,7 @@ namespace Presentador.Util
 
             var words = text.Split(' ');
             var currentLineLength = 0;
-            var lines = new ArrayList(text.Length/maxLength);
+            var lines = new ArrayList(text.Length / maxLength);
             var currentLine = "";
             var inTag = false;
 

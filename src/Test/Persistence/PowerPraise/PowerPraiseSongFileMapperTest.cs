@@ -4,8 +4,8 @@ using Presentador.Util;
 
 namespace Presentador.Persistence.PowerPraise
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for PowerPraiseSongFileReaderTest and is intended
     ///to contain all PowerPraiseSongFileReaderTest Unit Tests
@@ -161,7 +161,7 @@ namespace Presentador.Persistence.PowerPraise
             Song source = PowerPraiseTestUtil.GetExpectedSong();
             PowerPraiseSong expected = PowerPraiseTestUtil.GetExpectedPowerPraiseSong();
             PowerPraiseSong actual = new PowerPraiseSong();
-            
+
             mapper.Map(source, actual);
 
             // General
@@ -186,7 +186,7 @@ namespace Presentador.Persistence.PowerPraise
 
             // Order
             Assert.AreEqual(expected.Order.Count, actual.Order.Count, "Order incomplete");
-            for (int i = 0; i < expected.Order.Count; i++) 
+            for (int i = 0; i < expected.Order.Count; i++)
             {
                 Assert.AreEqual(expected.Order[i].Caption, actual.Order[i].Caption, "Wrong verse name in verse " + i);
             }
@@ -222,7 +222,7 @@ namespace Presentador.Persistence.PowerPraise
 
             Assert.AreEqual(expected.Formatting.Outline.Color, actual.Formatting.Outline.Color);
             Assert.AreEqual(expected.Formatting.Outline.Enabled, actual.Formatting.Outline.Enabled);
-            
+
             Assert.AreEqual(expected.Formatting.Shadow.Color, actual.Formatting.Shadow.Color);
             Assert.AreEqual(expected.Formatting.Shadow.Direction, actual.Formatting.Shadow.Direction);
             Assert.AreEqual(expected.Formatting.Shadow.Enabled, actual.Formatting.Shadow.Enabled);

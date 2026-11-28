@@ -309,9 +309,6 @@
   <data name="TopDirectory" xml:space="preserve">
     <value>Directorio principal</value>
   </data>
-  <data name="UpdateAvailable" xml:space="preserve">
-    <value>Hay disponible una actualización a la versión {0} (tienes la versión {1}).</value>
-  </data>
   <data name="SongEditorChild_EnableTranslation_Should_Translation_be_removed" xml:space="preserve">
     <value>¿Debería eliminarse la traducción?</value>
   </data>

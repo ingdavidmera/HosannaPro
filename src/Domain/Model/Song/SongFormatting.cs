@@ -91,22 +91,22 @@
         {
             unchecked
             {
-                var hashCode = (int) CopyrightPosition;
-                hashCode = (hashCode*397) ^ (int)LicenseNumberPosition;
-                hashCode = (hashCode*397) ^ (int)SongBookPosition;
-                hashCode = (hashCode*397) ^ (int)AuthorPosition;
-                hashCode = (hashCode*397) ^ (int)PublisherPosition;
-                hashCode = (hashCode*397) ^ (MainText != null ? MainText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (TranslationText != null ? TranslationText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CopyrightText != null ? CopyrightText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (SourceText != null ? SourceText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ MainLineSpacing;
-                hashCode = (hashCode*397) ^ TranslationLineSpacing;
-                hashCode = (hashCode*397) ^ (TextOrientation != null ? TextOrientation.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (int) TranslationPosition;
-                hashCode = (hashCode*397) ^ TextOutlineEnabled.GetHashCode();
-                hashCode = (hashCode*397) ^ TextShadowEnabled.GetHashCode();
-                hashCode = (hashCode*397) ^ (TextBorders != null ? TextBorders.GetHashCode() : 0);
+                var hashCode = (int)CopyrightPosition;
+                hashCode = (hashCode * 397) ^ (int)LicenseNumberPosition;
+                hashCode = (hashCode * 397) ^ (int)SongBookPosition;
+                hashCode = (hashCode * 397) ^ (int)AuthorPosition;
+                hashCode = (hashCode * 397) ^ (int)PublisherPosition;
+                hashCode = (hashCode * 397) ^ (MainText != null ? MainText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (TranslationText != null ? TranslationText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CopyrightText != null ? CopyrightText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SourceText != null ? SourceText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ MainLineSpacing;
+                hashCode = (hashCode * 397) ^ TranslationLineSpacing;
+                hashCode = (hashCode * 397) ^ (TextOrientation != null ? TextOrientation.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (int)TranslationPosition;
+                hashCode = (hashCode * 397) ^ TextOutlineEnabled.GetHashCode();
+                hashCode = (hashCode * 397) ^ TextShadowEnabled.GetHashCode();
+                hashCode = (hashCode * 397) ^ (TextBorders != null ? TextBorders.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -128,7 +128,7 @@
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((SongFormatting) obj);
+            return Equals((SongFormatting)obj);
         }
     }
 }

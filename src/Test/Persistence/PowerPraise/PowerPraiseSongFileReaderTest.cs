@@ -55,7 +55,7 @@ namespace Presentador.Persistence.PowerPraise
             const string filename = "Resources/powerpraise/Näher, mein Gott zu Dir.ppl";
 
             PowerPraiseSong expected = PowerPraiseTestUtil.GetExpectedPowerPraiseSong();
- 
+
             PowerPraiseSong actual = target.Load(filename);
 
             // General

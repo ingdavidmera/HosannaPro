@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -24,9 +22,12 @@ using System;
 using System.Linq;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using Presentador.Properties;
 
 namespace Presentador.Projection
 {
+    public enum ProjectionScreenMode { Automatic, All, Selected }
+
     internal sealed class ScreenManager : IDisposable
     {
         private readonly Control _owner;
@@ -43,12 +44,21 @@ namespace Presentador.Projection
 
         public static Screen[] GetProjectionScreens()
         {
-            var screens = Screen.AllScreens;
-            var secondaryScreens = screens.Where(screen => !screen.Primary)
-                .OrderBy(screen => screen.DeviceName, StringComparer.OrdinalIgnoreCase)
-                .ToArray();
+            var screens = Screen.AllScreens.OrderBy(screen => screen.DeviceName, StringComparer.OrdinalIgnoreCase).ToArray();
+            return SelectScreens(screens, Settings.Default.ProjectionScreenMode,
+                Settings.Default.ProjectionScreenDevices.Split('|', StringSplitOptions.RemoveEmptyEntries),
+                screen => screen.DeviceName, screen => screen.Primary);
+        }
 
-            return secondaryScreens.Length > 0 ? secondaryScreens : screens;
+        internal static T[] SelectScreens<T>(T[] screens, ProjectionScreenMode mode, string[] selected,
+            Func<T, string> deviceName, Func<T, bool> primary)
+        {
+            if (mode == ProjectionScreenMode.All)
+                return screens;
+            if (mode == ProjectionScreenMode.Selected)
+                return screens.Where(screen => selected.Contains(deviceName(screen), StringComparer.OrdinalIgnoreCase)).ToArray();
+            var secondary = screens.Where(screen => !primary(screen)).ToArray();
+            return secondary.Length > 0 ? secondary : screens;
         }
 
         private void DisplaySettingsChanged(object sender, EventArgs e)

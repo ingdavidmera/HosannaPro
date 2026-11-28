@@ -27,7 +27,7 @@ namespace Presentador.Persistence.PowerPraise
         {
             return
                 Parts.SelectMany(t => t.Slides)
-                    .Count(t1 => t1.Background != null && t1.Background.GetType() == typeof (ImageBackground));
+                    .Count(t1 => t1.Background != null && t1.Background.GetType() == typeof(ImageBackground));
         }
 
         #region Fields
@@ -89,7 +89,7 @@ namespace Presentador.Persistence.PowerPraise
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((PowerPraiseSong) obj);
+            return Equals((PowerPraiseSong)obj);
         }
 
         public override int GetHashCode()
@@ -97,13 +97,13 @@ namespace Presentador.Persistence.PowerPraise
             unchecked
             {
                 var hashCode = (Title != null ? Title.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Category != null ? Category.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Language != null ? Language.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Parts != null ? Parts.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Order != null ? Order.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CopyrightText != null ? CopyrightText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (SourceText != null ? SourceText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ Formatting.GetHashCode();
+                hashCode = (hashCode * 397) ^ (Category != null ? Category.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Language != null ? Language.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Parts != null ? Parts.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Order != null ? Order.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CopyrightText != null ? CopyrightText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SourceText != null ? SourceText.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ Formatting.GetHashCode();
                 return hashCode;
             }
         }
@@ -137,7 +137,7 @@ namespace Presentador.Persistence.PowerPraise
                 };
                 foreach (var s in Slides)
                 {
-                    p.Slides.Add((Slide) s.Clone());
+                    p.Slides.Add((Slide)s.Clone());
                 }
                 return p;
             }
@@ -150,15 +150,15 @@ namespace Presentador.Persistence.PowerPraise
             /// <param name="slideId">The slide index</param>
             public void SplitSlide(int slideId)
             {
-                var sld = (Slide) Slides[slideId].Clone();
+                var sld = (Slide)Slides[slideId].Clone();
 
                 var totl = sld.Lines.Count;
-                var rem = totl/2;
+                var rem = totl / 2;
                 Slides[slideId].Lines.RemoveRange(0, rem);
                 sld.Lines.RemoveRange(rem, totl - rem);
 
                 totl = sld.Translation.Count;
-                rem = totl/2;
+                rem = totl / 2;
                 Slides[slideId].Translation.RemoveRange(0, rem);
                 sld.Translation.RemoveRange(rem, totl - rem);
 
@@ -177,14 +177,14 @@ namespace Presentador.Persistence.PowerPraise
                 if (ReferenceEquals(null, obj)) return false;
                 if (ReferenceEquals(this, obj)) return true;
                 if (obj.GetType() != GetType()) return false;
-                return Equals((Part) obj);
+                return Equals((Part)obj);
             }
 
             public override int GetHashCode()
             {
                 unchecked
                 {
-                    return ((Caption != null ? Caption.GetHashCode() : 0)*397) ^
+                    return ((Caption != null ? Caption.GetHashCode() : 0) * 397) ^
                            (Slides != null ? Slides.GetHashCode() : 0);
                 }
             }
@@ -245,7 +245,7 @@ namespace Presentador.Persistence.PowerPraise
                 if (ReferenceEquals(null, obj)) return false;
                 if (ReferenceEquals(this, obj)) return true;
                 if (obj.GetType() != GetType()) return false;
-                return Equals((Slide) obj);
+                return Equals((Slide)obj);
             }
 
             public override int GetHashCode()
@@ -253,9 +253,9 @@ namespace Presentador.Persistence.PowerPraise
                 unchecked
                 {
                     var hashCode = MainSize;
-                    hashCode = (hashCode*397) ^ (Background != null ? Background.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ (Lines != null ? Lines.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ (Translation != null ? Translation.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Background != null ? Background.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Lines != null ? Lines.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Translation != null ? Translation.GetHashCode() : 0);
                     return hashCode;
                 }
             }

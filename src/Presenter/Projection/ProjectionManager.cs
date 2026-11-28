@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -20,12 +18,12 @@
  *
  */
 
-using Presentador.Properties;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using Presentador.Properties;
 
 namespace Presentador.Projection
 {
@@ -39,8 +37,10 @@ namespace Presentador.Projection
         private ScreenManager _screenManager;
         private ProjectionState _state;
         private ImageLayer _currentImage;
-        private TextLayer _currentText;
+        private BaseLayer _currentText;
         private Uri _currentWebsite;
+        private object _timedTextOwner;
+        private ImageLayer _timedTextBackground;
 
         private enum ProjectionState
         {
@@ -57,6 +57,7 @@ namespace Presentador.Projection
         }
 
         public event EventHandler<ProjectionChangedEventArgs> ProjectionChanged;
+        internal event EventHandler ForegroundOwnerChanged;
 
         private ProjectionManager()
         {
@@ -181,7 +182,9 @@ namespace Presentador.Projection
             DisplayImage(layer, Settings.Default.ProjectionFadeTime);
         }
 
-        public void DisplayImage(ImageLayer layer, int fadeTime)
+        public void DisplayImage(ImageLayer layer, int fadeTime) => DisplayImage(layer, fadeTime, null);
+
+        internal void DisplayImage(ImageLayer layer, int fadeTime, ProjectionTransition? transition)
         {
             var previousImage = _currentImage?.Image;
             _currentImage = layer;
@@ -190,7 +193,8 @@ namespace Presentador.Projection
                 previousImage?.Dispose();
             }
 
-            ForEachScreen("presentar fondo", window => RenderImage(window, fadeTime));
+            ForEachScreen("presentar fondo", window =>
+                RenderImage(window, fadeTime, transition ?? (IsShowingBible ? ProjectionTransition.Fade : null)));
             UpdatePreview();
         }
 
@@ -199,12 +203,57 @@ namespace Presentador.Projection
             DisplayText(layer, Settings.Default.ProjectionFadeTime);
         }
 
-        public void DisplayText(TextLayer layer, int fadeTime)
+        public void DisplayText(TextLayer layer, int fadeTime) => DisplayTextCore(layer, fadeTime, null);
+
+        private readonly object _bibleForeground = new();
+        private readonly object _songForeground = new();
+
+        internal bool IsShowingBible => ReferenceEquals(_timedTextOwner, _bibleForeground);
+        internal bool IsShowingSong => ReferenceEquals(_timedTextOwner, _songForeground);
+
+        internal void DisplayBibleText(TextLayer layer) =>
+            DisplayTextCore(layer, Settings.Default.ProjectionFadeTime, _bibleForeground);
+
+        internal void DisplaySongText(TextLayer layer) =>
+            DisplayTextCore(layer, Settings.Default.ProjectionFadeTime, _songForeground);
+
+        internal bool OwnsTimedText(object owner) => ReferenceEquals(_timedTextOwner, owner);
+
+        internal void DisplayTimedText(object owner, BaseLayer layer, ImageLayer background = null) =>
+            DisplayTextCore(layer, 0, owner, background);
+
+        internal void ReleaseTimedText(object owner)
+        {
+            if (OwnsTimedText(owner))
+                DisplayTextCore(null, 0, null);
+        }
+
+        private void DisplayTextCore(BaseLayer layer, int fadeTime, object owner, ImageLayer background = null)
         {
             _currentText = layer;
             HideWebsiteOnAllScreens();
+            UpdateTimedTextBackground(background);
             ForEachScreen("presentar texto", window => RenderText(window, fadeTime));
+            SetForegroundOwner(owner);
             UpdatePreview();
+        }
+
+        private void UpdateTimedTextBackground(ImageLayer background)
+        {
+            if (ReferenceEquals(_timedTextBackground, background))
+                return;
+
+            _timedTextBackground = background;
+            ForEachScreen("actualizar fondo de subtítulos", window => RenderImage(window, 0));
+        }
+
+        private void SetForegroundOwner(object owner)
+        {
+            if (ReferenceEquals(_timedTextOwner, owner))
+                return;
+
+            _timedTextOwner = owner;
+            ForegroundOwnerChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public void HideImage()
@@ -227,14 +276,18 @@ namespace Presentador.Projection
 
         public void HideText(int fadeTime)
         {
-            _currentText = null;
-            HideWebsiteOnAllScreens();
-            ForEachScreen("ocultar texto", window => window.HideText(fadeTime));
-            UpdatePreview();
+            DisplayTextCore(null, fadeTime, null);
         }
 
         public void DisplayWebsite(Uri uri)
         {
+            if (_timedTextOwner != null && !IsShowingSong && !IsShowingBible)
+            {
+                _currentText = null;
+                UpdateTimedTextBackground(null);
+                ForEachScreen("ocultar texto sincronizado", window => window.HideText(0));
+                SetForegroundOwner(null);
+            }
             _currentWebsite = uri;
             ForEachScreen("presentar video web", window => window.ShowWebsite(uri));
             UpdatePreview();
@@ -269,11 +322,12 @@ namespace Presentador.Projection
             RenderText(window, fadeTime);
         }
 
-        private void RenderImage(ProjectionWindow window, int fadeTime)
+        private void RenderImage(ProjectionWindow window, int fadeTime, ProjectionTransition? transition = null)
         {
-            var layer = ChromaKeyingEnabled && _currentImage != null
+            var selected = _timedTextBackground ?? _currentImage;
+            var layer = ChromaKeyingEnabled && selected != null
                 ? new ImageLayer(Settings.Default.ChromaKeyingColor)
-                : _currentImage;
+                : selected;
 
             if (layer == null)
             {
@@ -281,8 +335,12 @@ namespace Presentador.Projection
                 return;
             }
 
-            layer.ImageFit = Settings.Default.ProjectionBackgroundImageFit;
-            window.DisplayImage(Render(layer, window.ClientSize), fadeTime);
+            if (!ChromaKeyingEnabled && _timedTextBackground == null)
+            {
+                layer.ImageFit = Settings.Default.ProjectionBackgroundImageFit;
+                layer.Effect = Settings.Default.ProjectionBackgroundEffect;
+            }
+            window.DisplayImage(Render(layer, window.ClientSize), fadeTime, transition);
         }
 
         private void RenderText(ProjectionWindow window, int fadeTime)
@@ -355,6 +413,7 @@ namespace Presentador.Projection
             _windows.Clear();
             _currentImage?.Image?.Dispose();
             ProjectionChanged = null;
+            ForegroundOwnerChanged = null;
             _instance = null;
         }
     }

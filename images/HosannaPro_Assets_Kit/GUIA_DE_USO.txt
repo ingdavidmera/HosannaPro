@@ -1,0 +1,51 @@
+================================================================
+  HOSANNAPRO - KIT OFICIAL DE IDENTIDAD VISUAL (DESKTOP & WEB)
+================================================================
+
+ESTRUCTURA DE CARPETAS:
+
+1) 01_iconos_ico/
+   - hosannapro_app.ico : Icono multi-resolución (16, 32, 48, 64, 128, 256 px)
+                          con fondo transparente para ejecutable Windows (.exe),
+                          WPF, WinForms, .NET MAUI, Avalonia o Electron.
+   - favicon.ico        : Icono web optimizado (16, 32, 48 px) para la raíz de
+                          tu sitio o aplicación web/Blazor.
+
+2) 02_iconos_png_transparente/
+   - Isotipo cuadrado con fondo 100% transparente en resoluciones:
+     16x16, 32x32, 48x48, 64x64, 128x128, 180x180 (Apple Touch),
+     192x192 (PWA/Android), 256x256 y 512x512 px.
+   - Variantes monocromáticas (blanco y oscuro) de 256x256 px para bandejas
+     de sistema (System Tray) o estados deshabilitados.
+
+3) 03_logos_horizontales_png_transparente/
+   - Logotipos completos (isotipo + "HosannaPro" + subtítulo) y compactos
+     (sin subtítulo, ideales para barras de navegación) en fondo transparente.
+   - Incluye versiones dark_ui (texto blanco para fondos oscuros) y
+     light_ui (texto pizarra #0F172A para fondos claros) en @1x y @2x Retina.
+
+4) 04_vectores_svg_y_pdf/
+   - produccion_curvas_svg/ : Vectores SVG con tipografía convertida a curvas
+                              (no dependen de fuentes instaladas; 100% fieles
+                              en cualquier navegador, Blazor, WPF o Desktop).
+   - editable_diseno_svg/   : Vectores SVG con texto editable para Adobe
+                              Illustrator, Figma o Inkscape (fuente Lato).
+   - imprenta_vector_pdf/: Archivos vectoriales .PDF (transparencia y degradados puros) listos para
+                              Illustrator, CorelDRAW e impresión profesional.
+
+5) 05_banners_transparentes/
+   - Banners promocionales y de cabecera con fondo 100% transparente en
+     1200x400 (Web/Header) y 1280x720 (HD) en formatos PNG y SVG,
+     en variantes dark_ui y light_ui.
+
+6) 06_banners_splash_fondo_oscuro/
+   - Pantallas de carga (Splash Screen 1280x720 y Full HD 1920x1080),
+     banner web oscuro (1200x400) y lateral de instalador Windows (164x314
+     en PNG y BMP para Inno Setup / NSIS / WiX).
+
+PALETA OFICIAL DE MARCA:
+- Fondo Cabina Oscuro : #060C1D -> #0F172A -> #1E2B45
+- Azul Proyección     : #4EB3F5 -> #2D75C9 -> #3A318F
+- Dorado Alabanza     : #F9CF5E -> #EAAB39 -> #A86924
+- Texto Claro         : #FFFFFF  | Subtítulo: #C1C5D0
+- Texto Oscuro        : #0F172A  | Subtítulo: #475569

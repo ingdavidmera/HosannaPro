@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="512" height="512">
+  <defs>
+    <linearGradient id="iso_spineGrad" x1="15%" y1="5%" x2="10%" y2="95%">
+      <stop offset="0%" stop-color="#3DA2EA"/>
+      <stop offset="48%" stop-color="#2B63B8"/>
+      <stop offset="100%" stop-color="#32318C"/>
+    </linearGradient>
+    <linearGradient id="iso_leftPillarGrad" x1="40%" y1="0%" x2="25%" y2="100%">
+      <stop offset="0%" stop-color="#4EB3F5"/>
+      <stop offset="32%" stop-color="#2D75C9"/>
+      <stop offset="72%" stop-color="#24449B"/>
+      <stop offset="100%" stop-color="#3A318F"/>
+    </linearGradient>
+    <linearGradient id="iso_leftHighlight" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#7FD3FF" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="iso_rightPillarGrad" x1="75%" y1="15%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#3688DC"/>
+      <stop offset="45%" stop-color="#274EAB"/>
+      <stop offset="85%" stop-color="#3B3593"/>
+      <stop offset="100%" stop-color="#4A3696"/>
+    </linearGradient>
+    <linearGradient id="iso_pillarShadow" x1="50%" y1="0%" x2="40%" y2="65%">
+      <stop offset="0%" stop-color="#12183B" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#1A2254" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1A2254" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="iso_goldUnderGrad" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#5B392C" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#6B4440" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3D3678" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="iso_goldMainGrad" x1="8%" y1="88%" x2="92%" y2="8%">
+      <stop offset="0%" stop-color="#A86924"/>
+      <stop offset="28%" stop-color="#CE8B2A"/>
+      <stop offset="65%" stop-color="#EAAB39"/>
+      <stop offset="100%" stop-color="#F7C752"/>
+    </linearGradient>
+    <linearGradient id="iso_goldTopGrad" x1="15%" y1="85%" x2="95%" y2="10%">
+      <stop offset="0%" stop-color="#E5A235" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#F8CA59" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFE082" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="iso_proTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F9CF5E"/>
+      <stop offset="52%" stop-color="#E6A736"/>
+      <stop offset="100%" stop-color="#C68724"/>
+    </linearGradient>
+</defs>
+  <g transform="translate(12.5, 51.5)">
+    <path d="M 63 24 L 76 24 L 25 190 C 48 184, 72 192, 94 209 C 65 201, 34 200, 6 211 Z" fill="url(#iso_spineGrad)"/>
+    <path d="M 92 6 C 118 8, 146 21, 146 43 C 146 66, 135 94, 124 128 L 96 209 C 79 190, 58 181, 37 180 Z" fill="url(#iso_leftPillarGrad)"/>
+    <path d="M 92 6 C 111 9, 128 19, 130 38 C 131 58, 114 108, 92 178 C 74 176, 54 177, 37 180 Z" fill="url(#iso_leftHighlight)"/>
+    <path d="M 275 50 L 233 177 C 224 202, 200 212, 158 211 L 186 116 L 246 82 Z" fill="url(#iso_rightPillarGrad)"/>
+    <path d="M 255 82 L 237 136 C 214 146, 196 146, 179 138 L 186 116 Z" fill="url(#iso_pillarShadow)"/>
+    <path d="M 88 168 C 91 135, 114 114, 152 104 C 188 94, 212 91, 240 99 C 218 117, 198 124, 165 124 C 128 124, 102 140, 88 168 Z" fill="url(#iso_goldUnderGrad)"/>
+    <path d="M 87 171 C 82 136, 98 112, 134 99 C 166 87, 193 79, 207 58 C 218 41, 226 19, 238 11 C 249 5, 270 5, 290 6 L 275 51 C 262 84, 238 104, 204 111 C 168 119, 132 118, 106 138 C 96 146, 90 158, 87 171 Z" fill="url(#iso_goldMainGrad)"/>
+    <path d="M 94 143 C 101 119, 121 106, 154 96 C 187 86, 208 75, 223 48 C 233 30, 239 14, 250 10 C 261 7, 276 7, 289 7 L 281 30 C 265 25, 250 32, 238 54 C 221 83, 194 96, 155 104 C 125 111, 104 124, 94 143 Z" fill="url(#iso_goldTopGrad)"/>
+</g>
+</svg>

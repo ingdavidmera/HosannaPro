@@ -1,14 +1,14 @@
-﻿using Presentador.Editor;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+using Presentador.Editor;
 using Presentador.Persistence;
 using Presentador.Persistence.CCLI;
 using Presentador.Properties;
 using Presentador.Template;
 using Presentador.Util;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Windows.Forms;
 
 namespace Presentador.Importer
 {
@@ -56,7 +56,7 @@ namespace Presentador.Importer
                 InitialDirectory = defaultDirectory,
                 Title = StringResources.SongImporter,
                 Multiselect = true
-            };            
+            };
             if (dlg.ShowDialog(owner) == DialogResult.OK)
             {
                 var plugin = plugins[dlg.FilterIndex - 1];

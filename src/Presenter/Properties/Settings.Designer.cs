@@ -158,7 +158,7 @@ namespace Presentador.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("PraiseBase Presenter")]
+        [global::System.Configuration.DefaultSettingValueAttribute("HosannaPro")]
         public string DataDirDefaultName {
             get {
                 return ((string)(this["DataDirDefaultName"]));
@@ -287,7 +287,7 @@ namespace Presentador.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://praisebase.org")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/ingdavidmera/HosannaPresenter")]
         public string Weburl {
             get {
                 return ((string)(this["Weburl"]));
@@ -317,7 +317,7 @@ namespace Presentador.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/PraiseBase-Presenter/PraiseBase-Presenter/issues/new")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/ingdavidmera/HosannaPresenter/issues/new")]
         public string BugReportUrl {
             get {
                 return ((string)(this["BugReportUrl"]));
@@ -382,27 +382,6 @@ namespace Presentador.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://praisebase.org/dokumentation")]
-        public string HelpUrl {
-            get {
-                return ((string)(this["HelpUrl"]));
-            }
-            set {
-                this["HelpUrl"] = value;
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://praisebase.org/ws/version.xml")]
-        public string UpdateCheckUrl {
-            get {
-                return ((string)(this["UpdateCheckUrl"]));
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("TitleAndText")]
         public global::Presentador.Manager.SongSearchMode SongSearchMode {
             get {
@@ -460,18 +439,6 @@ namespace Presentador.Properties {
             }
             set {
                 this["SelectedProjectionScreen"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string HideUpdateVersion {
-            get {
-                return ((string)(this["HideUpdateVersion"]));
-            }
-            set {
-                this["HideUpdateVersion"] = value;
             }
         }
         
@@ -811,15 +778,6 @@ namespace Presentador.Properties {
             }
             set {
                 this["LayerContentSplitterPosition"] = value;
-            }
-        }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("Nicolas Perrenoud <info@praisebase.org>")]
-        public string AuthorInfo {
-            get {
-                return ((string)(this["AuthorInfo"]));
             }
         }
         

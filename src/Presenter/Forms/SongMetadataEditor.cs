@@ -1,22 +1,40 @@
-﻿using Presentador.Manager;
-using Presentador.Properties;
-using Presentador.Model.Song;
-using System;
-using System.Collections.Generic;
-using System.Reflection;
+﻿using System;
+using System.ComponentModel;
+using System.Data;
+using System.Linq;
 using System.Windows.Forms;
+using DevExpress.XtraEditors.Controls;
+using Presentador.Manager;
+using Presentador.Model.Song;
+using Presentador.Properties;
 
 namespace Presentador.Forms
 {
-    public partial class SongMetadataEditor : Form
+    public partial class SongMetadataEditor : DevExpress.XtraEditors.XtraForm
     {
         private static Serilog.ILogger log => Serilog.Log.ForContext(typeof(SongMetadataEditor));
 
         private readonly SongManager _songManager;
+        private const string SongKeyColumn = "SongKey";
+        private static readonly string[] MetadataColumns =
+        [
+            "ColumnSongName", "ColumnAuthor", "ColumnCCLI", "ColumnCopyright", "ColumnSongBook",
+            "ColumnPublisher", "ColumnRightsManagement"
+        ];
 
         public SongMetadataEditor(SongManager songManager)
         {
             InitializeComponent();
+            metadataGrid.Dock = DockStyle.Fill;
+            statusStrip1.Dock = DockStyle.Bottom;
+            metadataGrid.BringToFront();
+            var resources = new ComponentResourceManager(typeof(SongMetadataEditor));
+            foreach (var name in MetadataColumns)
+            {
+                var column = metadataView.Columns.AddVisible(name, resources.GetString(name + ".HeaderText") ?? name);
+                if (resources.GetObject(name + ".Width") is int width)
+                    column.Width = width;
+            }
             _songManager = songManager;
             WindowState = Settings.Default.MetaDataEditorWindowState;
             if (WindowState == FormWindowState.Normal && Settings.Default.MetaDataEditorWindowSize.Width > 0 && Settings.Default.MetaDataEditorWindowSize.Height > 0)
@@ -25,26 +43,28 @@ namespace Presentador.Forms
             }
         }
 
-        private void SongStatsticsViewer_Load(object sender, EventArgs e)
+        private void SongMetadataEditor_Load(object sender, EventArgs e)
         {
-            int i = 0;
-            foreach (var s in _songManager.SongList)
-            {
-                DataGridViewRow row = new DataGridViewRow();
-                row.CreateCells(dataGridView1);
-                row.Tag = s.Key;
-                PopulateMetadata(row, s.Value.Song);
-                row.ReadOnly = !s.Value.Plugin.IsWritingSupported();
-                if (row.ReadOnly)
-                    row.Cells[0].ToolTipText = "Formato de solo lectura. Guarda una copia editable desde el editor.";
-                dataGridView1.Rows.Add(row);
-                i++;
-            }
-            toolStripStatusLabelSongs.Text = string.Format(StringResources.SongsCount, i);
-            dataGridView1.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            SetColumnWidths(Settings.Default.MetaDataEditorColumnWidths);
+            var table = new DataTable();
+            table.Columns.Add(SongKeyColumn, typeof(string));
+            foreach (var column in MetadataColumns)
+                table.Columns.Add(column, typeof(string));
 
-            dataGridView1.ColumnWidthChanged += dataGridView1_ColumnWidthChanged;
+            foreach (var (key, item) in _songManager.SongList)
+            {
+                var row = table.NewRow();
+                row[SongKeyColumn] = key;
+                var values = MetadataCells(item.Song);
+                for (var column = 0; column < values.Length; column++)
+                    row[MetadataColumns[column]] = values[column] ?? string.Empty;
+                table.Rows.Add(row);
+            }
+            metadataGrid.DataSource = table;
+            toolStripStatusLabelSongs.Text = string.Format(StringResources.SongsCount, table.Rows.Count);
+            metadataView.BestFitColumns();
+            var widths = Settings.Default.MetaDataEditorColumnWidths;
+            for (int index = 0; widths != null && index < Math.Min(widths.Length, MetadataColumns.Length); index++)
+                metadataView.Columns[MetadataColumns[index]].Width = widths[index];
         }
 
         private void ShowNotification(string text)
@@ -60,23 +80,35 @@ namespace Presentador.Forms
             timerNotification.Stop();
         }
 
-        private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        private string FocusedSongKey() => metadataView.GetFocusedDataRow()?[SongKeyColumn] as string;
+
+        private void metadataView_ShowingEditor(object sender, CancelEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+            if (FocusedSongKey() is { } key && !_songManager.SongList[key].Plugin.IsWritingSupported())
+            {
+                e.Cancel = true;
+                ShowNotification("Formato de solo lectura. Guarda una copia editable desde el editor.");
+            }
+        }
+
+        private void metadataView_ValidatingEditor(object sender, BaseContainerValidateEditorEventArgs e)
+        {
+            var key = FocusedSongKey();
+            var column = Array.IndexOf(MetadataColumns, metadataView.FocusedColumn?.FieldName);
+            if (key == null || column < 0)
                 return;
 
-            var row = dataGridView1.Rows[e.RowIndex];
-            var key = (string)row.Tag;
             var song = _songManager.SongList[key].Song;
             var before = (song.Title, song.Authors, song.CcliIdentifier, song.Copyright,
                 song.SongBooks, song.Publisher, song.RightsManagement);
-            var value = row.Cells[e.ColumnIndex].Value?.ToString()?.Trim() ?? string.Empty;
-            if (value == (MetadataCells(song)[e.ColumnIndex] ?? string.Empty))
+            var value = e.Value?.ToString()?.Trim() ?? string.Empty;
+            e.Value = value;
+            if (value == (MetadataCells(song)[column] ?? string.Empty))
                 return;
 
             try
             {
-                switch (e.ColumnIndex)
+                switch (column)
                 {
                     case 0:
                         if (value.Length == 0)
@@ -98,17 +130,16 @@ namespace Presentador.Forms
                 }
 
                 _songManager.SaveSong(key);
-                PopulateMetadata(row, song);
+                e.Value = MetadataCells(song)[column] ?? string.Empty;
                 ShowNotification(string.Format(StringResources.SongHasBeenUpdated, song.Title));
             }
             catch (Exception error)
             {
                 (song.Title, song.Authors, song.CcliIdentifier, song.Copyright, song.SongBooks,
                     song.Publisher, song.RightsManagement) = before;
-                PopulateMetadata(row, song);
                 log.Warning(error, "No se pudieron guardar los metadatos de la canción.");
-                MessageBox.Show(this, "No se guardaron los cambios." + Environment.NewLine + error.Message,
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                e.Valid = false;
+                e.ErrorText = "No se guardaron los cambios. " + error.Message;
             }
         }
 
@@ -116,47 +147,21 @@ namespace Presentador.Forms
             [song.Title, song.Authors.ToString(), song.CcliIdentifier, song.Copyright,
                 song.SongBooks.ToString(), song.Publisher, song.RightsManagement];
 
-        private static void PopulateMetadata(DataGridViewRow row, Song song)
-        {
-            var values = MetadataCells(song);
-            for (var column = 0; column < values.Length; column++)
-                row.Cells[column].Value = values[column];
-        }
-
         private void SongMetadataEditor_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (metadataView.ActiveEditor != null && !metadataView.PostEditor())
+            {
+                e.Cancel = true;
+                return;
+            }
+
             Settings.Default.MetaDataEditorWindowState = WindowState;
             if (WindowState == FormWindowState.Normal)
             {
                 Settings.Default.MetaDataEditorWindowSize = Size;
             }
+            Settings.Default.MetaDataEditorColumnWidths = MetadataColumns.Select(name => metadataView.Columns[name].Width).ToArray();
             Settings.Default.Save();
-        }
-
-        private int[] GetColumWidths()
-        {
-            List<int> widths = new List<int>();
-            foreach (DataGridViewColumn col in dataGridView1.Columns)
-            {
-                widths.Add(col.Width);
-            }
-            return widths.ToArray();
-        }
-
-        private void SetColumnWidths(int[] widths)
-        {
-            if (widths != null && widths.Length > 0)
-            {
-                for (int i = 0; i < Math.Min(widths.Length, dataGridView1.Columns.Count); i++)
-                {
-                    dataGridView1.Columns[i].Width = widths[i];
-                }
-            }
-        }
-
-        private void dataGridView1_ColumnWidthChanged(object sender, DataGridViewColumnEventArgs e)
-        {
-            Settings.Default.MetaDataEditorColumnWidths = GetColumWidths();
         }
     }
 }

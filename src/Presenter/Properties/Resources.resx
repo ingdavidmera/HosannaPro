@@ -118,53 +118,14 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Projection_off_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Projection off 36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Next_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Next_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Zoom_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Zoom_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="editsong_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\editsong_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Projection_on_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Projection on 36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="text_align_center" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\text_align_center.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1leftarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="file_upload" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\file_upload.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="love" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\package_favorite.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="link" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\link.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="leinwand16_no" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\leinwand16_no.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="background_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\background_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="displaysettings" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\background.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowleftleft" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\2leftarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Remove_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Remove_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="agt_forward" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\agt_forward.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="ShowAll_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ShowAll_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -172,65 +133,8 @@
   <data name="leinwand16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\leinwand16.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="translate_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate_small.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="translate_disabled_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate_disabled_small.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="BO_Localization_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BO_Localization_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="clock" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\clock.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="text_align_right" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\text_align_right.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="searchx" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\searchx.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowup" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1downarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="gplv3_127x51" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\gplv3-127x51.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="agt_back" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\agt_back.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="greenscreen" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\greenscreen.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="kate_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\kate_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowright" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1rightarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="exit" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\exit.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Blackout_on_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Blackout on 36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="highlight_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\highlight_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="edit_add_slide" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\edit_add_slide.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="folder_favorites" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\folder_favorites.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Projection_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Projection on.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="highlight_red__36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\highlight_red _36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Blackout_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Blackout on.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="BO_Unknown_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BO_Unknown_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -238,304 +142,161 @@
   <data name="Save_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Save_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="ok16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ok16.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="unlink" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\unlink.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="highlight_red" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\highlight_red.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="colors" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\colors.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Add_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Add_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="monitor_256" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\monitor_256.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="editsong" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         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
-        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
+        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
 </value>
   </data>
-  <data name="Computer" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Computer.ico;System.Drawing.Icon, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="update16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\update16.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Open_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Open_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Remove_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Remove_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="AppIcon" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HosannaPro.ico;System.Drawing.Icon, System.Drawing</value>
   </data>
   <data name="Action_LinkUnlink_Link" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Action_LinkUnlink_Link.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="folder_favorites_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\folder_favorites_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="fade1blue" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\fade1blue.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="save_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\save_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="blank" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\14_layer_newlayer.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Projection_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Projection off.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Blackout_on2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Blackout on2.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="success" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\agt_action_success.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="filesave" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\filesave.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="translate_disabled" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate_disabled.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="editor" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\kate.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="translate_active" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate_active.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="advancedsettings" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\advancedsettings.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="techniknetz_logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Techniknetz_Logo-300x122.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="fileopen" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\fileopen.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="edit_add" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\edit_add.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="BO_Security_Permission_Action_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\BO_Security_Permission_Action_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="text_align_left" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\text_align_left.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="StartupBanner" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HosannaPro-splash.png;System.Drawing.Bitmap, System.Drawing</value>
   </data>
-  <data name="logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\logo.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="BrandLogoLight" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HosannaPro-logo-claro.png;System.Drawing.Bitmap, System.Drawing</value>
+  </data>
+  <data name="BrandLogoDark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\HosannaPro-logo-oscuro.png;System.Drawing.Bitmap, System.Drawing</value>
   </data>
   <data name="Language_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Language_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="arrowrightright" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\2rightarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="AJ_Portable_Projection_Screen" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\AJ_Portable_Projection_Screen.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="advancedsettings_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\advancedsettings_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Highlight_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Highlight_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="searchg" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\searchg.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="tip" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ktip.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="wheel16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\wheel16.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="greenscreen_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\greenscreen_small.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowdowndown" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\3dowarrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Previous_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Previous_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="search_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\search_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="newsong_36" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\newsong_36.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="fail" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\agt_action_fail1.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="editcopy" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\editcopy.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Save_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Save_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="gpg" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\gpg.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowupup" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\2uparrow.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="translate" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Open_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Open_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="clean" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\clean.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="edit_remove" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\edit_remove.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="arrowdown" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\1downarrow1.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="translate_cross_small" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\translate_cross_small.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Trash_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Trash_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="edit" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\easymoblog.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="highlight" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\highlight.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="FloatingObjectOutlineColor_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FloatingObjectOutlineColor_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="error" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\error.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Add_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Add_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Action_CreateDashboard_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Action_CreateDashboard_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="search" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\search.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="trash" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\14_layer_deletelayer.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="star" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\keditbookmarks.png;System.Drawing.Bitmap, System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Action_Copy" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Action_Copy.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

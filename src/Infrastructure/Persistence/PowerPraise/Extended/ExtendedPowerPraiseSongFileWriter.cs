@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -37,7 +35,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
 
         protected override void WriteAdditionalFields(XmlDocument xmlDoc, XmlElement xmlRoot, PowerPraiseSong ppl)
         {
-            var sng = (ExtendedPowerPraiseSong) ppl;
+            var sng = (ExtendedPowerPraiseSong)ppl;
 
             //
             // Non-standard meta-info
@@ -62,7 +60,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
                 foreach (var i in sng.QualityIssues)
                 {
                     var qaChld = xmlRoot["general"]["qualityissues"].AppendChild(xmlDoc.CreateElement("issue"));
-                    qaChld.InnerText = Enum.GetName(typeof (SongQualityAssuranceIndicator), i);
+                    qaChld.InnerText = Enum.GetName(typeof(SongQualityAssuranceIndicator), i);
                 }
             }
 

@@ -1,10 +1,11 @@
-﻿using System.ComponentModel;
-using System;
+﻿using System;
+using System.ComponentModel;
 using System.Windows.Forms;
+using Presentador.Controls;
 
 namespace Presentador.Forms
 {
-    public partial class InputDialog : Form
+    public partial class InputDialog : DevExpress.XtraEditors.XtraForm
     {
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public String InputValue
@@ -19,6 +20,17 @@ namespace Presentador.Forms
 
             Text = title;
             labelText.Text = text;
+            Padding = new Padding(10);
+            ClientSize = new System.Drawing.Size(460, 116);
+            panel1.Dock = DockStyle.Top;
+            panel1.AutoSize = true;
+            labelText.Dock = DockStyle.Top;
+            labelText.AutoSize = true;
+            textBoxResponseValue.Dock = DockStyle.Top;
+            labelText.SendToBack();
+            WorkspaceStyle.AddDialogActions(this, buttonCancel, buttonAccept);
+            AcceptButton = buttonAccept;
+            CancelButton = buttonCancel;
         }
 
         private void buttonAccept_Click(object sender, EventArgs e)

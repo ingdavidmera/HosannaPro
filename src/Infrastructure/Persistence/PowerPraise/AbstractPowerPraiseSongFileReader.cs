@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -593,8 +591,8 @@ namespace Presentador.Persistence.PowerPraise
         {
             List<IBackground> list = new ComparableList<IBackground>();
             list.AddRange(from XmlElement e in elem
-                where e.Name == "file"
-                select PowerPraiseFileUtil.ParseBackground(e.InnerText));
+                          where e.Name == "file"
+                          select PowerPraiseFileUtil.ParseBackground(e.InnerText));
             return list;
         }
 

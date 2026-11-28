@@ -244,7 +244,7 @@
     <value>Resultados de la búsqueda</value>
   </data>
   <data name="SetlistFile" xml:space="preserve">
-    <value>Lista de canciones del presentador de PraiseBase</value>
+    <value>Lista de canciones de HosannaPro</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Configuraciones</value>
@@ -308,9 +308,6 @@
   </data>
   <data name="TopDirectory" xml:space="preserve">
     <value>Directorio principal</value>
-  </data>
-  <data name="UpdateAvailable" xml:space="preserve">
-    <value>Hay disponible una actualización a la versión {0} (tienes la versión {1}).</value>
   </data>
   <data name="SongEditorChild_EnableTranslation_Should_Translation_be_removed" xml:space="preserve">
     <value>¿Debería eliminarse la traducción?</value>

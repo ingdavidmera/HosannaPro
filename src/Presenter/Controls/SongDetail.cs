@@ -1,777 +1,273 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Repository;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Columns;
+using DevExpress.XtraGrid.Views.Grid;
 using Presentador.Manager;
 using Presentador.Model.Song;
+using Presentador.Projection;
 
-namespace Presentador.Controls
+namespace Presentador.Controls;
+
+[DefaultEvent(nameof(SlideClicked))]
+public partial class SongDetail : XtraUserControl
 {
-    [DefaultEvent("SlideClicked")]
-    public partial class SongDetail : UserControl
+    public delegate void SlideClick(object sender, SlideClickEventArgs e);
+    public event SlideClick SlideClicked;
+    public delegate void ImageClick(object sender, SlideImageClickEventArgs e);
+    public event ImageClick ImageClicked;
+    public delegate void PreviousSongClick(object sender, SongSwitchEventArgs e);
+    public event PreviousSongClick PreviousSongClicked;
+    public delegate void NextSongClick(object sender, SongSwitchEventArgs e);
+    public event NextSongClick NextSongClicked;
+
+    [DefaultValue(null)]
+    public Image PreviousSongIcon { get; set; }
+    [DefaultValue(null)]
+    public Image NextSongIcon { get; set; }
+    [DefaultValue(typeof(Size), "80, 60")]
+    public Size ThumbnailSize { get; set; } = new(80, 60);
+    [DefaultValue(false)]
+    public bool ShowFirstAndLastBackground { get; set; }
+    [DefaultValue(SongViewMode.Structure)]
+    public SongViewMode SongViewMode { get; set; }
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public ImageManager ImageManager { get; set; }
+
+    private readonly GridControl _grid = new() { Name = "songPartsGrid", Dock = DockStyle.Fill, AccessibleName = "Partes y diapositivas de la canción" };
+    private readonly GridView _view;
+    private readonly GridColumn _backgroundColumn;
+    private readonly SimpleButton _previous = new() { Dock = DockStyle.Top, Visible = false, Height = 30 };
+    private readonly SimpleButton _next = new() { Dock = DockStyle.Bottom, Visible = false, Height = 30 };
+    private List<SlideRow> _rows = [];
+    private Song _song;
+    private Song _previousSong;
+    private Song _nextSong;
+    private int _activeSlide = -1;
+    private int _selectDirection;
+
+    public SongDetail()
     {
-        //
-        // Events
-        //
-
-        public delegate void SlideClick(object sender, SlideClickEventArgs e);
-        public event SlideClick SlideClicked;
-
-        public delegate void ImageClick(object sender, SlideImageClickEventArgs e);
-        public event ImageClick ImageClicked;
-
-        public delegate void PreviousSongClick(object sender, SongSwitchEventArgs e);
-        public event PreviousSongClick PreviousSongClicked;
-
-        public delegate void NextSongClick(object sender, SongSwitchEventArgs e);
-        public event NextSongClick NextSongClicked;
-
-        //
-        // Public settings
-        //
-
-        [Description("Icon shown at link for choosing previous song"), Category("SongDetail")]
-        [DefaultValue(null)]
-        public Image PreviousSongIcon { get; set; }
-
-        [Description("Icon shown at link for choosing next song"), Category("SongDetail")]
-        [DefaultValue(null)]
-        public Image NextSongIcon { get; set; }
-
-        [Description("Size of song background thumbnail"), Category("SongDetail"), DefaultValue(typeof(Size), "80, 60")]
-        public Size ThumbnailSize { get; set; }
-
-        [Description("Show first and last background image as selectable item"), Category("SongDetail"), DefaultValue(false)]
-        public Boolean ShowFirstAndLastBackground { get; set; }
-
-        [DefaultValue(SongViewMode.Structure)]
-        public SongViewMode SongViewMode { get; set; }
-
-        //
-        // Runtime variables
-        //
-
-        private readonly List<Button> _slideTexts = new List<Button>();
-        private int _currentSlideTextIdx = -1;
-
-        private int _slidePanelOffset;
-        private Song _currentSong;
-
-        private int _refrainIndex;
-        private int _prechorusIndex;
-        private int _bridgeIndex;
-        private int _verse1Index;
-        private int _verse2Index;
-        private int _verse3Index;
-        private int _verse4Index;
-
-        private Button _prevSongButton;
-        private Button _nextSongButton;
-
-        private bool _showFirstAndLastBackgrounds;
-
-        private SelectAfterLoad _selectAfterLoad = SelectAfterLoad.None;
-
-        //
-        // Look and feel
-        //
-
-        private readonly Color _spacerColor = Color.LightGray;
-        private const int SpaceHeight = 1;
-        private const int SpacerMargin = 4;
-
-        private readonly Color _itemNormalFg = Color.Black;
-        private readonly Color _itemNormalBg = Color.White;
-
-        private readonly Color _itemActiveFg = Color.White;
-        private readonly Color _itemActiveBg = SystemColors.Highlight;
-
-        private readonly Font _partCaptionFont = new Font("Arial", 13);
-        private readonly Font _slideTextFont = new Font("Arial", 9);
-        private readonly Font _prevNextSongFont = new Font("Arial", 12);
-
-        private const int ThumbnailLabelSpacing = 5;
-
-        private const int SlidePanelElementSpacing = 1;
-
-        private const int SongSwitchPanelPadding = 4;
-
-        private const int LeftMargin = 5;
-        private const int RightMargin = 24;
-        private const int TopMargin = 5;
-        private const int BottomMargin = 5;
-
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public ImageManager ImageManager { get; set; }
-
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public StringCollection AvailableSongCaption { get; set; }
-
-        public SongDetail()
+        InitializeComponent();
+        _view = new GridView(_grid);
+        _grid.MainView = _view;
+        _view.OptionsBehavior.Editable = false;
+        _view.OptionsBehavior.AutoPopulateColumns = false;
+        _view.OptionsCustomization.AllowSort = false;
+        _view.OptionsCustomization.AllowFilter = false;
+        _view.OptionsCustomization.AllowGroup = false;
+        _view.OptionsCustomization.AllowColumnMoving = false;
+        _view.OptionsView.ShowGroupPanel = false;
+        _view.OptionsView.ShowIndicator = false;
+        _view.OptionsView.RowAutoHeight = true;
+        _view.OptionsView.EnableAppearanceEvenRow = true;
+        _view.OptionsSelection.EnableAppearanceFocusedCell = false;
+        var part = AddColumn(nameof(SlideRow.Part), "Parte", 108);
+        part.AppearanceCell.Font = WorkspaceStyle.HeadingFont;
+        var number = AddColumn(nameof(SlideRow.Number), "N.º", 40);
+        number.AppearanceCell.TextOptions.HAlignment = HorzAlignment.Center;
+        _backgroundColumn = AddColumn(nameof(SlideRow.Thumbnail), "Fondo", 80);
+        var picture = new RepositoryItemPictureEdit { SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom };
+        var lyrics = new RepositoryItemMemoEdit { WordWrap = true };
+        _grid.RepositoryItems.AddRange([picture, lyrics]);
+        _backgroundColumn.ColumnEdit = picture;
+        _view.Columns.AddVisible(nameof(SlideRow.Text), "Letra").ColumnEdit = lyrics;
+        _view.RowCellClick += (_, e) =>
         {
-            InitializeComponent();
-        }
-
-        public void SetSong(Song sng)
+            if (e.Button == MouseButtons.Left && _view.IsDataRow(e.RowHandle))
+                Activate(e.RowHandle, e.Column == _backgroundColumn);
+        };
+        _view.KeyDown += (_, e) => Navigate(e);
+        _view.RowStyle += (_, e) =>
         {
-            SetSong(sng, null, null);
-        }
-
-        public void SetSong(Song sng, Song previousSong, Song nextSong)
-        {
-            PerformLayout();
-            SuspendLayout();
-
-            List<SongPart> parts = sng == null ? [] : SongViewMode == SongViewMode.Sequence ? sng.PartSequence : sng.Parts;
-            if (sng == null)
-                _selectAfterLoad = SelectAfterLoad.None;
-
-            //
-            // Cleanup
-            //
-
-            // Reset indices
-            _currentSlideTextIdx = -1;
-            _prevSongButton = null;
-            _nextSongButton = null;
-            _refrainIndex = -1;
-            _prechorusIndex = -1;
-            _bridgeIndex = -1;
-            _verse1Index = -1;
-            _verse2Index = -1;
-            _verse3Index = -1;
-            _verse4Index = -1;
-
-            // Clear existing controls
-            RemoveControls(Controls);
-
-            // Set scroll value
-            VerticalScroll.Value = 0;
-
-            // Clear lists
-            _slideTexts.Clear();
-
-            //
-            // Draw new stuff
-            //
-
-            _showFirstAndLastBackgrounds = parts.Count > 0 && parts[0].Slides.Count > 0 && parts[^1].Slides.Count > 0 &&
-                (ShowFirstAndLastBackground || previousSong != null || nextSong != null);
-
-            int ypos = TopMargin;
-
-            Size labelSize = new Size(0, 0);
-            labelSize = AvailableSongCaption != null ? AvailableSongCaption.Cast<string>().Aggregate(labelSize, (current, caption) => MeasureSize(caption, current)) : parts.Aggregate(labelSize, (current, part) => MeasureSize(part.Caption, current));
-            _slidePanelOffset = labelSize.Width + 20;
-
-            if (previousSong != null)
+            if (e.RowHandle >= 0 && e.RowHandle == _activeSlide)
             {
-                Size measured = TextRenderer.MeasureText(previousSong.Title, _prevNextSongFont);
-                int buttonHeight = measured.Height + 6 + (2 * SongSwitchPanelPadding);
-
-                // Add panel for previous song
-                Panel pnl = new Panel
-                {
-                    Height = buttonHeight
-                };
-                pnl.Paint += songSwitchPnl_Paint;
-                pnl.Location = new Point(LeftMargin, TopMargin);
-
-                // Add song title to panel
-                _prevSongButton = new Button
-                {
-                    Location = new Point(0, 0),
-                    Height = buttonHeight,
-                    Text = @" " + previousSong.Title,
-                    Font = _slideTextFont,
-                    TextAlign = ContentAlignment.MiddleLeft,
-                    Tag = previousSong,
-                    FlatStyle = FlatStyle.Flat,
-                    Padding = new Padding(SongSwitchPanelPadding),
-                    Cursor = Cursors.Hand
-                };
-                _prevSongButton.FlatAppearance.BorderColor = Color.White;
-                _prevSongButton.FlatAppearance.BorderSize = 0;
-                if (PreviousSongIcon != null)
-                {
-                    _prevSongButton.Image = PreviousSongIcon;
-                    _prevSongButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    _prevSongButton.TextImageRelation = TextImageRelation.ImageBeforeText;
-                }
-                _prevSongButton.Paint += plbl_Paint;
-                _prevSongButton.Click += plbl_ClickPrev;
-
-                pnl.Controls.Add(_prevSongButton);
-                
-                Controls.Add(pnl);
-
-                ypos += pnl.Height;
-
-                ypos += AddSpacer(ypos);
+                e.Appearance.BackColor = WorkspaceStyle.Accent;
+                e.Appearance.ForeColor = WorkspaceStyle.AccentText;
+                e.HighPriority = true;
             }
-
-            if (_showFirstAndLastBackgrounds)
-            {
-                List<PartPanelElement> fe = new List<PartPanelElement>
-                {
-                    new PartPanelElement
-                    {
-                        Background = parts[0].Slides[0].Background
-                    }
-                };
-                ypos += AddPartCopmponent(ypos, fe, ThumbnailSize.Height, labelSize, -1, null);
-            }
-
-            for (int i = 0; i < parts.Count; i++)
-            {
-                List<PartPanelElement> elements = parts[i].Slides.Select(e => new PartPanelElement
-                {
-                    Text = e.GetOneLineText(),
-                    Background = e.Background
-                }).ToList();
-                int partIdx = i;
-                if (SongViewMode == SongViewMode.Sequence)
-                {
-                    for (int j = 0; j < sng.Parts.Count; j++)
-                    {
-                        if (parts[i].Equals(sng.Parts[j]))
-                        {
-                            partIdx = j;
-                            break;
-                        }
-                    }
-                }
-                ypos += AddPartCopmponent(ypos, elements, ThumbnailSize.Height, labelSize, partIdx, parts[i].Caption);
-            }
-
-            if (_showFirstAndLastBackgrounds)
-            {
-                List<PartPanelElement> fe2 = new List<PartPanelElement>
-                {
-                    new PartPanelElement
-                    {
-                        Background = parts[parts.Count-1].Slides[parts[parts.Count-1].Slides.Count-1].Background
-                    }
-                };
-                ypos += AddPartCopmponent(ypos, fe2, ThumbnailSize.Height, labelSize, -1, null);
-            }
-
-            if (nextSong != null)
-            {
-                Size measured = TextRenderer.MeasureText(nextSong.Title, _prevNextSongFont);
-
-                int buttonHeight = measured.Height + 6 + (2 * SongSwitchPanelPadding);
-
-                // Add panel for next song
-                Panel pnl = new Panel
-                {
-                    Location = new Point(LeftMargin, ypos),
-                    Height = buttonHeight
-                };
-                pnl.Paint += songSwitchPnl_Paint;
-
-                // Add song title to panel
-                _nextSongButton = new Button
-                {
-                    Location = new Point(0, 0),
-                    Height = buttonHeight,
-                    Text = @" " + nextSong.Title,
-                    Font = _slideTextFont,
-                    TextAlign = ContentAlignment.MiddleLeft,
-                    Tag = nextSong,
-                    FlatStyle = FlatStyle.Flat,
-                    Padding = new Padding(SongSwitchPanelPadding),
-                    Cursor = Cursors.Hand
-                };
-                _nextSongButton.FlatAppearance.BorderColor = Color.White;
-                _nextSongButton.FlatAppearance.BorderSize = 0;
-                _nextSongButton.Paint += plbl_Paint;
-                _nextSongButton.Click += plbl_ClickNext;
-                if (NextSongIcon != null)
-                {
-                    _nextSongButton.Image = NextSongIcon;
-                    _nextSongButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    _nextSongButton.TextImageRelation = TextImageRelation.ImageBeforeText;
-                }
-
-                pnl.Controls.Add(_nextSongButton);
-
-                Controls.Add(pnl);
-
-                ypos += pnl.Height;
-            }
-
-            Panel lpnl = new Panel
-            {
-                Location = new Point(LeftMargin, ypos + BottomMargin - 1),
-                BackColor = Color.White,
-                Height = 1
-            };
-            Controls.Add(lpnl); 
-
-            _currentSong = sng;
-
-            ResumeLayout();
-
-            if (_selectAfterLoad == SelectAfterLoad.First && _slideTexts.Count > 0)
-            {
-                _selectAfterLoad = SelectAfterLoad.None;
-                _slideTexts[0].Focus();
-                textLbl_Click(_slideTexts[0], new EventArgs());
-            }
-            else if (_selectAfterLoad == SelectAfterLoad.Last && _slideTexts.Count > 0)
-            {
-                _selectAfterLoad = SelectAfterLoad.None;
-                _slideTexts[_slideTexts.Count - 1].Focus();
-                textLbl_Click(_slideTexts[_slideTexts.Count - 1], new EventArgs());
-            }
-        }
-
-        private void RemoveControls(ControlCollection ctls)
-        {
-            if (ctls.Count > 0)
-            {
-                for (int i = Controls.Count - 1; i >= 0; i--)
-                {
-                    var control = Controls[i];
-                    Controls.RemoveAt(i);
-                    control.Dispose();
-                }
-            }
-        }
-
-        private int AddPartCopmponent(int startPos, List<PartPanelElement> elements, int slidePanelHeight, Size labelSize, int partNumber, string caption)
-        {
-            int numSlides = elements.Count;
-            int ypos = 0;
-
-            // Add panel for this part
-            int panelHeight = (numSlides * slidePanelHeight) + ((numSlides - 1) * SlidePanelElementSpacing);
-            Panel songPartPanel = AddPartPanel(startPos, panelHeight, partNumber);
-            ypos += songPartPanel.Height;
-
-            // Add part caption label to panel
-            Label plbl = new Label
-            {
-                Location = new Point(0, 0),
-                Size = labelSize,
-                Text = caption,
-                Font = _partCaptionFont
-            };
-            songPartPanel.Controls.Add(plbl);
-
-            int slidePanelY = 0;
-
-            // Add sub-panels for each slide
-            for (int j = 0; j < numSlides; j++)
-            {
-                    // Slide panel
-                Panel slidePanel = new Panel
-                {
-                    Location = new Point(_slidePanelOffset, slidePanelY),
-                    Height = slidePanelHeight,
-                    Tag = j
-                };
-                slidePanel.Paint += spnl_Paint;
-                songPartPanel.Controls.Add(slidePanel);
-
-                slidePanelY += slidePanelHeight + SlidePanelElementSpacing;
-
-                int pictureBoxPanelWidth = ThumbnailSize.Width;
-
-                // Picture box
-                IBackground bg = elements[j].Background;
-                PictureBox previewPictureBox = new PictureBox
-                {
-                    Location = new Point(0, 0),
-                    Size = ThumbnailSize,
-                    Image = ImageManager.GetThumb(bg),
-                    Tag = bg,
-                    Enabled = true,
-                    SizeMode = PictureBoxSizeMode.Zoom,
-                    Cursor = Cursors.Hand
-                };
-                previewPictureBox.Click += pcBox_Click;
-                slidePanel.Controls.Add(previewPictureBox);
-
-                // Text label
-                Button textLbl = new Button
-                {
-                    Location = new Point(pictureBoxPanelWidth + ThumbnailLabelSpacing, 0),
-                    Height = slidePanelHeight,
-                    Text = elements[j].Text ?? "(Solo fondo)",
-                    Padding = new Padding(2),
-                    FlatStyle = FlatStyle.Flat,
-                    ForeColor = _itemNormalFg,
-                    BackColor = _itemNormalBg,
-                    Font = _slideTextFont,
-                    Enabled = true,
-                    AutoEllipsis = true,
-                    UseCompatibleTextRendering = true,
-                    TextAlign = ContentAlignment.TopLeft,
-                    Cursor = Cursors.Hand,
-                    Tag = (elements[j].Text != null ? j : (object)elements[j].Background)
-                };
-                textLbl.FlatAppearance.BorderColor = Color.White;
-                textLbl.FlatAppearance.BorderSize = 0;
-                textLbl.Paint += textLbl_Paint;
-                textLbl.Click += textLbl_Click;
-                textLbl.KeyUp += textLbl_KeyUp;
-                slidePanel.Controls.Add(textLbl);
-
-                _slideTexts.Add(textLbl);
-
-                if (j == 0)
-                {
-                    if (_refrainIndex < 0 && (caption == "Refrain" || caption == "Chorus" || caption == "Coro" || caption == "Estribillo"))
-                    {
-                        _refrainIndex = _slideTexts.Count - 1;
-                    }
-                    else if (_prechorusIndex < 0 && (caption == "Pre-Chorus" || caption == "Prechorus" || caption == "Precoro"))
-                    {
-                        _prechorusIndex = _slideTexts.Count - 1;
-                    }
-                    else if (_bridgeIndex < 0 && (caption == "Bridge" || caption == "Puente"))
-                    {
-                        _bridgeIndex = _slideTexts.Count - 1;
-                    }
-                    else if (_verse1Index < 0 && (caption == "Strophe 1" || caption == "Teil 1" || caption == "Verse 1" || caption == "Estrofa 1" || caption == "Parte 1"))
-                    {
-                        _verse1Index = _slideTexts.Count - 1;
-                    }
-                    else if (_verse2Index < 0 && (caption == "Strophe 2" || caption == "Teil 2" || caption == "Verse 2" || caption == "Estrofa 2" || caption == "Parte 2"))
-                    {
-                        _verse2Index = _slideTexts.Count - 1;
-                    }
-                    else if (_verse3Index < 0 && (caption == "Strophe 3" || caption == "Teil 3" || caption == "Verse 3" || caption == "Estrofa 3" || caption == "Parte 3"))
-                    {
-                        _verse3Index = _slideTexts.Count - 1;
-                    }
-                    else if (_verse4Index < 0 && (caption == "Strophe 4" || caption == "Teil 4" || caption == "Verse 4" || caption == "Estrofa 4" || caption == "Parte 4"))
-                    {
-                        _verse4Index = _slideTexts.Count - 1;
-                    }
-                }
-            }
-
-
-            // Add spacer panel (gray line)
-            ypos += AddSpacer(startPos + ypos);
-
-            return ypos;
-        }
-
-        private Size MeasureSize(string s, Size labelSize)
-        {
-            Size measured = TextRenderer.MeasureText(s, _partCaptionFont);
-            return new Size(Math.Max(labelSize.Width, measured.Width), Math.Max(labelSize.Height, measured.Height));
-        }
-
-        void textLbl_KeyUp(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Down)
-            {
-                if (_currentSlideTextIdx >= 0 && _currentSlideTextIdx < _slideTexts.Count - 1)
-                {
-                    textLbl_Click(_slideTexts[_currentSlideTextIdx + 1], new EventArgs());
-                }
-                else if (_nextSongButton != null) 
-                {
-                    plbl_ClickNext(_nextSongButton, e);
-                }
-            }
-            else if (e.KeyCode == Keys.Up)
-            {
-                if (_currentSlideTextIdx > 0)
-                {
-                    textLbl_Click(_slideTexts[_currentSlideTextIdx - 1], new EventArgs());
-                }
-                else if (_prevSongButton != null)
-                {
-                    plbl_ClickPrev(_prevSongButton, e);
-                }
-            }
-            else if (e.KeyCode == Keys.PageDown && _currentSlideTextIdx >= 0 && _currentSlideTextIdx < _slideTexts.Count - 1)
-            {
-                textLbl_Click(_slideTexts[_slideTexts.Count - 1], new EventArgs());
-            }
-            else if (e.KeyCode == Keys.PageUp && _currentSlideTextIdx > 0)
-            {
-                textLbl_Click(_slideTexts[0], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.R || e.KeyCode == Keys.C) && _refrainIndex >= 0)
-            {
-                textLbl_Click(_slideTexts[_refrainIndex], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.P) && _prechorusIndex >= 0)
-            {
-                textLbl_Click(_slideTexts[_prechorusIndex], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.B) && _bridgeIndex >= 0)
-            {
-                textLbl_Click(_slideTexts[_bridgeIndex], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.D1) && _verse1Index >= 0)
-            {
-                textLbl_Click(_slideTexts[_verse1Index], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.D2) && _verse2Index >= 0)
-            {
-                textLbl_Click(_slideTexts[_verse2Index], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.D3) && _verse3Index >= 0)
-            {
-                textLbl_Click(_slideTexts[_verse3Index], new EventArgs());
-            }
-            else if ((e.KeyCode == Keys.D4) && _verse4Index >= 0)
-            {
-                textLbl_Click(_slideTexts[_verse4Index], new EventArgs());
-            }
-        }
-
-        private Panel AddPartPanel(int ypos, int height, int partNumber)
-        {
-            Panel pnl = new Panel
-            {
-                Location = new Point(LeftMargin, ypos),
-                Height = height,
-                Tag = partNumber
-            };
-            pnl.Paint += partPnl_Paint;
-            Controls.Add(pnl);
-
-            return pnl;
-        }
-
-        /// <summary>
-        /// Add spacer panel (gray line)
-        /// </summary>
-        private int AddSpacer(int ypos)
-        {
-            Panel lpnl = new Panel
-            {
-                Location = new Point(LeftMargin, ypos + SpacerMargin),
-                BackColor = _spacerColor,
-                Height = SpaceHeight
-            };
-            lpnl.Paint += lpnl_Paint;
-            Controls.Add(lpnl);
-
-            return SpacerMargin + lpnl.Height + SpacerMargin;
-        }
-
-        #region Events caused by user action
-
-
-        private void textLbl_Click(object sender, EventArgs e)
-        {
-            Button lbl = ((Button) sender);
-
-            if (_currentSlideTextIdx >= 0)
-            {
-                _slideTexts[_currentSlideTextIdx].BackColor = _itemNormalBg;
-                _slideTexts[_currentSlideTextIdx].ForeColor = _itemNormalFg;
-            }
-
-            int newSlideIdx = _slideTexts.IndexOf(lbl);
-
-            if (_currentSlideTextIdx < newSlideIdx)
-            {
-                int tOffset = ((Panel) lbl.Parent).Parent.Bottom;
-                if (tOffset + VerticalScroll.Value > Height)
-                    VerticalScroll.Value = tOffset + VerticalScroll.Value - Height + 2;
-                PerformLayout();
-            }
-            else
-            {
-                int tOffset = ((Panel) lbl.Parent).Parent.Top;
-                if (tOffset < 0)
-                    VerticalScroll.Value += tOffset - 5;
-                PerformLayout();
-            }
-
-            _currentSlideTextIdx = newSlideIdx;
-
-            lbl.BackColor = _itemActiveBg;
-            lbl.ForeColor = _itemActiveFg;
-
-            var bg = lbl.Tag as IBackground;
-            if (bg != null)
-            {
-                if (ImageClicked != null)
-                {
-                    Focus();
-                    SlideImageClickEventArgs p = new SlideImageClickEventArgs(bg);
-                    ImageClicked(this, p);
-                }
-            }
-            else
-            {
-                if (SlideClicked != null)
-                {
-                    Focus();
-                    var partNumber = (int) lbl.Parent.Parent.Tag;
-                    var slideNumber = (int) lbl.Tag;
-                    SlideClickEventArgs p = new SlideClickEventArgs(_currentSong, partNumber, slideNumber);
-                    p.isFirst = _currentSlideTextIdx == (_showFirstAndLastBackgrounds ? 1 : 0);
-                    p.isLast = _currentSlideTextIdx == _slideTexts.Count - (_showFirstAndLastBackgrounds ? 2 : 1);
-                    SlideClicked(this, p);
-                }
-            }
-        }
-    
-        private void pcBox_Click(object sender, EventArgs e)
-        {
-            PictureBox pb = ((PictureBox)sender);
-
-            if (_currentSlideTextIdx >= 0)
-            {
-                _slideTexts[_currentSlideTextIdx].BackColor = _itemNormalBg;
-                _slideTexts[_currentSlideTextIdx].ForeColor = _itemNormalFg;
-                _currentSlideTextIdx = -1;
-            }
-
-            if (ImageClicked != null)
-            {
-                Focus();
-                SlideImageClickEventArgs p = new SlideImageClickEventArgs((IBackground)pb.Tag);
-                ImageClicked(this, p);
-            }
-        }
-
-        
-        void plbl_ClickPrev(object sender, EventArgs e)
-        {
-            if (PreviousSongClicked != null)
-            {
-                _selectAfterLoad = SelectAfterLoad.Last;
-                SongSwitchEventArgs p = new SongSwitchEventArgs((Song)((Button)sender).Tag);
-                PreviousSongClicked(this, p);
-            }
-        }
-
-        void plbl_ClickNext(object sender, EventArgs e)
-        {
-            if (NextSongClicked != null)
-            {
-                _selectAfterLoad = SelectAfterLoad.First;
-                SongSwitchEventArgs p = new SongSwitchEventArgs((Song)((Button)sender).Tag);
-                NextSongClicked(this, p);
-            }
-        }        
-
-        #endregion Events caused by user action
-
-        #region Paint Events
-
-        private void textLbl_Paint(object sender, PaintEventArgs e)
-        {
-            Button lbl = ((Button)sender);
-            lbl.Width = (lbl.Parent.Width - lbl.Location.X);
-        }
-
-        private void spnl_Paint(object sender, PaintEventArgs e)
-        {
-            Panel pnl = ((Panel)sender);
-            pnl.Width = pnl.Parent.Width - _slidePanelOffset;
-        }
-
-        private void lpnl_Paint(object sender, PaintEventArgs e)
-        {
-            Panel pnl = ((Panel)sender);
-            pnl.Width = Width - pnl.Left - RightMargin;
-        }
-
-        private void partPnl_Paint(object sender, PaintEventArgs e)
-        {
-            Panel pnl = ((Panel)sender);
-            pnl.Width = Width - pnl.Left - RightMargin;
-        }
-       
-        private void songSwitchPnl_Paint(object sender, PaintEventArgs e)
-        {
-            Panel pnl = ((Panel)sender);
-            pnl.Width = Width - pnl.Left - RightMargin;
-        }
-
-        void plbl_Paint(object sender, PaintEventArgs e)
-        {
-            Button lbl = ((Button)sender);
-            lbl.Width = lbl.Parent.Width;
-        }
-        
-        #endregion Paint Events
+        };
+        _previous.Click += (_, _) => SwitchSong(-1);
+        _next.Click += (_, _) => SwitchSong(1);
+        Controls.Add(_grid);
+        Controls.Add(_previous);
+        Controls.Add(_next);
     }
 
-    #region Helper classes
-
-    public class SlideClickEventArgs : EventArgs
+    private GridColumn AddColumn(string field, string caption, int width)
     {
-        public SlideClickEventArgs(Song song, int partNum, int slideNum)
+        var column = _view.Columns.AddVisible(field, caption);
+        column.Width = width;
+        column.OptionsColumn.FixedWidth = true;
+        return column;
+    }
+
+    public void SetSong(Song song) => SetSong(song, null, null);
+
+    public void SetSong(Song song, Song previousSong, Song nextSong)
+    {
+        _song = song;
+        _previousSong = previousSong;
+        _nextSong = nextSong;
+        SetSwitchButton(_previous, previousSong, "Canción anterior", PreviousSongIcon);
+        SetSwitchButton(_next, nextSong, "Canción siguiente", NextSongIcon);
+
+        var parts = song == null ? [] : SongViewMode == SongViewMode.Sequence ? song.PartSequence : song.Parts;
+        var rows = new List<SlideRow>();
+        var showBackgrounds = parts.Count > 0 && parts[0].Slides.Count > 0 && parts[^1].Slides.Count > 0
+            && (ShowFirstAndLastBackground || previousSong != null || nextSong != null);
+        if (showBackgrounds)
+            rows.Add(CreateRow("Entrada", -1, -1, parts[0].Slides[0]));
+
+        for (var index = 0; index < parts.Count; index++)
         {
-            Song = song;
-            SlideNumber = slideNum;
-            PartNumber = partNum;
+            var part = parts[index];
+            var partIndex = SongViewMode == SongViewMode.Structure ? index : song.Parts.FindIndex(item => ReferenceEquals(item, part));
+            if (partIndex < 0)
+                partIndex = song.Parts.IndexOf(part);
+            if (partIndex < 0)
+                continue;
+
+            for (var slideIndex = 0; slideIndex < part.Slides.Count; slideIndex++)
+                rows.Add(CreateRow(part.Caption, partIndex, slideIndex, part.Slides[slideIndex]));
         }
 
-        public Song Song { get; set; }
+        if (showBackgrounds)
+            rows.Add(CreateRow("Salida", -1, -1, parts[^1].Slides[^1]));
 
-        /// <summary>
-        /// Selected slide number
-        /// </summary>
-        public int SlideNumber { get; set; }
-    
-        /// <summary>
-        /// Selected song part number
-        /// </summary>
-        public int PartNumber { get; set; }
+        _activeSlide = -1;
+        var previousRows = _rows;
+        _rows = rows;
+        _view.RowHeight = LogicalToDeviceUnits(Math.Max(38, Math.Min(ThumbnailSize.Height, 62)));
+        _grid.DataSource = _rows;
+        _view.FocusedRowHandle = GridControl.InvalidRowHandle;
+        DisposeThumbnails(previousRows);
 
-        /// <summary>
-        /// True if this is the first slide
-        /// </summary>
-        public bool isFirst { get; set; }
-
-        /// <summary>
-        /// True if this is the last slide
-        /// </summary>
-        public bool isLast { get; set; }
+        var direction = _selectDirection;
+        _selectDirection = 0;
+        if (direction != 0 && _rows.Count != 0)
+            Activate(direction < 0 ? _rows.Count - 1 : 0);
     }
 
-    public class SlideImageClickEventArgs : EventArgs
+    private SlideRow CreateRow(string part, int partIndex, int slideIndex, SongSlide slide) =>
+        new(part, slideIndex >= 0 ? (slideIndex + 1).ToString() : string.Empty,
+            slideIndex >= 0 ? (ChordLyrics.WithoutChords(slide.Text) ?? string.Empty) : "Solo fondo", partIndex, slideIndex,
+            slide.Background, ImageManager?.GetThumb(slide.Background));
+
+    private static void SetSwitchButton(SimpleButton button, Song song, string action, Image icon)
     {
-        public SlideImageClickEventArgs(IBackground bg)
+        button.Text = song == null ? string.Empty : $"{action}: {song.Title}";
+        button.ImageOptions.Image = icon;
+        button.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+        button.AccessibleName = button.ToolTip = button.Text;
+        button.Visible = song != null;
+    }
+
+    internal void Activate(int index, bool backgroundOnly = false)
+    {
+        if (index < 0 || index >= _rows.Count)
+            return;
+
+        var row = _rows[index];
+        var previous = _activeSlide;
+        _activeSlide = index;
+        _view.FocusedRowHandle = index;
+        _view.MakeRowVisible(index);
+        _grid.Focus();
+        if (previous >= 0)
+            _view.RefreshRow(previous);
+        _view.RefreshRow(index);
+
+        if (backgroundOnly || row.PartIndex < 0)
         {
-            Background = bg;
+            ImageClicked?.Invoke(this, new SlideImageClickEventArgs(row.Background));
+            return;
         }
 
-        public IBackground Background { get; set; }
-    }
-
-    public class SongSwitchEventArgs : EventArgs
-    {
-        public SongSwitchEventArgs(Song song)
+        SlideClicked?.Invoke(this, new SlideClickEventArgs(_song, row.PartIndex, row.SlideIndex)
         {
-            Song = song;
+            isFirst = index == _rows.FindIndex(item => item.PartIndex >= 0),
+            isLast = index == _rows.FindLastIndex(item => item.PartIndex >= 0)
+        });
+    }
+
+    private void Navigate(KeyEventArgs e)
+    {
+        if (_rows.Count == 0 || (e.Modifiers != Keys.None && e.KeyCode is not (Keys.Up or Keys.Down or Keys.PageUp or Keys.PageDown)))
+            return;
+
+        var target = e.KeyCode switch
+        {
+            Keys.Enter or Keys.Space => _view.FocusedRowHandle >= 0 ? _view.FocusedRowHandle : 0,
+            Keys.Down when _activeSlide < _rows.Count - 1 => _activeSlide + 1,
+            Keys.Up when _activeSlide > 0 => _activeSlide - 1,
+            Keys.PageUp or Keys.Home => 0,
+            Keys.PageDown or Keys.End => _rows.Count - 1,
+            Keys.R or Keys.C => Part("Refrain", "Chorus", "Coro", "Estribillo"),
+            Keys.P => Part("Pre-Chorus", "Prechorus", "Precoro"),
+            Keys.B => Part("Bridge", "Puente"),
+            Keys.D1 or Keys.D2 or Keys.D3 or Keys.D4 => Verse((int)e.KeyCode - (int)Keys.D0),
+            _ => -1
+        };
+
+        if (target >= 0)
+            Activate(target);
+        else if (e.KeyCode is Keys.Up or Keys.Down)
+            SwitchSong(e.KeyCode == Keys.Up ? -1 : 1);
+        else
+            return;
+
+        e.Handled = e.SuppressKeyPress = true;
+    }
+
+    private int Part(params string[] captions) => _rows.FindIndex(row => row.PartIndex >= 0 && captions.Contains(row.Part, StringComparer.CurrentCultureIgnoreCase));
+    private int Verse(int number) => Part($"Strophe {number}", $"Teil {number}", $"Verse {number}", $"Estrofa {number}", $"Parte {number}");
+
+    private void SwitchSong(int direction)
+    {
+        if (direction < 0 && _previousSong != null && PreviousSongClicked != null)
+        {
+            _selectDirection = direction;
+            PreviousSongClicked(this, new SongSwitchEventArgs(_previousSong));
         }
-
-        public Song Song { get; set; }
+        else if (direction > 0 && _nextSong != null && NextSongClicked != null)
+        {
+            _selectDirection = direction;
+            NextSongClicked(this, new SongSwitchEventArgs(_nextSong));
+        }
     }
 
-    internal class PartPanelElement
+    private static void DisposeThumbnails(IEnumerable<SlideRow> rows)
     {
-        public string Text { get; set; }
-        public IBackground Background { get; set; }
+        foreach (var row in rows)
+            row.Thumbnail?.Dispose();
     }
 
-    internal enum SelectAfterLoad
-    {
-        None,
-        First,
-        Last
-    }
+    private sealed record SlideRow(string Part, string Number, string Text, int PartIndex, int SlideIndex, IBackground Background, Image Thumbnail);
+}
 
-    #endregion Helper classes
+public class SlideClickEventArgs(Song song, int partNum, int slideNum) : EventArgs
+{
+    public Song Song { get; set; } = song;
+    public int SlideNumber { get; set; } = slideNum;
+    public int PartNumber { get; set; } = partNum;
+    public bool isFirst { get; set; }
+    public bool isLast { get; set; }
+}
+
+public class SlideImageClickEventArgs(IBackground background) : EventArgs
+{
+    public IBackground Background { get; set; } = background;
+}
+
+public class SongSwitchEventArgs(Song song) : EventArgs
+{
+    public Song Song { get; set; } = song;
 }

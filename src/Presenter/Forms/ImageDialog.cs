@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -20,17 +18,19 @@
  *
  */
 
-using System.ComponentModel;
 using System;
+using System.ComponentModel;
 using System.IO;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using Presentador.Controls;
 using Presentador.Manager;
 using Presentador.Model.Song;
 using Presentador.Properties;
 
 namespace Presentador.Forms
 {
-    public partial class ImageDialog : Form
+    public partial class ImageDialog : DevExpress.XtraEditors.XtraForm
     {
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public IBackground Background { get; set; }
@@ -54,11 +54,29 @@ namespace Presentador.Forms
         {
             _imgManager = imgManager;
             InitializeComponent();
+            WorkspaceStyle.StyleTabs(tabControlBackgroundType);
+            WorkspaceStyle.StyleTabPage(tabPage1, WorkspaceIcon.Image);
+            WorkspaceStyle.StyleTabPage(tabPage2, WorkspaceIcon.ColorFilter);
+            Padding = new Padding(10);
+            tabControlBackgroundType.Dock = DockStyle.Fill;
+            treeViewDirs.Dock = DockStyle.Left;
+            treeViewDirs.Width = 170;
+            listViewImages.Dock = DockStyle.Fill;
+            listViewImages.BringToFront();
+            pictureBoxColor.Dock = DockStyle.Fill;
+            buttonSelectColor.Dock = DockStyle.Bottom;
+            WorkspaceStyle.SizeCommandButton(buttonSelectColor);
+            checkBoxForAll.Dock = DockStyle.Bottom;
+            checkBoxForAll.AutoSize = true;
+            checkBoxForAll.SendToBack();
+            WorkspaceStyle.AddDialogActions(this, buttonCancel, buttonOK);
+            AcceptButton = buttonOK;
+            CancelButton = buttonCancel;
         }
 
         private void buttonOK_Click(object sender, EventArgs e)
         {
-            if (tabControlBackgroundType.SelectedIndex == 0)
+            if (tabControlBackgroundType.SelectedTabPageIndex == 0)
             {
                 if (listViewImages.SelectedItems.Count > 0)
                 {
@@ -71,12 +89,12 @@ namespace Presentador.Forms
                 }
                 else
                 {
-                    MessageBox.Show("Selecciona una imagen.", "Selector de fondos", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    XtraMessageBox.Show(this, "Selecciona una imagen.", "Selector de fondos", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 }
             }
-            else if (tabControlBackgroundType.SelectedIndex == 1)
+            else if (tabControlBackgroundType.SelectedTabPageIndex == 1)
             {
-                Background = new ColorBackground(pictureBoxColor.BackColor);
+                Background = new ColorBackground(pictureBoxColor.Color);
                 DialogResult = DialogResult.OK;
             }
         }
@@ -93,12 +111,12 @@ namespace Presentador.Forms
 
             if (Background != null && Background.GetType() == typeof(ImageBackground))
             {
-                tabControlBackgroundType.SelectedIndex = 0;
+                tabControlBackgroundType.SelectedTabPageIndex = 0;
             }
             else if (Background != null && Background.GetType() == typeof(ColorBackground))
             {
-                pictureBoxColor.BackColor = ((ColorBackground)Background).Color;
-                tabControlBackgroundType.SelectedIndex = 1;
+                pictureBoxColor.Color = ((ColorBackground)Background).Color;
+                tabControlBackgroundType.SelectedTabPageIndex = 1;
             }
         }
 
@@ -198,7 +216,7 @@ namespace Presentador.Forms
                     };
                     listViewImages.Items.Add(lvi);
                     imList.Images.Add(_imgManager.GetThumbFromRelPath(relativePath));
-                    if (Background != null && Background.GetType() == typeof (ImageBackground) && relativePath == ((ImageBackground)Background).ImagePath)
+                    if (Background != null && Background.GetType() == typeof(ImageBackground) && relativePath == ((ImageBackground)Background).ImagePath)
                     {
                         listViewImages.Items[i].Selected = true;
                     }
@@ -221,31 +239,12 @@ namespace Presentador.Forms
 
         private void buttonSelectColor_Click(object sender, EventArgs e)
         {
-            ColorDialog dlg = new ColorDialog
-            {
-                Color = pictureBoxColor.BackColor
-            };
-            if (dlg.ShowDialog(this) == DialogResult.OK)
-            {
-                pictureBoxColor.BackColor = dlg.Color;
-            }
+            pictureBoxColor.ShowPopup();
         }
 
-        private void pictureBoxColor_Click(object sender, EventArgs e)
+        private void tabControlBackgroundType_SelectedIndexChanged(object sender, DevExpress.XtraTab.TabPageChangedEventArgs e)
         {
-            ColorDialog dlg = new ColorDialog
-            {
-                Color = pictureBoxColor.BackColor
-            };
-            if (dlg.ShowDialog(this) == DialogResult.OK)
-            {
-                pictureBoxColor.BackColor = dlg.Color;
-            }
-        }
-
-        private void tabControlBackgroundType_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (tabControlBackgroundType.SelectedIndex == 1)
+            if (tabControlBackgroundType.SelectedTabPageIndex == 1)
             {
                 buttonOK.Enabled = true;
             }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<song xmlns="http://openlyrics.info/namespace/2009/song" version="0.8" createdIn="Presentador">
+  <properties>
+    <titles><title>A nuestro Padre Dios</title></titles>
+    <authors>
+      <author type="translation" lang="es">Estrella de Belén</author>
+    </authors>
+    <copyright>Dominio público</copyright>
+    <verseOrder>v1 v2 v3 v4</verseOrder>
+    <songbooks><songbook name="Himnos clásicos"/></songbooks>
+  </properties>
+  <lyrics>
+    <verse name="v1">
+      <lines>A nuestro Padre Dios<br/>Alcemos nuestra voz,<br/>¡Gloria a él!<br/>Tal fue su amor que dio<br/>Al Hijo que murió,<br/>Y así nos redimió<br/>¡Gloria a él!</lines>
+    </verse>
+    <verse name="v2">
+      <lines>A nuestro Salvador<br/>Demos con fe loor,<br/>¡Gloria a él!<br/>Su sangre derramó<br/>Con ella nos lavó,<br/>Y el cielo nos abrió<br/>¡Gloria a él!</lines>
+    </verse>
+    <verse name="v3">
+      <lines>Al fiel Consolador<br/>Celebre nuestra voz<br/>¡Gloria a él!<br/>Con celestial fulgor,<br/>Nos muestra el amor<br/>De Cristo, el Señor,<br/>¡Gloria a él!</lines>
+    </verse>
+    <verse name="v4">
+      <lines>Con gozo y amor,<br/>Cantemos con fervor<br/>Al Trino Dios.<br/>En la eternidad<br/>Mora la Trinidad;<br/>¡Por siempre alabad,<br/>Al Trino Dios!</lines>
+    </verse>
+  </lyrics>
+</song>

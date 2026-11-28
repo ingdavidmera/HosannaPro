@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de uso de HosannaPro</title>
+  <style>
+    :root { color-scheme: light; accent-color: #235ea7; font-family: "Segoe UI", system-ui, sans-serif; background: #f0f4f9; color: #17233a; }
+    body { margin: 0; line-height: 1.58; }
+    main { max-width: 980px; margin: auto; padding: 32px clamp(16px, 4vw, 48px) 54px; }
+    header, nav, table { border: 1px solid #cdd8e7; border-radius: 10px; }
+    header { overflow: hidden; background: #fff; }
+    header img { display: block; width: 100%; }
+    header div { padding: 14px 24px; }
+    h1, h2, h3 { line-height: 1.2; color: #10274a; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.65rem, 4vw, 2.55rem); }
+    h2 { margin-top: 2.15rem; border-bottom: 1px solid #cdd8e7; padding-bottom: .45rem; }
+    p, ol, ul { margin: .6rem 0; }
+    li + li { margin-top: .24rem; }
+    nav { margin: 1.25rem 0; background: #fff; padding: .8rem 1.35rem; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; list-style: none; padding: 0; }
+    nav li + li { margin-top: 0; }
+    a { color: #175b9c; text-underline-offset: .18em; }
+    figure { margin: 1.15rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; margin: auto; border: 1px solid #bdcbde; border-radius: 6px; }
+    figcaption { margin-top: .5rem; color: #405676; font-size: .94rem; }
+    code, kbd { background: #e3eaf4; padding: .09rem .32rem; border-radius: .2rem; overflow-wrap: anywhere; }
+    table { width: 100%; border-spacing: 0; background: #fff; }
+    th, td { text-align: left; vertical-align: top; padding: .45rem .65rem; }
+    th { background: #e3eaf4; }
+    tr + tr td { border-top: 1px solid #e3eaf4; }
+    footer { margin-top: 2rem; border-top: 1px solid #cdd8e7; padding-top: .9rem; color: #405676; font-size: .94rem; }
+    @media print {
+      :root { background: #fff; }
+      main { padding: 0; }
+      figure, table { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="imagenes/portada-hosannapro.png" alt="HosannaPro, presentador de alabanzas y pasajes bíblicos">
+    <div>
+      <h1>Guía de uso</h1>
+      <p>Prepara la reunión, controla lo que ve el público y organiza la biblioteca desde la cabina.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Contenido">
+    <strong>Contenido</strong>
+    <ul>
+      <li><a href="#instalacion">Instalación y primer inicio</a></li>
+      <li><a href="#pantallas">Pantallas</a></li>
+      <li><a href="#canciones">Canciones y listas</a></li>
+      <li><a href="#editor">Editor y músicos</a></li>
+      <li><a href="#biblia">Biblia</a></li>
+      <li><a href="#fondos">Fondos y avisos</a></li>
+      <li><a href="#multimedia">Audio y subtítulos</a></li>
+      <li><a href="#datos">Datos y diagnóstico</a></li>
+      <li><a href="#atajos">Atajos</a></li>
+    </ul>
+  </nav>
+
+  <section id="instalacion">
+    <h2>Instalar y abrir HosannaPro</h2>
+    <ol>
+      <li>Abre <code>HosannaPro-x64.msi</code> en un equipo Windows x64 compatible con .NET 10.</li>
+      <li>En la bienvenida verás el panel lateral de HosannaPro. Pulsa <strong>Siguiente</strong> para elegir la carpeta de instalación. Las pantallas de ubicación, confirmación y progreso muestran el banner del producto en la parte superior.</li>
+      <li>Confirma la instalación y pulsa <strong>Finalizar</strong> cuando aparezca el panel lateral de cierre.</li>
+      <li>Abre <strong>HosannaPro</strong> desde el menú Inicio. En el primer uso se prepara <code>Documentos\HosannaPro</code> con las carpetas de trabajo, las Biblias y los himnos incluidos.</li>
+    </ol>
+    <p>El MSI incluye .NET Desktop Runtime 10 x64 junto a la aplicación, la guía de uso y los recursos de HosannaPro. La ruta de instalación predeterminada es <code>Program Files\iNextsoft\HosannaPro</code>. En el repositorio, el archivo que se distribuye queda en <code>inst\HosannaPro-x64.msi</code>.</p>
+    <p>Si actualizas desde una versión anterior, guarda una copia de la carpeta de datos y de la configuración antes de ejecutar el MSI nuevo. Para reparar o desinstalar, busca <strong>HosannaPro</strong> en la lista de aplicaciones instaladas de Windows.</p>
+  </section>
+
+  <section id="pantallas">
+    <h2>Preparar las pantallas</h2>
+    <ol>
+      <li>Conecta el proyector o televisor. En la configuración de pantalla de Windows selecciona <strong>Extender estas pantallas</strong> si quieres dejar la cabina en un monitor separado.</li>
+      <li>Abre <strong>Configuración → Elegir pantallas</strong>. Selecciona el modo automático o marca manualmente los monitores destinados al público.</li>
+      <li>Prepara una diapositiva de prueba. Revisa la <strong>Vista previa</strong> en el panel izquierdo y confirma la salida con <kbd>F8</kbd>.</li>
+      <li>Durante el evento usa <kbd>F7</kbd> para poner la salida en negro o <kbd>F6</kbd> para ocultar la ventana de proyección. La barra inferior indica el estado actual.</li>
+    </ol>
+    <figure>
+      <a href="imagenes/ventana-principal.png"><img src="imagenes/ventana-principal.png" alt="Ventana principal con la lista a la izquierda, las diapositivas arriba, los fondos abajo y la barra de estado en el borde inferior"></a>
+      <figcaption>Ventana principal con una canción del himnario. La lista y la vista previa quedan a la izquierda del área de trabajo.</figcaption>
+    </figure>
+  </section>
+
+  <section id="canciones">
+    <h2>Canciones y listas de la reunión</h2>
+    <ol>
+      <li>En <strong>Primer plano → Letras de alabanzas</strong>, busca por el título o por la letra según el modo de búsqueda seleccionado.</li>
+      <li>Selecciona una canción. Usa <strong>Estructura</strong> para ver sus estrofas y coros, o <strong>Secuencia</strong> para seguir el orden de presentación.</li>
+      <li>Pulsa <strong>Añadir a la lista</strong>. En el panel <strong>Lista</strong> arrastra las canciones o usa <strong>Subir</strong>, <strong>Bajar</strong> y <strong>Quitar</strong>.</li>
+      <li>Guarda la lista con <kbd>Ctrl</kbd> + <kbd>S</kbd>. Para retomarla en otra reunión, ábrela con <kbd>Ctrl</kbd> + <kbd>O</kbd>. Puedes usar listas JSON o XML <code>.pbpl</code>.</li>
+      <li>Selecciona una diapositiva de la canción para preparar su salida. Con la proyección activa, el cambio se verá en la pantalla del público.</li>
+    </ol>
+  </section>
+
+  <section id="editor">
+    <h2>Editar canciones y preparar acordes</h2>
+    <ol>
+      <li>Abre <strong>Inicio → Editor</strong> con <kbd>F3</kbd>. En el editor, crea una canción o abre una existente. También puedes empezar desde <strong>Biblioteca → Importar texto</strong>.</li>
+      <li>Usa la columna izquierda para añadir partes o diapositivas y preparar su secuencia. Selecciona una diapositiva para editarla en la columna central.</li>
+      <li>Completa los datos de la canción en <strong>Información</strong> y revisa la vista previa antes de guardar.</li>
+      <li>Para mostrar acordes a la banda, escríbelos entre corchetes antes de la sílaba o palabra donde entran, por ejemplo <code>[Lam]Canta al [Fa]Señor</code>.</li>
+      <li>En la ventana principal abre <strong>Inicio → Vista de músicos</strong>. Mueve esta ventana a la pantalla de la banda y pulsa <kbd>F11</kbd> para usarla en pantalla completa. Los acordes siguen la diapositiva activa. El público ve la letra.</li>
+    </ol>
+    <figure>
+      <a href="imagenes/editor-canciones.png"><img src="imagenes/editor-canciones.png" alt="Editor de canciones con la estructura a la izquierda, una letra con acordes en el centro y la vista previa a la derecha"></a>
+      <figcaption>Ejemplo de acordes escritos en la letra. La vista previa del público muestra el texto sin las marcas de acordes.</figcaption>
+    </figure>
+  </section>
+
+  <section id="biblia">
+    <h2>Leer y proyectar la Biblia</h2>
+    <ol>
+      <li>En <strong>Primer plano → Biblia</strong> elige la edición. Busca por libro y capítulo o escribe una referencia como <code>Juan 3:16-18</code>.</li>
+      <li>Revisa el pasaje en <strong>Vista previa</strong>. Pulsa <strong>Proyectar</strong> para enviarlo o <strong>Preparar</strong> para agregarlo a la cola de la pestaña <strong>Preparados</strong>.</li>
+      <li>Activa <strong>Proyectar al seleccionar</strong> cuando quieras que la selección se envíe en el momento.</li>
+      <li>Usa <strong>Fondo</strong> para elegir una imagen. Cambiarla mientras se muestra un pasaje conserva el texto y aplica la transición del fondo.</li>
+      <li>En <strong>Descargar</strong> elige una edición del catálogo. La primera descarga necesita Internet. Luego la edición instalada queda disponible en la biblioteca local.</li>
+    </ol>
+    <figure>
+      <a href="imagenes/biblia.png"><img src="imagenes/biblia.png" alt="Pestaña Biblia con los selectores de edición, libro, capítulo y referencia sobre la lista de versículos y la vista previa"></a>
+      <figcaption>Una referencia con rango permite revisar varios versículos juntos antes de proyectarlos.</figcaption>
+    </figure>
+  </section>
+
+  <section id="fondos">
+    <h2>Usar fondos y avisos</h2>
+    <ul>
+      <li>En <strong>Fondos e imágenes</strong> selecciona una imagen de la colección, el historial o los favoritos. La vista previa muestra la combinación de fondo y primer plano.</li>
+      <li>Los controles <strong>Primer plano</strong> y <strong>Fondo</strong> del panel de proyección regulan por separado la duración de las transiciones de texto e imagen.</li>
+      <li>Para un aviso breve, abre <strong>Primer plano → Comunicación</strong>, escribe el texto y pulsa el botón de proyección de esa pestaña.</li>
+      <li>En <strong>Multimedia → Cuenta regresiva</strong> indica los minutos, inicia la cuenta y usa <strong>Detener</strong> para retirarla antes de que termine.</li>
+    </ul>
+  </section>
+
+  <section id="multimedia">
+    <h2>Trabajar con audio y subtítulos</h2>
+    <ol>
+      <li>Abre <strong>Configuración → Directorios → Sermons</strong> para ubicar los archivos de audio. La pestaña <strong>Multimedia</strong> permite abrir MP3, MP4 y M4A para escuchar su audio.</li>
+      <li>Al abrir un audio o usar <strong>Analizar carpeta</strong>, HosannaPro reutiliza los subtítulos válidos que estén junto al audio con el mismo nombre o que se hayan generado antes para ese contenido. El reconocimiento se ejecuta para los audios pendientes.</li>
+      <li>Usa <strong>Cargar subtítulos</strong> para elegir un archivo SRT, VTT o LRC manualmente.</li>
+      <li>En <strong>Primer plano → Audio y subtítulos</strong> revisa la letra sincronizada y corrige la línea seleccionada. Usa <strong>Estilo y fondo</strong> para comprobar cómo se verá.</li>
+      <li>Si faltó una frase, ubícala con el control de reproducción y pulsa <strong>Añadir subtítulo</strong>. Ajusta <strong>Inicio</strong> y <strong>Fin</strong> dentro de un intervalo libre y escribe el texto. El editor conserva los tiempos de las líneas existentes.</li>
+      <li>Activa <strong>Proyectar subtítulos</strong> y reproduce el audio. El texto sigue la posición de reproducción.</li>
+      <li>Usa <strong>Guardar SRT</strong> para exportar las correcciones o <strong>Analizar carpeta</strong> para preparar varios audios. Consulta <strong>Configuración → Directorios → Subtitles</strong> para ver los archivos generados.</li>
+    </ol>
+    <figure>
+      <a href="imagenes/multimedia.png"><img src="imagenes/multimedia.png" alt="Ribbon Multimedia con grupos de Audio, Subtítulos, Análisis y Cuenta regresiva y un ejemplo de líneas sincronizadas"></a>
+      <figcaption>Los controles generales están en el ribbon. El panel inferior sirve para revisar tiempos, líneas y vista previa.</figcaption>
+    </figure>
+  </section>
+
+  <section id="datos">
+    <h2>Administrar la biblioteca y resolver errores</h2>
+    <table>
+      <thead><tr><th scope="col">Necesidad</th><th scope="col">Dónde actuar</th></tr></thead>
+      <tbody>
+        <tr><td>Localizar canciones, fondos o listas</td><td><strong>Configuración → Directorios</strong>. Abre la carpeta correspondiente desde ese menú.</td></tr>
+        <tr><td>Revisar duplicados o canciones ilegibles</td><td><strong>Biblioteca → Mantenimiento de la biblioteca</strong>. Puedes abrir una canción detectada para corregirla.</td></tr>
+        <tr><td>Guardar las preferencias</td><td><strong>Configuración → Guardar copia de configuración</strong>. Conserva también una copia aparte de la carpeta de datos para respaldar el contenido.</td></tr>
+        <tr><td>Consultar un error</td><td>Abre el registro desde <strong>Ayuda</strong>. Los registros están en <code>%LOCALAPPDATA%\Presentador\Registros</code>.</td></tr>
+        <tr><td>La proyección aparece en la pantalla equivocada</td><td>Confirma que Windows extienda el escritorio y comprueba la selección en <strong>Configuración → Elegir pantallas</strong>.</td></tr>
+        <tr><td>No se generan subtítulos</td><td>Comprueba que la distribución incluya la carpeta <code>Transcripcion</code> con el motor y sus modelos. Mientras tanto puedes cargar un archivo SRT.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="atajos">
+    <h2>Atajos de cabina</h2>
+    <table>
+      <thead><tr><th scope="col">Tecla</th><th scope="col">Acción</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>F2</kbd></td><td>Ir al buscador de canciones</td></tr>
+        <tr><td><kbd>F3</kbd></td><td>Abrir el editor</td></tr>
+        <tr><td><kbd>F4</kbd></td><td>Abrir el buscador avanzado de la biblioteca</td></tr>
+        <tr><td><kbd>F6</kbd> / <kbd>F7</kbd> / <kbd>F8</kbd></td><td>Ocultar, poner pantalla negra o mostrar la proyección</td></tr>
+        <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd> / <kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Abrir o guardar la lista en la ventana principal</td></tr>
+        <tr><td><kbd>F11</kbd> / <kbd>Esc</kbd></td><td>Entrar en pantalla completa o volver a la ventana en la vista de músicos</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>HosannaPro · Edición iNextsoft · Desarrollo de Ing. Rogger David Mera Obaco. Las capturas muestran un perfil de demostración.</footer>
+</main>
+</body>
+</html>

@@ -29,7 +29,7 @@
 		private void InitializeComponent()
 		{
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SongBrowserDialog));
-            this.listViewItems = new System.Windows.Forms.ListView();
+            this.listViewItems = new DevExpress.XtraGrid.GridControl();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.checkedListBoxTags = new System.Windows.Forms.CheckedListBox();
             this.checkBoxQASegmentation = new System.Windows.Forms.CheckBox();
@@ -37,15 +37,15 @@
             this.checkBoxQATranslation = new System.Windows.Forms.CheckBox();
             this.checkBoxQASpelling = new System.Windows.Forms.CheckBox();
             this.checkBoxHasComments = new System.Windows.Forms.CheckBox();
-            this.buttonReset = new System.Windows.Forms.Button();
-            this.buttonSearch = new System.Windows.Forms.Button();
+            this.buttonReset = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSearch = new DevExpress.XtraEditors.SimpleButton();
             this.label1 = new System.Windows.Forms.Label();
             this.checkBoxHasNoTranslation = new System.Windows.Forms.CheckBox();
             this.checkBoxHasImages = new System.Windows.Forms.CheckBox();
-            this.textBoxSearch = new System.Windows.Forms.TextBox();
-            this.buttonUseInEditor = new System.Windows.Forms.Button();
-            this.buttonUseInSetlist = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
+            this.textBoxSearch = new DevExpress.XtraEditors.TextEdit();
+            this.buttonUseInEditor = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonUseInSetlist = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonCancel = new DevExpress.XtraEditors.SimpleButton();
             this.labelResults = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
@@ -53,11 +53,7 @@
             // listViewItems
             // 
             resources.ApplyResources(this.listViewItems, "listViewItems");
-            this.listViewItems.FullRowSelect = true;
-            this.listViewItems.HideSelection = false;
             this.listViewItems.Name = "listViewItems";
-            this.listViewItems.UseCompatibleStateImageBehavior = false;
-            this.listViewItems.View = System.Windows.Forms.View.List;
             // 
             // groupBox1
             // 
@@ -119,14 +115,12 @@
             // 
             resources.ApplyResources(this.buttonReset, "buttonReset");
             this.buttonReset.Name = "buttonReset";
-            this.buttonReset.UseVisualStyleBackColor = true;
             this.buttonReset.Click += new System.EventHandler(this.buttonReset_Click);
             // 
             // buttonSearch
             // 
             resources.ApplyResources(this.buttonSearch, "buttonSearch");
             this.buttonSearch.Name = "buttonSearch";
-            this.buttonSearch.UseVisualStyleBackColor = true;
             this.buttonSearch.Click += new System.EventHandler(this.buttonSearch_Click);
             // 
             // label1
@@ -156,14 +150,12 @@
             // 
             resources.ApplyResources(this.buttonUseInEditor, "buttonUseInEditor");
             this.buttonUseInEditor.Name = "buttonUseInEditor";
-            this.buttonUseInEditor.UseVisualStyleBackColor = true;
             this.buttonUseInEditor.Click += new System.EventHandler(this.buttonUseInEditor_Click);
             // 
             // buttonUseInSetlist
             // 
             resources.ApplyResources(this.buttonUseInSetlist, "buttonUseInSetlist");
             this.buttonUseInSetlist.Name = "buttonUseInSetlist";
-            this.buttonUseInSetlist.UseVisualStyleBackColor = true;
             this.buttonUseInSetlist.Click += new System.EventHandler(this.buttonUseInSetlist_Click);
             // 
             // buttonCancel
@@ -171,7 +163,6 @@
             resources.ApplyResources(this.buttonCancel, "buttonCancel");
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // labelResults
@@ -205,17 +196,17 @@
 
 		#endregion
 
-		private System.Windows.Forms.ListView listViewItems;
+		private DevExpress.XtraGrid.GridControl listViewItems;
 		private System.Windows.Forms.GroupBox groupBox1;
-		private System.Windows.Forms.TextBox textBoxSearch;
+		private DevExpress.XtraEditors.TextEdit textBoxSearch;
 		private System.Windows.Forms.CheckBox checkBoxHasNoTranslation;
 		private System.Windows.Forms.CheckBox checkBoxHasImages;
 		private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.Button buttonReset;
-		private System.Windows.Forms.Button buttonSearch;
-		private System.Windows.Forms.Button buttonUseInEditor;
-		private System.Windows.Forms.Button buttonUseInSetlist;
-		private System.Windows.Forms.Button buttonCancel;
+		private DevExpress.XtraEditors.SimpleButton buttonReset;
+		private DevExpress.XtraEditors.SimpleButton buttonSearch;
+		private DevExpress.XtraEditors.SimpleButton buttonUseInEditor;
+		private DevExpress.XtraEditors.SimpleButton buttonUseInSetlist;
+		private DevExpress.XtraEditors.SimpleButton buttonCancel;
 		private System.Windows.Forms.Label labelResults;
 		private System.Windows.Forms.CheckBox checkBoxHasComments;
 		private System.Windows.Forms.CheckBox checkBoxQASegmentation;

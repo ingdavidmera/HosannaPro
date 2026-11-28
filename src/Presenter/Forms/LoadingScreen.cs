@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -20,41 +18,45 @@
  *
  */
 
-using System.ComponentModel;
-using System.Windows.Forms;
-using Presentador.Manager;
+using System;
+using DevExpress.XtraEditors;
+using DevExpress.XtraSplashScreen;
 
 namespace Presentador.Forms
 {
-    public partial class LoadingScreen : Form
+    public partial class LoadingScreen : SplashScreen
     {
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool ShowSongLoading { get; set; }
-
-        public LoadingScreen(SongManager songManager, ImageManager imgManager)
+        public LoadingScreen()
         {
+            WindowsFormsSettings.LoadApplicationSettings();
             InitializeComponent();
-            if (ShowSongLoading)
+        }
+
+        internal static IDisposable Begin()
+        {
+            try
             {
-                songManager.SongLoaded += SongManager_SongLoaded;
+                SplashScreenManager.ShowForm(typeof(LoadingScreen), false, false);
+                return new StartupSplash();
             }
-            imgManager.ThumbnailCreated += ImageManager_ThumbnailCreated;
+            catch (InvalidOperationException error)
+            {
+                Serilog.Log.Warning(error, "No se pudo mostrar la pantalla de carga");
+                return null;
+            }
         }
 
-        private void SongManager_SongLoaded(SongManager.SongLoadEventArgs e)
+        private sealed class StartupSplash : IDisposable
         {
-            SetLabel("Cargando canciones " + e.Number + "/" + e.Total);
-        }
+            private bool _closed;
 
-        void  ImageManager_ThumbnailCreated(ImageManager.ThumbnailCreateEventArgs e)
-        {
-            SetLabel("Generando miniaturas " + e.Number + "/" + e.Total);
-        }
-
-        public void SetLabel(string message)
-        {
-            label1.Text = message;
-            Application.DoEvents();
+            public void Dispose()
+            {
+                if (_closed)
+                    return;
+                _closed = true;
+                SplashScreenManager.CloseForm(false);
+            }
         }
     }
 }

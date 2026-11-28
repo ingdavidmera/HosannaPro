@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -25,8 +23,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using Presentador.Forms;
 using Presentador.Controls;
+using Presentador.Forms;
 using Presentador.Manager;
 using Presentador.Model.Song;
 using Presentador.Persistence;
@@ -36,7 +34,7 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace Presentador.Editor
 {
-    public partial class SongEditor : Form
+    public partial class SongEditor : DevExpress.XtraEditors.XtraForm
     {
         #region Internal variables
 
@@ -59,7 +57,7 @@ namespace Presentador.Editor
         /// Number of open child forms
         /// </summary>
         private int _childFormNumber;
-        
+
         /// <summary>
         /// Settings instance holder
         /// </summary>
@@ -139,7 +137,7 @@ namespace Presentador.Editor
         /// <param name="e"></param>
         private void ApplyEditorAppearance()
         {
-            Icon = Properties.Resources.Computer;
+            Icon = Properties.Resources.AppIcon;
             WorkspaceStyle.StyleMenu(menuStrip);
             WorkspaceStyle.StyleToolbar(toolStrip);
             WorkspaceStyle.StyleAction(newToolStripButton, WorkspaceIcon.Add, "Nueva canción", primary: true);
@@ -206,8 +204,8 @@ namespace Presentador.Editor
                 _fileOpenBoxFilterIndex = openFileDialog.FilterIndex;
 
                 ISongFilePlugin plugin = null;
-                var  plugins = GetOpenFilePlugins();
-                if (_fileOpenBoxFilterIndex > 1 && _fileOpenBoxFilterIndex  <= plugins.Count + 1)
+                var plugins = GetOpenFilePlugins();
+                if (_fileOpenBoxFilterIndex > 1 && _fileOpenBoxFilterIndex <= plugins.Count + 1)
                 {
                     plugin = plugins[_fileOpenBoxFilterIndex - 2];
                 }
@@ -226,7 +224,7 @@ namespace Presentador.Editor
             for (int i = 0; i < MdiChildren.Count(); i++)
             {
                 EditorChildMetaData md = (EditorChildMetaData)MdiChildren[i].Tag;
-                if (!string.IsNullOrEmpty(md.Filename) && 
+                if (!string.IsNullOrEmpty(md.Filename) &&
                     String.Compare(
                     Path.GetFullPath(md.Filename).TrimEnd('\\'),
                     Path.GetFullPath(fileName).TrimEnd('\\'),
@@ -248,7 +246,8 @@ namespace Presentador.Editor
 
                 SongTemplateMapper stm = new SongTemplateMapper(_settings);
                 // Set default formattig if none exists
-                if (sng.Formatting == null) {
+                if (sng.Formatting == null)
+                {
                     stm.ApplyFormattingFromSettings(sng);
                 }
                 // Set default background if none is set
@@ -293,7 +292,7 @@ namespace Presentador.Editor
             };
             childForm.FormClosing += childForm_FormClosing;
             childForm.Show();
-            
+
             // Se status
             SetStatus(string.Format(StringResources.LoadedSong, sng.Title));
 
@@ -433,7 +432,7 @@ namespace Presentador.Editor
 
         private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AboutDialog ab = new AboutDialog(_settings.UpdateCheckUrl, _settings.AuthorInfo);
+            using var ab = new AboutDialog();
             ab.ShowDialog(this);
         }
 
@@ -611,7 +610,7 @@ namespace Presentador.Editor
 
         private void contentsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            WindowsShell.Open(_settings.HelpUrl);
+            WindowsShell.OpenUserGuide(this);
         }
 
         private void toolStripButtonEnableTranslation_Click(object sender, EventArgs e)
@@ -633,8 +632,8 @@ namespace Presentador.Editor
             if (ActiveMdiChild != null)
             {
                 var wnd = ((SongEditorChild)ActiveMdiChild);
-                wnd.InputMode = wnd.InputMode == SongEditorChild.SongStructureDisplayMode.Structured 
-                    ? SongEditorChild.SongStructureDisplayMode.Textual 
+                wnd.InputMode = wnd.InputMode == SongEditorChild.SongStructureDisplayMode.Structured
+                    ? SongEditorChild.SongStructureDisplayMode.Textual
                     : SongEditorChild.SongStructureDisplayMode.Structured;
             }
         }

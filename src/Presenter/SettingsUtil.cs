@@ -1,28 +1,30 @@
 ﻿using System;
-using System.IO;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Xml;
 using System.Xml.Linq;
-using Presentador.Properties;
 using Presentador.Persistence;
+using Presentador.Properties;
 
 namespace Presentador
 {
     public static class SettingsUtil
     {
         private static Serilog.ILogger Log => Serilog.Log.ForContext(typeof(SettingsUtil));
+        private const string SermonsDirectoryName = "Sermons";
+        private const string SubtitlesDirectoryName = "Subtitles";
 
         internal static IUserSettingsStore ConfigureSettingsStorage(Settings settings)
         {
             var localFolder = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             var store = new SqliteUserSettingsStore(Path.Combine(localFolder, "Presentador", "configuracion.sqlite3"));
-            UseSettingsStore(settings, store, Path.Combine(localFolder, "PraiseBase.org"), currentPath: null);
+            UseSettingsStore(settings, store);
             return store;
         }
 
-        internal static void UseSettingsStore(Settings settings, IUserSettingsStore store, string legacyRoot, string currentPath)
+        internal static void UseSettingsStore(Settings settings, IUserSettingsStore store, string legacyRoot = null, string currentPath = null)
         {
             var provider = new SqliteSettingsProvider(store);
             var userProperties = settings.Properties.Cast<SettingsProperty>()
@@ -31,6 +33,7 @@ namespace Presentador
             if (store.ReadAll().Count == 0)
             {
                 currentPath ??= ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal).FilePath;
+                legacyRoot ??= Directory.GetParent(currentPath)?.Parent?.Parent?.FullName;
                 if (!ImportLegacySettings(settings, legacyRoot, currentPath))
                     throw new ConfigurationErrorsException("No se pudieron leer los ajustes que se iban a migrar.");
 
@@ -63,11 +66,10 @@ namespace Presentador
 
             if (!settings.LegacySettingsImported)
             {
-                var localFolder = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                var currentConfig = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal);
-                var profileRoot = Path.Combine(localFolder, "PraiseBase.org");
+                var currentPath = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal).FilePath;
+                var profileRoot = Directory.GetParent(currentPath)?.Parent?.Parent?.FullName;
 
-                if (ImportLegacySettings(settings, profileRoot, currentConfig.FilePath))
+                if (ImportLegacySettings(settings, profileRoot, currentPath))
                 {
                     settings.LegacySettingsImported = true;
                     upgraded = true;
@@ -169,6 +171,85 @@ namespace Presentador
             return true;
         }
 
+        internal static bool InitializeDataDirectory(Settings settings, string documentsDirectory)
+        {
+            var useDefault = string.IsNullOrWhiteSpace(settings.DataDirectory);
+            if (useDefault)
+                settings.DataDirectory = Path.GetFullPath(Path.Combine(documentsDirectory, settings.DataDirDefaultName));
+
+            EnsureDataDirectories(settings);
+            return useDefault;
+        }
+
+        internal static void EnsureDataDirectories(Settings settings)
+        {
+            GetSongDirPath(settings);
+            GetImageDirPath(settings);
+            GetThumbDirPath(settings);
+            GetBibleDirPath(settings);
+            GetSetlistDirPath(settings);
+            AdoptMediaDirectory(settings.DataDirectory, "Sermones", SermonsDirectoryName);
+            AdoptMediaDirectory(settings.DataDirectory, "Subtítulos", SubtitlesDirectoryName);
+            GetSermonDirPath(settings);
+            GetSubtitleDirPath(settings);
+        }
+
+        private static void AdoptMediaDirectory(string root, string legacyName, string currentName)
+        {
+            var legacy = Path.Combine(root, legacyName);
+            if (!Directory.Exists(legacy))
+                return;
+
+            var current = Path.Combine(root, currentName);
+            if (!Directory.Exists(current))
+            {
+                Directory.Move(legacy, current);
+                return;
+            }
+
+            CopyMissingData(legacy, current);
+            var backupName = current + "-backup";
+            var backup = backupName;
+            for (var number = 2; Path.Exists(backup); number++)
+                backup = backupName + "-" + number;
+            Directory.Move(legacy, backup);
+        }
+
+        private static void CopyMissingData(string source, string destination)
+        {
+            if (File.Exists(destination) || new DirectoryInfo(source).LinkTarget != null
+                || Directory.CreateDirectory(destination).LinkTarget != null)
+                return;
+
+            foreach (var sourceFile in Directory.EnumerateFiles(source))
+            {
+                var target = Path.Combine(destination, Path.GetFileName(sourceFile));
+                if (Path.Exists(target) || new FileInfo(sourceFile).LinkTarget != null)
+                    continue;
+
+                var temporary = Path.Combine(destination, Path.GetRandomFileName());
+                try
+                {
+                    File.Copy(sourceFile, temporary);
+                    File.Move(temporary, target);
+                }
+                catch (IOException) when (Path.Exists(target))
+                {
+                    // El archivo existente conserva prioridad y el original se conserva en la carpeta anterior.
+                }
+                finally
+                {
+                    if (File.Exists(temporary))
+                    {
+                        File.SetAttributes(temporary, FileAttributes.Normal);
+                        File.Delete(temporary);
+                    }
+                }
+            }
+            foreach (var child in Directory.EnumerateDirectories(source))
+                CopyMissingData(child, Path.Combine(destination, Path.GetFileName(child)));
+        }
+
         public static string GetSongDirPath(Settings settings)
         {
             String path = settings.DataDirectory + Path.DirectorySeparatorChar + settings.SongDir;
@@ -209,5 +290,14 @@ namespace Presentador
             }
             return path;
         }
+
+        public static string GetSermonDirPath(Settings settings) =>
+            Directory.CreateDirectory(Path.Combine(settings.DataDirectory, SermonsDirectoryName)).FullName;
+
+        public static string GetSubtitleDirPath(Settings settings) =>
+            Directory.CreateDirectory(Path.Combine(settings.DataDirectory, SubtitlesDirectoryName)).FullName;
+
+        internal static string GetSetlistDirPath(Settings settings) =>
+            Directory.CreateDirectory(Path.Combine(settings.DataDirectory, settings.SetListDir)).FullName;
     }
 }

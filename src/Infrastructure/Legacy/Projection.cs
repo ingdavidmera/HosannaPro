@@ -7,31 +7,31 @@ namespace Pbp
 {
     class Projection
     {
-	    /// <summary>
-	    /// The singleton holder
-	    /// </summary>
+        /// <summary>
+        /// The singleton holder
+        /// </summary>
         static private Projection _instance;
 
-	    /// <summary>
-	    /// Private constructor
-	    /// </summary>
+        /// <summary>
+        /// Private constructor
+        /// </summary>
         private Projection()
         {
 
         }
 
-	    /// <summary>
-	    /// Returns the singleton instance of this class
-	    /// </summary>
-	    /// <returns></returns>
+        /// <summary>
+        /// Returns the singleton instance of this class
+        /// </summary>
+        /// <returns></returns>
         static public Projection Instance
         {
-		    get
-		    {
+            get
+            {
                 if (_instance == null)
                     _instance = new Projection();
-			    return _instance;
-		    }
+                return _instance;
+            }
         }
 
         public void setForeground()

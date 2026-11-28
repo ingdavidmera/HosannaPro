@@ -2,8 +2,8 @@
 
 namespace Presentador.Persistence.PowerPraise.Extended
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for PowerPraiseSongFileReaderTest and is intended
     ///to contain all PowerPraiseSongFileReaderTest Unit Tests

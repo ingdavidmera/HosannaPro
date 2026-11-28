@@ -29,100 +29,100 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProgramSettingsDialog));
-            this.exitButton = new System.Windows.Forms.Button();
-            this.cancelButton = new System.Windows.Forms.Button();
+            this.exitButton = new DevExpress.XtraEditors.SimpleButton();
+            this.cancelButton = new DevExpress.XtraEditors.SimpleButton();
             this.label1 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.buttonResetFactoryDefaults = new System.Windows.Forms.Button();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.button1 = new DevExpress.XtraEditors.SimpleButton();
+            this.textBox1 = new DevExpress.XtraEditors.TextEdit();
+            this.buttonResetFactoryDefaults = new DevExpress.XtraEditors.SimpleButton();
+            this.tabControl1 = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPage1 = new DevExpress.XtraTab.XtraTabPage();
             this.groupBoxProjection = new System.Windows.Forms.GroupBox();
-            this.buttonChromaKeyingColor = new System.Windows.Forms.Button();
+            this.buttonChromaKeyingColor = new DevExpress.XtraEditors.SimpleButton();
             this.labelChromaKeyingColor = new System.Windows.Forms.Label();
-            this.comboBoxProjectionBackgroundImageFit = new System.Windows.Forms.ComboBox();
+            this.comboBoxProjectionBackgroundImageFit = new DevExpress.XtraEditors.ComboBoxEdit();
             this.label7 = new System.Windows.Forms.Label();
-            this.checkBoxSmoothShadow = new System.Windows.Forms.CheckBox();
+            this.checkBoxSmoothShadow = new DevExpress.XtraEditors.CheckEdit();
             this.labelBackgroundColor = new System.Windows.Forms.Label();
-            this.buttonProjectionBackgroundColor = new System.Windows.Forms.Button();
-            this.checkBoxProjectionFontScaling = new System.Windows.Forms.CheckBox();
+            this.buttonProjectionBackgroundColor = new DevExpress.XtraEditors.SimpleButton();
+            this.checkBoxProjectionFontScaling = new DevExpress.XtraEditors.CheckEdit();
             this.groupBoxMisc = new System.Windows.Forms.GroupBox();
             this.labelSetlistFormat = new System.Windows.Forms.Label();
-            this.comboBoxSetlistFormat = new System.Windows.Forms.ComboBox();
-            this.checkBoxEnableDebugMode = new System.Windows.Forms.CheckBox();
-            this.checkBoxShowLoadingScreen = new System.Windows.Forms.CheckBox();
+            this.comboBoxSetlistFormat = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.checkBoxEnableDebugMode = new DevExpress.XtraEditors.CheckEdit();
+            this.checkBoxShowLoadingScreen = new DevExpress.XtraEditors.CheckEdit();
             this.groupBoxDataDirectory = new System.Windows.Forms.GroupBox();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.tabPage3 = new DevExpress.XtraTab.XtraTabPage();
             this.label6 = new System.Windows.Forms.Label();
-            this.buttonAddSongPart = new System.Windows.Forms.Button();
-            this.textBoxNewSongPart = new System.Windows.Forms.TextBox();
-            this.buttonDelSongParts = new System.Windows.Forms.Button();
-            this.listBoxSongParts = new System.Windows.Forms.ListBox();
+            this.buttonAddSongPart = new DevExpress.XtraEditors.SimpleButton();
+            this.textBoxNewSongPart = new DevExpress.XtraEditors.TextEdit();
+            this.buttonDelSongParts = new DevExpress.XtraEditors.SimpleButton();
+            this.listBoxSongParts = new DevExpress.XtraEditors.ListBoxControl();
             this.label5 = new System.Windows.Forms.Label();
-            this.buttonAddLang = new System.Windows.Forms.Button();
-            this.textBoxNewLang = new System.Windows.Forms.TextBox();
-            this.buttonDelLang = new System.Windows.Forms.Button();
-            this.listBoxLanguages = new System.Windows.Forms.ListBox();
+            this.buttonAddLang = new DevExpress.XtraEditors.SimpleButton();
+            this.textBoxNewLang = new DevExpress.XtraEditors.TextEdit();
+            this.buttonDelLang = new DevExpress.XtraEditors.SimpleButton();
+            this.listBoxLanguages = new DevExpress.XtraEditors.ListBoxControl();
             this.label4 = new System.Windows.Forms.Label();
-            this.buttonAddTag = new System.Windows.Forms.Button();
-            this.textBoxNewTag = new System.Windows.Forms.TextBox();
-            this.buttonDelTags = new System.Windows.Forms.Button();
-            this.listBoxTags = new System.Windows.Forms.ListBox();
-            this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.buttonAddTag = new DevExpress.XtraEditors.SimpleButton();
+            this.textBoxNewTag = new DevExpress.XtraEditors.TextEdit();
+            this.buttonDelTags = new DevExpress.XtraEditors.SimpleButton();
+            this.listBoxTags = new DevExpress.XtraEditors.ListBoxControl();
+            this.tabPage5 = new DevExpress.XtraTab.XtraTabPage();
             this.groupBoxAdditionalInfo = new System.Windows.Forms.GroupBox();
-            this.comboBoxLicenseNumberPosition = new System.Windows.Forms.ComboBox();
+            this.comboBoxLicenseNumberPosition = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelShowLicenseNumber = new System.Windows.Forms.Label();
-            this.comboBoxPublisherPosition = new System.Windows.Forms.ComboBox();
+            this.comboBoxPublisherPosition = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelShowPublisher = new System.Windows.Forms.Label();
-            this.comboBoxAuthorPosition = new System.Windows.Forms.ComboBox();
+            this.comboBoxAuthorPosition = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelShowAuthor = new System.Windows.Forms.Label();
-            this.comboBoxCopyrightPosition = new System.Windows.Forms.ComboBox();
+            this.comboBoxCopyrightPosition = new DevExpress.XtraEditors.ComboBoxEdit();
             this.label13 = new System.Windows.Forms.Label();
-            this.comboBoxSongBookPosition = new System.Windows.Forms.ComboBox();
+            this.comboBoxSongBookPosition = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelShowSongBook = new System.Windows.Forms.Label();
             this.groupBoxTextOrientation = new System.Windows.Forms.GroupBox();
             this.label16 = new System.Windows.Forms.Label();
-            this.comboBoxTranslationPosition = new System.Windows.Forms.ComboBox();
-            this.comboBoxVerticalTextOrientation = new System.Windows.Forms.ComboBox();
-            this.comboBoxFooterOrientation = new System.Windows.Forms.ComboBox();
-            this.comboBoxHeaderOrientation = new System.Windows.Forms.ComboBox();
+            this.comboBoxTranslationPosition = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.comboBoxVerticalTextOrientation = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.comboBoxFooterOrientation = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.comboBoxHeaderOrientation = new DevExpress.XtraEditors.ComboBoxEdit();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
-            this.comboBoxHorizontalTextOrientation = new System.Windows.Forms.ComboBox();
+            this.comboBoxHorizontalTextOrientation = new DevExpress.XtraEditors.ComboBoxEdit();
             this.label10 = new System.Windows.Forms.Label();
             this.groupBoxShadow = new System.Windows.Forms.GroupBox();
-            this.numericUpDownShadowSize = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownShadowSize = new DevExpress.XtraEditors.SpinEdit();
             this.labelShadowSize = new System.Windows.Forms.Label();
-            this.checkBoxShadowEnabled = new System.Windows.Forms.CheckBox();
+            this.checkBoxShadowEnabled = new DevExpress.XtraEditors.CheckEdit();
             this.labelShadowColor = new System.Windows.Forms.Label();
             this.labelShadowDirection = new System.Windows.Forms.Label();
-            this.numericUpDownShadowDirection = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownShadowDirection = new DevExpress.XtraEditors.SpinEdit();
             this.labelShadowDistance = new System.Windows.Forms.Label();
-            this.buttonShadowColor = new System.Windows.Forms.Button();
-            this.numericUpDownShadowDistance = new System.Windows.Forms.NumericUpDown();
+            this.buttonShadowColor = new DevExpress.XtraEditors.SimpleButton();
+            this.numericUpDownShadowDistance = new DevExpress.XtraEditors.SpinEdit();
             this.groupBoxBorders = new System.Windows.Forms.GroupBox();
             this.label15 = new System.Windows.Forms.Label();
-            this.numericUpDownVerticalFooterPadding = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDownHorizontalFooterPadding = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownVerticalFooterPadding = new DevExpress.XtraEditors.SpinEdit();
+            this.numericUpDownHorizontalFooterPadding = new DevExpress.XtraEditors.SpinEdit();
             this.label9 = new System.Windows.Forms.Label();
-            this.numericUpDownVerticalHeaderPadding = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDownHorizontalHeaderPadding = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownVerticalHeaderPadding = new DevExpress.XtraEditors.SpinEdit();
+            this.numericUpDownHorizontalHeaderPadding = new DevExpress.XtraEditors.SpinEdit();
             this.label8 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.numericUpDownVerticalTextPadding = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDownHorizontalTextPadding = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownVerticalTextPadding = new DevExpress.XtraEditors.SpinEdit();
+            this.numericUpDownHorizontalTextPadding = new DevExpress.XtraEditors.SpinEdit();
             this.groupBoxOutline = new System.Windows.Forms.GroupBox();
-            this.checkBoxOutlineEnabled = new System.Windows.Forms.CheckBox();
+            this.checkBoxOutlineEnabled = new DevExpress.XtraEditors.CheckEdit();
             this.label1OutlineColor = new System.Windows.Forms.Label();
             this.labelOutlineSize = new System.Windows.Forms.Label();
-            this.buttonOutlineColor = new System.Windows.Forms.Button();
-            this.numericUpDownOutlineSize = new System.Windows.Forms.NumericUpDown();
+            this.buttonOutlineColor = new DevExpress.XtraEditors.SimpleButton();
+            this.numericUpDownOutlineSize = new DevExpress.XtraEditors.SpinEdit();
             this.groupBoxLineSpacings = new System.Windows.Forms.GroupBox();
-            this.numericUpDownHorizontalTranslationTextOffset = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownHorizontalTranslationTextOffset = new DevExpress.XtraEditors.SpinEdit();
             this.labelHorizontalTranslationTextOffset = new System.Windows.Forms.Label();
-            this.numericUpDownLineSpacing = new System.Windows.Forms.NumericUpDown();
-            this.numericUpDownTranslationLineSpacing = new System.Windows.Forms.NumericUpDown();
+            this.numericUpDownLineSpacing = new DevExpress.XtraEditors.SpinEdit();
+            this.numericUpDownTranslationLineSpacing = new DevExpress.XtraEditors.SpinEdit();
             this.labelLineSpacing = new System.Windows.Forms.Label();
             this.labelTranslationLineSpacing = new System.Windows.Forms.Label();
             this.groupBoxFonts = new System.Windows.Forms.GroupBox();
@@ -133,20 +133,20 @@
             this.labelSourceTextString = new System.Windows.Forms.Label();
             this.labelCopyrightTextString = new System.Windows.Forms.Label();
             this.labelSourceText = new System.Windows.Forms.Label();
-            this.buttonSourceFont = new System.Windows.Forms.Button();
-            this.buttonSourceColor = new System.Windows.Forms.Button();
+            this.buttonSourceFont = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSourceColor = new DevExpress.XtraEditors.SimpleButton();
             this.labelCopyrightText = new System.Windows.Forms.Label();
-            this.buttonCopyrightFont = new System.Windows.Forms.Button();
-            this.buttonCopyrightColor = new System.Windows.Forms.Button();
+            this.buttonCopyrightFont = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonCopyrightColor = new DevExpress.XtraEditors.SimpleButton();
             this.labelMainText = new System.Windows.Forms.Label();
-            this.buttonTextFont = new System.Windows.Forms.Button();
-            this.buttonTextColor = new System.Windows.Forms.Button();
-            this.buttonTranslationFont = new System.Windows.Forms.Button();
-            this.buttonTranslationColor = new System.Windows.Forms.Button();
+            this.buttonTextFont = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonTextColor = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonTranslationFont = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonTranslationColor = new DevExpress.XtraEditors.SimpleButton();
             this.labelTranslationTextString = new System.Windows.Forms.Label();
             this.labelMainTextString = new System.Windows.Forms.Label();
             this.labelTranslationText = new System.Windows.Forms.Label();
-            this.checkBoxUseMasterFormat = new System.Windows.Forms.CheckBox();
+            this.checkBoxUseMasterFormat = new DevExpress.XtraEditors.CheckEdit();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.groupBoxProjection.SuspendLayout();
@@ -157,22 +157,22 @@
             this.groupBoxAdditionalInfo.SuspendLayout();
             this.groupBoxTextOrientation.SuspendLayout();
             this.groupBoxShadow.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowSize)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDirection)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDistance)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowSize.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDirection.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDistance.Properties)).BeginInit();
             this.groupBoxBorders.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalFooterPadding)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalFooterPadding)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalHeaderPadding)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalHeaderPadding)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalTextPadding)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTextPadding)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalFooterPadding.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalFooterPadding.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalHeaderPadding.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalHeaderPadding.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalTextPadding.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTextPadding.Properties)).BeginInit();
             this.groupBoxOutline.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownOutlineSize)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownOutlineSize.Properties)).BeginInit();
             this.groupBoxLineSpacings.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTranslationTextOffset)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownLineSpacing)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTranslationLineSpacing)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTranslationTextOffset.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownLineSpacing.Properties)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTranslationLineSpacing.Properties)).BeginInit();
             this.groupBoxFonts.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -180,7 +180,6 @@
             // 
             resources.ApplyResources(this.exitButton, "exitButton");
             this.exitButton.Name = "exitButton";
-            this.exitButton.UseVisualStyleBackColor = true;
             this.exitButton.Click += new System.EventHandler(this.exitButton_Click);
             // 
             // cancelButton
@@ -188,7 +187,6 @@
             resources.ApplyResources(this.cancelButton, "cancelButton");
             this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.cancelButton.Name = "cancelButton";
-            this.cancelButton.UseVisualStyleBackColor = true;
             this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
             // 
             // label1
@@ -200,31 +198,29 @@
             // 
             resources.ApplyResources(this.button1, "button1");
             this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // textBox1
             // 
             resources.ApplyResources(this.textBox1, "textBox1");
             this.textBox1.Name = "textBox1";
-            this.textBox1.ReadOnly = true;
+            this.textBox1.Properties.ReadOnly = true;
             // 
             // buttonResetFactoryDefaults
             // 
             resources.ApplyResources(this.buttonResetFactoryDefaults, "buttonResetFactoryDefaults");
             this.buttonResetFactoryDefaults.Name = "buttonResetFactoryDefaults";
-            this.buttonResetFactoryDefaults.UseVisualStyleBackColor = true;
             this.buttonResetFactoryDefaults.Click += new System.EventHandler(this.buttonResetFactoryDefaults_Click);
             // 
             // tabControl1
             // 
             resources.ApplyResources(this.tabControl1, "tabControl1");
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Controls.Add(this.tabPage5);
+            this.tabControl1.TabPages.Add(this.tabPage1);
+            this.tabControl1.TabPages.Add(this.tabPage3);
+            this.tabControl1.TabPages.Add(this.tabPage5);
             this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
+            this.tabControl1.SelectedTabPageIndex = 0;
+            this.tabControl1.SelectedPageChanged += this.tabControl1_SelectedIndexChanged;
             // 
             // tabPage1
             // 
@@ -233,7 +229,6 @@
             this.tabPage1.Controls.Add(this.groupBoxDataDirectory);
             resources.ApplyResources(this.tabPage1, "tabPage1");
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.UseVisualStyleBackColor = true;
             // 
             // groupBoxProjection
             // 
@@ -253,7 +248,6 @@
             // 
             resources.ApplyResources(this.buttonChromaKeyingColor, "buttonChromaKeyingColor");
             this.buttonChromaKeyingColor.Name = "buttonChromaKeyingColor";
-            this.buttonChromaKeyingColor.UseVisualStyleBackColor = true;
             this.buttonChromaKeyingColor.Click += new System.EventHandler(this.button2_Click);
             // 
             // labelChromaKeyingColor
@@ -263,9 +257,8 @@
             // 
             // comboBoxProjectionBackgroundImageFit
             // 
-            this.comboBoxProjectionBackgroundImageFit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxProjectionBackgroundImageFit.FormattingEnabled = true;
-            this.comboBoxProjectionBackgroundImageFit.Items.AddRange(new object[] {
+            this.comboBoxProjectionBackgroundImageFit.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxProjectionBackgroundImageFit.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxProjectionBackgroundImageFit.Items"),
             resources.GetString("comboBoxProjectionBackgroundImageFit.Items1"),
             resources.GetString("comboBoxProjectionBackgroundImageFit.Items2")});
@@ -282,7 +275,6 @@
             // 
             resources.ApplyResources(this.checkBoxSmoothShadow, "checkBoxSmoothShadow");
             this.checkBoxSmoothShadow.Name = "checkBoxSmoothShadow";
-            this.checkBoxSmoothShadow.UseVisualStyleBackColor = true;
             this.checkBoxSmoothShadow.CheckedChanged += new System.EventHandler(this.checkBoxSmoothShadow_CheckedChanged);
             // 
             // labelBackgroundColor
@@ -294,14 +286,12 @@
             // 
             resources.ApplyResources(this.buttonProjectionBackgroundColor, "buttonProjectionBackgroundColor");
             this.buttonProjectionBackgroundColor.Name = "buttonProjectionBackgroundColor";
-            this.buttonProjectionBackgroundColor.UseVisualStyleBackColor = true;
             this.buttonProjectionBackgroundColor.Click += new System.EventHandler(this.buttonProjectionBackgroundColor_Click);
             // 
             // checkBoxProjectionFontScaling
             // 
             resources.ApplyResources(this.checkBoxProjectionFontScaling, "checkBoxProjectionFontScaling");
             this.checkBoxProjectionFontScaling.Name = "checkBoxProjectionFontScaling";
-            this.checkBoxProjectionFontScaling.UseVisualStyleBackColor = true;
             this.checkBoxProjectionFontScaling.CheckedChanged += new System.EventHandler(this.checkBoxFontScaling_CheckedChanged);
             // 
             // groupBoxMisc
@@ -321,9 +311,8 @@
             //
             // comboBoxSetlistFormat
             //
-            this.comboBoxSetlistFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxSetlistFormat.FormattingEnabled = true;
-            this.comboBoxSetlistFormat.Items.AddRange(new object[] {
+            this.comboBoxSetlistFormat.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxSetlistFormat.Properties.Items.AddRange(new object[] {
                 resources.GetString("comboBoxSetlistFormat.Items"),
                 resources.GetString("comboBoxSetlistFormat.Items1")});
             resources.ApplyResources(this.comboBoxSetlistFormat, "comboBoxSetlistFormat");
@@ -333,14 +322,12 @@
             // 
             resources.ApplyResources(this.checkBoxEnableDebugMode, "checkBoxEnableDebugMode");
             this.checkBoxEnableDebugMode.Name = "checkBoxEnableDebugMode";
-            this.checkBoxEnableDebugMode.UseVisualStyleBackColor = true;
             this.checkBoxEnableDebugMode.CheckedChanged += new System.EventHandler(this.checkBoxEnableDebugMode_CheckedChanged);
             // 
             // checkBoxShowLoadingScreen
             // 
             resources.ApplyResources(this.checkBoxShowLoadingScreen, "checkBoxShowLoadingScreen");
             this.checkBoxShowLoadingScreen.Name = "checkBoxShowLoadingScreen";
-            this.checkBoxShowLoadingScreen.UseVisualStyleBackColor = true;
             this.checkBoxShowLoadingScreen.CheckedChanged += new System.EventHandler(this.checkBoxShowLoadingScreen_CheckedChanged);
             // 
             // groupBoxDataDirectory
@@ -371,7 +358,6 @@
             this.tabPage3.Controls.Add(this.listBoxTags);
             resources.ApplyResources(this.tabPage3, "tabPage3");
             this.tabPage3.Name = "tabPage3";
-            this.tabPage3.UseVisualStyleBackColor = true;
             // 
             // label6
             // 
@@ -382,7 +368,6 @@
             // 
             resources.ApplyResources(this.buttonAddSongPart, "buttonAddSongPart");
             this.buttonAddSongPart.Name = "buttonAddSongPart";
-            this.buttonAddSongPart.UseVisualStyleBackColor = true;
             this.buttonAddSongPart.Click += new System.EventHandler(this.buttonAddSongPart_Click);
             // 
             // textBoxNewSongPart
@@ -394,13 +379,11 @@
             // 
             resources.ApplyResources(this.buttonDelSongParts, "buttonDelSongParts");
             this.buttonDelSongParts.Name = "buttonDelSongParts";
-            this.buttonDelSongParts.UseVisualStyleBackColor = true;
             this.buttonDelSongParts.Click += new System.EventHandler(this.buttonDelSongParts_Click);
             // 
             // listBoxSongParts
             // 
             resources.ApplyResources(this.listBoxSongParts, "listBoxSongParts");
-            this.listBoxSongParts.FormattingEnabled = true;
             this.listBoxSongParts.Name = "listBoxSongParts";
             this.listBoxSongParts.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             // 
@@ -413,7 +396,6 @@
             // 
             resources.ApplyResources(this.buttonAddLang, "buttonAddLang");
             this.buttonAddLang.Name = "buttonAddLang";
-            this.buttonAddLang.UseVisualStyleBackColor = true;
             this.buttonAddLang.Click += new System.EventHandler(this.buttonAddLang_Click);
             // 
             // textBoxNewLang
@@ -425,13 +407,11 @@
             // 
             resources.ApplyResources(this.buttonDelLang, "buttonDelLang");
             this.buttonDelLang.Name = "buttonDelLang";
-            this.buttonDelLang.UseVisualStyleBackColor = true;
             this.buttonDelLang.Click += new System.EventHandler(this.buttonDelLang_Click);
             // 
             // listBoxLanguages
             // 
             resources.ApplyResources(this.listBoxLanguages, "listBoxLanguages");
-            this.listBoxLanguages.FormattingEnabled = true;
             this.listBoxLanguages.Name = "listBoxLanguages";
             this.listBoxLanguages.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             // 
@@ -444,7 +424,6 @@
             // 
             resources.ApplyResources(this.buttonAddTag, "buttonAddTag");
             this.buttonAddTag.Name = "buttonAddTag";
-            this.buttonAddTag.UseVisualStyleBackColor = true;
             this.buttonAddTag.Click += new System.EventHandler(this.buttonAddTag_Click);
             // 
             // textBoxNewTag
@@ -456,13 +435,11 @@
             // 
             resources.ApplyResources(this.buttonDelTags, "buttonDelTags");
             this.buttonDelTags.Name = "buttonDelTags";
-            this.buttonDelTags.UseVisualStyleBackColor = true;
             this.buttonDelTags.Click += new System.EventHandler(this.buttonDelTags_Click);
             // 
             // listBoxTags
             // 
             resources.ApplyResources(this.listBoxTags, "listBoxTags");
-            this.listBoxTags.FormattingEnabled = true;
             this.listBoxTags.Name = "listBoxTags";
             this.listBoxTags.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             // 
@@ -478,7 +455,6 @@
             this.tabPage5.Controls.Add(this.checkBoxUseMasterFormat);
             resources.ApplyResources(this.tabPage5, "tabPage5");
             this.tabPage5.Name = "tabPage5";
-            this.tabPage5.UseVisualStyleBackColor = true;
             // 
             // groupBoxAdditionalInfo
             // 
@@ -498,9 +474,8 @@
             // 
             // comboBoxLicenseNumberPosition
             // 
-            this.comboBoxLicenseNumberPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxLicenseNumberPosition.FormattingEnabled = true;
-            this.comboBoxLicenseNumberPosition.Items.AddRange(new object[] {
+            this.comboBoxLicenseNumberPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxLicenseNumberPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxLicenseNumberPosition.Items"),
             resources.GetString("comboBoxLicenseNumberPosition.Items1"),
             resources.GetString("comboBoxLicenseNumberPosition.Items2"),
@@ -516,9 +491,8 @@
             // 
             // comboBoxPublisherPosition
             // 
-            this.comboBoxPublisherPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxPublisherPosition.FormattingEnabled = true;
-            this.comboBoxPublisherPosition.Items.AddRange(new object[] {
+            this.comboBoxPublisherPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxPublisherPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxPublisherPosition.Items"),
             resources.GetString("comboBoxPublisherPosition.Items1"),
             resources.GetString("comboBoxPublisherPosition.Items2"),
@@ -534,9 +508,8 @@
             // 
             // comboBoxAuthorPosition
             // 
-            this.comboBoxAuthorPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxAuthorPosition.FormattingEnabled = true;
-            this.comboBoxAuthorPosition.Items.AddRange(new object[] {
+            this.comboBoxAuthorPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxAuthorPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxAuthorPosition.Items"),
             resources.GetString("comboBoxAuthorPosition.Items1"),
             resources.GetString("comboBoxAuthorPosition.Items2"),
@@ -552,9 +525,8 @@
             // 
             // comboBoxCopyrightPosition
             // 
-            this.comboBoxCopyrightPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxCopyrightPosition.FormattingEnabled = true;
-            this.comboBoxCopyrightPosition.Items.AddRange(new object[] {
+            this.comboBoxCopyrightPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxCopyrightPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxCopyrightPosition.Items"),
             resources.GetString("comboBoxCopyrightPosition.Items1"),
             resources.GetString("comboBoxCopyrightPosition.Items2"),
@@ -570,9 +542,8 @@
             // 
             // comboBoxSongBookPosition
             // 
-            this.comboBoxSongBookPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxSongBookPosition.FormattingEnabled = true;
-            this.comboBoxSongBookPosition.Items.AddRange(new object[] {
+            this.comboBoxSongBookPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxSongBookPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxSongBookPosition.Items"),
             resources.GetString("comboBoxSongBookPosition.Items1"),
             resources.GetString("comboBoxSongBookPosition.Items2"),
@@ -608,9 +579,8 @@
             // 
             // comboBoxTranslationPosition
             // 
-            this.comboBoxTranslationPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxTranslationPosition.FormattingEnabled = true;
-            this.comboBoxTranslationPosition.Items.AddRange(new object[] {
+            this.comboBoxTranslationPosition.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxTranslationPosition.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxTranslationPosition.Items"),
             resources.GetString("comboBoxTranslationPosition.Items1")});
             resources.ApplyResources(this.comboBoxTranslationPosition, "comboBoxTranslationPosition");
@@ -619,9 +589,8 @@
             // 
             // comboBoxVerticalTextOrientation
             // 
-            this.comboBoxVerticalTextOrientation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxVerticalTextOrientation.FormattingEnabled = true;
-            this.comboBoxVerticalTextOrientation.Items.AddRange(new object[] {
+            this.comboBoxVerticalTextOrientation.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxVerticalTextOrientation.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxVerticalTextOrientation.Items"),
             resources.GetString("comboBoxVerticalTextOrientation.Items1"),
             resources.GetString("comboBoxVerticalTextOrientation.Items2")});
@@ -631,9 +600,8 @@
             // 
             // comboBoxFooterOrientation
             // 
-            this.comboBoxFooterOrientation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxFooterOrientation.FormattingEnabled = true;
-            this.comboBoxFooterOrientation.Items.AddRange(new object[] {
+            this.comboBoxFooterOrientation.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxFooterOrientation.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxFooterOrientation.Items"),
             resources.GetString("comboBoxFooterOrientation.Items1"),
             resources.GetString("comboBoxFooterOrientation.Items2")});
@@ -643,9 +611,8 @@
             // 
             // comboBoxHeaderOrientation
             // 
-            this.comboBoxHeaderOrientation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxHeaderOrientation.FormattingEnabled = true;
-            this.comboBoxHeaderOrientation.Items.AddRange(new object[] {
+            this.comboBoxHeaderOrientation.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxHeaderOrientation.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxHeaderOrientation.Items"),
             resources.GetString("comboBoxHeaderOrientation.Items1"),
             resources.GetString("comboBoxHeaderOrientation.Items2")});
@@ -665,9 +632,8 @@
             // 
             // comboBoxHorizontalTextOrientation
             // 
-            this.comboBoxHorizontalTextOrientation.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxHorizontalTextOrientation.FormattingEnabled = true;
-            this.comboBoxHorizontalTextOrientation.Items.AddRange(new object[] {
+            this.comboBoxHorizontalTextOrientation.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxHorizontalTextOrientation.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxHorizontalTextOrientation.Items"),
             resources.GetString("comboBoxHorizontalTextOrientation.Items1"),
             resources.GetString("comboBoxHorizontalTextOrientation.Items2")});
@@ -698,11 +664,12 @@
             // numericUpDownShadowSize
             // 
             resources.ApplyResources(this.numericUpDownShadowSize, "numericUpDownShadowSize");
-            this.numericUpDownShadowSize.Maximum = new decimal(new int[] {
+            this.numericUpDownShadowSize.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownShadowSize.Properties.IsFloatValue = false;
             this.numericUpDownShadowSize.Name = "numericUpDownShadowSize";
             this.numericUpDownShadowSize.ValueChanged += new System.EventHandler(this.numericUpDownShadowSize_ValueChanged);
             // 
@@ -715,7 +682,6 @@
             // 
             resources.ApplyResources(this.checkBoxShadowEnabled, "checkBoxShadowEnabled");
             this.checkBoxShadowEnabled.Name = "checkBoxShadowEnabled";
-            this.checkBoxShadowEnabled.UseVisualStyleBackColor = true;
             this.checkBoxShadowEnabled.CheckedChanged += new System.EventHandler(this.checkBoxShadowEnabled_CheckedChanged);
             // 
             // labelShadowColor
@@ -731,11 +697,12 @@
             // numericUpDownShadowDirection
             // 
             resources.ApplyResources(this.numericUpDownShadowDirection, "numericUpDownShadowDirection");
-            this.numericUpDownShadowDirection.Maximum = new decimal(new int[] {
+            this.numericUpDownShadowDirection.Properties.MaxValue = new decimal(new int[] {
             359,
             0,
             0,
             0});
+            this.numericUpDownShadowDirection.Properties.IsFloatValue = false;
             this.numericUpDownShadowDirection.Name = "numericUpDownShadowDirection";
             this.numericUpDownShadowDirection.ValueChanged += new System.EventHandler(this.numericUpDownShadowDirection_ValueChanged);
             // 
@@ -748,17 +715,17 @@
             // 
             resources.ApplyResources(this.buttonShadowColor, "buttonShadowColor");
             this.buttonShadowColor.Name = "buttonShadowColor";
-            this.buttonShadowColor.UseVisualStyleBackColor = true;
             this.buttonShadowColor.Click += new System.EventHandler(this.buttonShadowColor_Click);
             // 
             // numericUpDownShadowDistance
             // 
             resources.ApplyResources(this.numericUpDownShadowDistance, "numericUpDownShadowDistance");
-            this.numericUpDownShadowDistance.Maximum = new decimal(new int[] {
+            this.numericUpDownShadowDistance.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownShadowDistance.Properties.IsFloatValue = false;
             this.numericUpDownShadowDistance.Name = "numericUpDownShadowDistance";
             this.numericUpDownShadowDistance.ValueChanged += new System.EventHandler(this.numericUpDownShadowDistance_ValueChanged);
             // 
@@ -787,22 +754,24 @@
             // numericUpDownVerticalFooterPadding
             // 
             resources.ApplyResources(this.numericUpDownVerticalFooterPadding, "numericUpDownVerticalFooterPadding");
-            this.numericUpDownVerticalFooterPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownVerticalFooterPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownVerticalFooterPadding.Properties.IsFloatValue = false;
             this.numericUpDownVerticalFooterPadding.Name = "numericUpDownVerticalFooterPadding";
             this.numericUpDownVerticalFooterPadding.ValueChanged += new System.EventHandler(this.numericUpDownVerticalFooterPadding_ValueChanged);
             // 
             // numericUpDownHorizontalFooterPadding
             // 
             resources.ApplyResources(this.numericUpDownHorizontalFooterPadding, "numericUpDownHorizontalFooterPadding");
-            this.numericUpDownHorizontalFooterPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownHorizontalFooterPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownHorizontalFooterPadding.Properties.IsFloatValue = false;
             this.numericUpDownHorizontalFooterPadding.Name = "numericUpDownHorizontalFooterPadding";
             this.numericUpDownHorizontalFooterPadding.ValueChanged += new System.EventHandler(this.numericUpDownHorizontalFooterPadding_ValueChanged);
             // 
@@ -814,22 +783,24 @@
             // numericUpDownVerticalHeaderPadding
             // 
             resources.ApplyResources(this.numericUpDownVerticalHeaderPadding, "numericUpDownVerticalHeaderPadding");
-            this.numericUpDownVerticalHeaderPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownVerticalHeaderPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownVerticalHeaderPadding.Properties.IsFloatValue = false;
             this.numericUpDownVerticalHeaderPadding.Name = "numericUpDownVerticalHeaderPadding";
             this.numericUpDownVerticalHeaderPadding.ValueChanged += new System.EventHandler(this.numericUpDownVerticalHeaderPadding_ValueChanged);
             // 
             // numericUpDownHorizontalHeaderPadding
             // 
             resources.ApplyResources(this.numericUpDownHorizontalHeaderPadding, "numericUpDownHorizontalHeaderPadding");
-            this.numericUpDownHorizontalHeaderPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownHorizontalHeaderPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownHorizontalHeaderPadding.Properties.IsFloatValue = false;
             this.numericUpDownHorizontalHeaderPadding.Name = "numericUpDownHorizontalHeaderPadding";
             this.numericUpDownHorizontalHeaderPadding.ValueChanged += new System.EventHandler(this.numericUpDownHorizontalHeaderPadding_ValueChanged);
             // 
@@ -851,22 +822,24 @@
             // numericUpDownVerticalTextPadding
             // 
             resources.ApplyResources(this.numericUpDownVerticalTextPadding, "numericUpDownVerticalTextPadding");
-            this.numericUpDownVerticalTextPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownVerticalTextPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownVerticalTextPadding.Properties.IsFloatValue = false;
             this.numericUpDownVerticalTextPadding.Name = "numericUpDownVerticalTextPadding";
             this.numericUpDownVerticalTextPadding.ValueChanged += new System.EventHandler(this.numericUpDownVerticalTextPadding_ValueChanged);
             // 
             // numericUpDownHorizontalTextPadding
             // 
             resources.ApplyResources(this.numericUpDownHorizontalTextPadding, "numericUpDownHorizontalTextPadding");
-            this.numericUpDownHorizontalTextPadding.Maximum = new decimal(new int[] {
+            this.numericUpDownHorizontalTextPadding.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownHorizontalTextPadding.Properties.IsFloatValue = false;
             this.numericUpDownHorizontalTextPadding.Name = "numericUpDownHorizontalTextPadding";
             this.numericUpDownHorizontalTextPadding.ValueChanged += new System.EventHandler(this.numericUpDownHorizontalTextPadding_ValueChanged);
             // 
@@ -885,7 +858,6 @@
             // 
             resources.ApplyResources(this.checkBoxOutlineEnabled, "checkBoxOutlineEnabled");
             this.checkBoxOutlineEnabled.Name = "checkBoxOutlineEnabled";
-            this.checkBoxOutlineEnabled.UseVisualStyleBackColor = true;
             this.checkBoxOutlineEnabled.CheckedChanged += new System.EventHandler(this.checkBoxOutlineEnabled_CheckedChanged);
             // 
             // label1OutlineColor
@@ -902,17 +874,17 @@
             // 
             resources.ApplyResources(this.buttonOutlineColor, "buttonOutlineColor");
             this.buttonOutlineColor.Name = "buttonOutlineColor";
-            this.buttonOutlineColor.UseVisualStyleBackColor = true;
             this.buttonOutlineColor.Click += new System.EventHandler(this.buttonOutlineColor_Click);
             // 
             // numericUpDownOutlineSize
             // 
             resources.ApplyResources(this.numericUpDownOutlineSize, "numericUpDownOutlineSize");
-            this.numericUpDownOutlineSize.Maximum = new decimal(new int[] {
+            this.numericUpDownOutlineSize.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownOutlineSize.Properties.IsFloatValue = false;
             this.numericUpDownOutlineSize.Name = "numericUpDownOutlineSize";
             this.numericUpDownOutlineSize.ValueChanged += new System.EventHandler(this.numericUpDownOutlineSize_ValueChanged);
             // 
@@ -931,11 +903,12 @@
             // numericUpDownHorizontalTranslationTextOffset
             // 
             resources.ApplyResources(this.numericUpDownHorizontalTranslationTextOffset, "numericUpDownHorizontalTranslationTextOffset");
-            this.numericUpDownHorizontalTranslationTextOffset.Maximum = new decimal(new int[] {
+            this.numericUpDownHorizontalTranslationTextOffset.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownHorizontalTranslationTextOffset.Properties.IsFloatValue = false;
             this.numericUpDownHorizontalTranslationTextOffset.Name = "numericUpDownHorizontalTranslationTextOffset";
             this.numericUpDownHorizontalTranslationTextOffset.ValueChanged += new System.EventHandler(this.numericUpDownHorizontalTranslationTextOffset_ValueChanged);
             // 
@@ -947,22 +920,24 @@
             // numericUpDownLineSpacing
             // 
             resources.ApplyResources(this.numericUpDownLineSpacing, "numericUpDownLineSpacing");
-            this.numericUpDownLineSpacing.Maximum = new decimal(new int[] {
+            this.numericUpDownLineSpacing.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownLineSpacing.Properties.IsFloatValue = false;
             this.numericUpDownLineSpacing.Name = "numericUpDownLineSpacing";
             this.numericUpDownLineSpacing.ValueChanged += new System.EventHandler(this.numericUpDownLineSpacing_ValueChanged);
             // 
             // numericUpDownTranslationLineSpacing
             // 
             resources.ApplyResources(this.numericUpDownTranslationLineSpacing, "numericUpDownTranslationLineSpacing");
-            this.numericUpDownTranslationLineSpacing.Maximum = new decimal(new int[] {
+            this.numericUpDownTranslationLineSpacing.Properties.MaxValue = new decimal(new int[] {
             1000,
             0,
             0,
             0});
+            this.numericUpDownTranslationLineSpacing.Properties.IsFloatValue = false;
             this.numericUpDownTranslationLineSpacing.Name = "numericUpDownTranslationLineSpacing";
             this.numericUpDownTranslationLineSpacing.ValueChanged += new System.EventHandler(this.numericUpDownTranslationLineSpacing_ValueChanged);
             // 
@@ -1041,14 +1016,12 @@
             // 
             resources.ApplyResources(this.buttonSourceFont, "buttonSourceFont");
             this.buttonSourceFont.Name = "buttonSourceFont";
-            this.buttonSourceFont.UseVisualStyleBackColor = true;
             this.buttonSourceFont.Click += new System.EventHandler(this.buttonSourceFont_Click);
             // 
             // buttonSourceColor
             // 
             resources.ApplyResources(this.buttonSourceColor, "buttonSourceColor");
             this.buttonSourceColor.Name = "buttonSourceColor";
-            this.buttonSourceColor.UseVisualStyleBackColor = true;
             this.buttonSourceColor.Click += new System.EventHandler(this.buttonSourceColor_Click);
             // 
             // labelCopyrightText
@@ -1060,14 +1033,12 @@
             // 
             resources.ApplyResources(this.buttonCopyrightFont, "buttonCopyrightFont");
             this.buttonCopyrightFont.Name = "buttonCopyrightFont";
-            this.buttonCopyrightFont.UseVisualStyleBackColor = true;
             this.buttonCopyrightFont.Click += new System.EventHandler(this.buttonCopyrightFont_Click);
             // 
             // buttonCopyrightColor
             // 
             resources.ApplyResources(this.buttonCopyrightColor, "buttonCopyrightColor");
             this.buttonCopyrightColor.Name = "buttonCopyrightColor";
-            this.buttonCopyrightColor.UseVisualStyleBackColor = true;
             this.buttonCopyrightColor.Click += new System.EventHandler(this.buttonCopyrightColor_Click);
             // 
             // labelMainText
@@ -1079,28 +1050,24 @@
             // 
             resources.ApplyResources(this.buttonTextFont, "buttonTextFont");
             this.buttonTextFont.Name = "buttonTextFont";
-            this.buttonTextFont.UseVisualStyleBackColor = true;
             this.buttonTextFont.Click += new System.EventHandler(this.buttonFontSelector_Click);
             // 
             // buttonTextColor
             // 
             resources.ApplyResources(this.buttonTextColor, "buttonTextColor");
             this.buttonTextColor.Name = "buttonTextColor";
-            this.buttonTextColor.UseVisualStyleBackColor = true;
             this.buttonTextColor.Click += new System.EventHandler(this.buttonChooseProjectionForeColor_Click);
             // 
             // buttonTranslationFont
             // 
             resources.ApplyResources(this.buttonTranslationFont, "buttonTranslationFont");
             this.buttonTranslationFont.Name = "buttonTranslationFont";
-            this.buttonTranslationFont.UseVisualStyleBackColor = true;
             this.buttonTranslationFont.Click += new System.EventHandler(this.buttonTranslationFont_Click);
             // 
             // buttonTranslationColor
             // 
             resources.ApplyResources(this.buttonTranslationColor, "buttonTranslationColor");
             this.buttonTranslationColor.Name = "buttonTranslationColor";
-            this.buttonTranslationColor.UseVisualStyleBackColor = true;
             this.buttonTranslationColor.Click += new System.EventHandler(this.buttonTranslationColor_Click);
             // 
             // labelTranslationTextString
@@ -1123,7 +1090,6 @@
             // 
             resources.ApplyResources(this.checkBoxUseMasterFormat, "checkBoxUseMasterFormat");
             this.checkBoxUseMasterFormat.Name = "checkBoxUseMasterFormat";
-            this.checkBoxUseMasterFormat.UseVisualStyleBackColor = true;
             this.checkBoxUseMasterFormat.CheckedChanged += new System.EventHandler(this.checkBoxUseMasterFormat_CheckedChanged);
             // 
             // ProgramSettingsDialog
@@ -1159,25 +1125,25 @@
             this.groupBoxTextOrientation.PerformLayout();
             this.groupBoxShadow.ResumeLayout(false);
             this.groupBoxShadow.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowSize)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDirection)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDistance)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowSize.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDirection.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownShadowDistance.Properties)).EndInit();
             this.groupBoxBorders.ResumeLayout(false);
             this.groupBoxBorders.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalFooterPadding)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalFooterPadding)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalHeaderPadding)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalHeaderPadding)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalTextPadding)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTextPadding)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalFooterPadding.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalFooterPadding.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalHeaderPadding.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalHeaderPadding.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownVerticalTextPadding.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTextPadding.Properties)).EndInit();
             this.groupBoxOutline.ResumeLayout(false);
             this.groupBoxOutline.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownOutlineSize)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownOutlineSize.Properties)).EndInit();
             this.groupBoxLineSpacings.ResumeLayout(false);
             this.groupBoxLineSpacings.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTranslationTextOffset)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownLineSpacing)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTranslationLineSpacing)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownHorizontalTranslationTextOffset.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownLineSpacing.Properties)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTranslationLineSpacing.Properties)).EndInit();
             this.groupBoxFonts.ResumeLayout(false);
             this.groupBoxFonts.PerformLayout();
             this.ResumeLayout(false);
@@ -1186,79 +1152,79 @@
 
         #endregion
 
-        private System.Windows.Forms.Button exitButton;
-        private System.Windows.Forms.Button cancelButton;
+        private DevExpress.XtraEditors.SimpleButton exitButton;
+        private DevExpress.XtraEditors.SimpleButton cancelButton;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button buttonResetFactoryDefaults;
-        private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.TabPage tabPage3;
+        private DevExpress.XtraEditors.SimpleButton button1;
+        private DevExpress.XtraEditors.TextEdit textBox1;
+        private DevExpress.XtraEditors.SimpleButton buttonResetFactoryDefaults;
+        private DevExpress.XtraTab.XtraTabControl tabControl1;
+        private DevExpress.XtraTab.XtraTabPage tabPage1;
+        private DevExpress.XtraTab.XtraTabPage tabPage3;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button buttonAddTag;
-        private System.Windows.Forms.TextBox textBoxNewTag;
-        private System.Windows.Forms.Button buttonDelTags;
-        private System.Windows.Forms.ListBox listBoxTags;
+        private DevExpress.XtraEditors.SimpleButton buttonAddTag;
+        private DevExpress.XtraEditors.TextEdit textBoxNewTag;
+        private DevExpress.XtraEditors.SimpleButton buttonDelTags;
+        private DevExpress.XtraEditors.ListBoxControl listBoxTags;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Button buttonAddLang;
-        private System.Windows.Forms.TextBox textBoxNewLang;
-        private System.Windows.Forms.Button buttonDelLang;
-        private System.Windows.Forms.ListBox listBoxLanguages;
+        private DevExpress.XtraEditors.SimpleButton buttonAddLang;
+        private DevExpress.XtraEditors.TextEdit textBoxNewLang;
+        private DevExpress.XtraEditors.SimpleButton buttonDelLang;
+        private DevExpress.XtraEditors.ListBoxControl listBoxLanguages;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Button buttonAddSongPart;
-        private System.Windows.Forms.TextBox textBoxNewSongPart;
-        private System.Windows.Forms.Button buttonDelSongParts;
-        private System.Windows.Forms.ListBox listBoxSongParts;
-        private System.Windows.Forms.TabPage tabPage5;
+        private DevExpress.XtraEditors.SimpleButton buttonAddSongPart;
+        private DevExpress.XtraEditors.TextEdit textBoxNewSongPart;
+        private DevExpress.XtraEditors.SimpleButton buttonDelSongParts;
+        private DevExpress.XtraEditors.ListBoxControl listBoxSongParts;
+        private DevExpress.XtraTab.XtraTabPage tabPage5;
         private System.Windows.Forms.Label labelTranslationTextString;
         private System.Windows.Forms.Label labelTranslationText;
         private System.Windows.Forms.Label labelMainText;
         private System.Windows.Forms.Label labelMainTextString;
-        private System.Windows.Forms.Button buttonTranslationColor;
-        private System.Windows.Forms.Button buttonTranslationFont;
-        private System.Windows.Forms.Button buttonTextColor;
-        private System.Windows.Forms.Button buttonTextFont;
-        private System.Windows.Forms.CheckBox checkBoxUseMasterFormat;
+        private DevExpress.XtraEditors.SimpleButton buttonTranslationColor;
+        private DevExpress.XtraEditors.SimpleButton buttonTranslationFont;
+        private DevExpress.XtraEditors.SimpleButton buttonTextColor;
+        private DevExpress.XtraEditors.SimpleButton buttonTextFont;
+        private DevExpress.XtraEditors.CheckEdit checkBoxUseMasterFormat;
         private System.Windows.Forms.GroupBox groupBoxFonts;
-		private System.Windows.Forms.CheckBox checkBoxShowLoadingScreen;
+		private DevExpress.XtraEditors.CheckEdit checkBoxShowLoadingScreen;
 		private System.Windows.Forms.GroupBox groupBoxMisc;
         private System.Windows.Forms.Label labelSetlistFormat;
-        private System.Windows.Forms.ComboBox comboBoxSetlistFormat;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxSetlistFormat;
 		private System.Windows.Forms.GroupBox groupBoxDataDirectory;
         private System.Windows.Forms.Label labelTranslationLineSpacing;
         private System.Windows.Forms.Label labelLineSpacing;
         private System.Windows.Forms.GroupBox groupBoxLineSpacings;
-        private System.Windows.Forms.NumericUpDown numericUpDownTranslationLineSpacing;
-        private System.Windows.Forms.NumericUpDown numericUpDownLineSpacing;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownTranslationLineSpacing;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownLineSpacing;
         private System.Windows.Forms.Label labelSourceText;
-        private System.Windows.Forms.Button buttonSourceFont;
-        private System.Windows.Forms.Button buttonSourceColor;
+        private DevExpress.XtraEditors.SimpleButton buttonSourceFont;
+        private DevExpress.XtraEditors.SimpleButton buttonSourceColor;
         private System.Windows.Forms.Label labelCopyrightText;
-        private System.Windows.Forms.Button buttonCopyrightFont;
-        private System.Windows.Forms.Button buttonCopyrightColor;
+        private DevExpress.XtraEditors.SimpleButton buttonCopyrightFont;
+        private DevExpress.XtraEditors.SimpleButton buttonCopyrightColor;
         private System.Windows.Forms.Label labelSourceTextString;
         private System.Windows.Forms.Label labelCopyrightTextString;
         private System.Windows.Forms.GroupBox groupBoxBorders;
         private System.Windows.Forms.GroupBox groupBoxOutline;
-        private System.Windows.Forms.NumericUpDown numericUpDownHorizontalTextPadding;
-        private System.Windows.Forms.NumericUpDown numericUpDownVerticalTextPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownHorizontalTextPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownVerticalTextPadding;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.NumericUpDown numericUpDownVerticalFooterPadding;
-        private System.Windows.Forms.NumericUpDown numericUpDownHorizontalFooterPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownVerticalFooterPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownHorizontalFooterPadding;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.NumericUpDown numericUpDownVerticalHeaderPadding;
-        private System.Windows.Forms.NumericUpDown numericUpDownHorizontalHeaderPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownVerticalHeaderPadding;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownHorizontalHeaderPadding;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.NumericUpDown numericUpDownOutlineSize;
-        private System.Windows.Forms.NumericUpDown numericUpDownShadowDistance;
-        private System.Windows.Forms.Button buttonShadowColor;
-        private System.Windows.Forms.Button buttonOutlineColor;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownOutlineSize;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownShadowDistance;
+        private DevExpress.XtraEditors.SimpleButton buttonShadowColor;
+        private DevExpress.XtraEditors.SimpleButton buttonOutlineColor;
         private System.Windows.Forms.GroupBox groupBoxShadow;
         private System.Windows.Forms.Label labelOutlineSize;
-        private System.Windows.Forms.NumericUpDown numericUpDownShadowDirection;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownShadowDirection;
         private System.Windows.Forms.Label labelShadowDistance;
         private System.Windows.Forms.Label labelShadowDirection;
         private System.Windows.Forms.Label labelShadowColor;
@@ -1267,42 +1233,42 @@
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.CheckBox checkBoxOutlineEnabled;
-        private System.Windows.Forms.CheckBox checkBoxShadowEnabled;
+        private DevExpress.XtraEditors.CheckEdit checkBoxOutlineEnabled;
+        private DevExpress.XtraEditors.CheckEdit checkBoxShadowEnabled;
         private System.Windows.Forms.GroupBox groupBoxProjection;
-        private System.Windows.Forms.CheckBox checkBoxProjectionFontScaling;
+        private DevExpress.XtraEditors.CheckEdit checkBoxProjectionFontScaling;
         private System.Windows.Forms.Label labelBackgroundColor;
-        private System.Windows.Forms.Button buttonProjectionBackgroundColor;
+        private DevExpress.XtraEditors.SimpleButton buttonProjectionBackgroundColor;
         private System.Windows.Forms.GroupBox groupBoxTextOrientation;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.ComboBox comboBoxHorizontalTextOrientation;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxHorizontalTextOrientation;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.ComboBox comboBoxHeaderOrientation;
-        private System.Windows.Forms.ComboBox comboBoxFooterOrientation;
-        private System.Windows.Forms.NumericUpDown numericUpDownShadowSize;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxHeaderOrientation;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxFooterOrientation;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownShadowSize;
         private System.Windows.Forms.Label labelShadowSize;
         private System.Windows.Forms.GroupBox groupBoxAdditionalInfo;
-        private System.Windows.Forms.ComboBox comboBoxCopyrightPosition;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxCopyrightPosition;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.ComboBox comboBoxSongBookPosition;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxSongBookPosition;
         private System.Windows.Forms.Label labelShowSongBook;
-        private System.Windows.Forms.ComboBox comboBoxVerticalTextOrientation;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxVerticalTextOrientation;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.ComboBox comboBoxTranslationPosition;
-        private System.Windows.Forms.CheckBox checkBoxSmoothShadow;
-        private System.Windows.Forms.NumericUpDown numericUpDownHorizontalTranslationTextOffset;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxTranslationPosition;
+        private DevExpress.XtraEditors.CheckEdit checkBoxSmoothShadow;
+        private DevExpress.XtraEditors.SpinEdit numericUpDownHorizontalTranslationTextOffset;
         private System.Windows.Forms.Label labelHorizontalTranslationTextOffset;
-        private System.Windows.Forms.ComboBox comboBoxProjectionBackgroundImageFit;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxProjectionBackgroundImageFit;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label labelChromaKeyingColor;
-        private System.Windows.Forms.Button buttonChromaKeyingColor;
-        private System.Windows.Forms.CheckBox checkBoxEnableDebugMode;
-        private System.Windows.Forms.ComboBox comboBoxPublisherPosition;
+        private DevExpress.XtraEditors.SimpleButton buttonChromaKeyingColor;
+        private DevExpress.XtraEditors.CheckEdit checkBoxEnableDebugMode;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxPublisherPosition;
         private System.Windows.Forms.Label labelShowPublisher;
-        private System.Windows.Forms.ComboBox comboBoxAuthorPosition;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxAuthorPosition;
         private System.Windows.Forms.Label labelShowAuthor;
-        private System.Windows.Forms.ComboBox comboBoxLicenseNumberPosition;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxLicenseNumberPosition;
         private System.Windows.Forms.Label labelShowLicenseNumber;
     }
 }

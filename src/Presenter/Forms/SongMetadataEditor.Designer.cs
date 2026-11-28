@@ -1,4 +1,4 @@
-﻿namespace Presentador.Forms
+namespace Presentador.Forms
 {
     partial class SongMetadataEditor
     {
@@ -36,16 +36,11 @@
             this.toolStripStatusLabelNotification = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.timerNotification = new System.Windows.Forms.Timer(this.components);
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.ColumnSongName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnAuthor = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnCCLI = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnCopyright = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnSongBook = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnPublisher = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ColumnRightsManagement = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.metadataGrid = new DevExpress.XtraGrid.GridControl();
+            this.metadataView = new DevExpress.XtraGrid.Views.Grid.GridView(this.metadataGrid);
             this.statusStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)this.metadataGrid).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)this.metadataView).BeginInit();
             this.SuspendLayout();
             // 
             // statusStrip1
@@ -86,75 +81,33 @@
             this.timerNotification.Interval = 1000;
             this.timerNotification.Tick += new System.EventHandler(this.timerNotification_Tick);
             // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.AllowUserToResizeRows = false;
-            resources.ApplyResources(this.dataGridView1, "dataGridView1");
-            this.dataGridView1.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.ColumnSongName,
-            this.ColumnAuthor,
-            this.ColumnCCLI,
-            this.ColumnCopyright,
-            this.ColumnSongBook,
-            this.ColumnPublisher,
-            this.ColumnRightsManagement});
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellEndEdit);
-            // 
-            // ColumnSongName
-            // 
-            resources.ApplyResources(this.ColumnSongName, "ColumnSongName");
-            this.ColumnSongName.Name = "ColumnSongName";
-            // 
-            // ColumnAuthor
-            // 
-            resources.ApplyResources(this.ColumnAuthor, "ColumnAuthor");
-            this.ColumnAuthor.Name = "ColumnAuthor";
-            // 
-            // ColumnCCLI
-            // 
-            resources.ApplyResources(this.ColumnCCLI, "ColumnCCLI");
-            this.ColumnCCLI.Name = "ColumnCCLI";
-            // 
-            // ColumnCopyright
-            // 
-            resources.ApplyResources(this.ColumnCopyright, "ColumnCopyright");
-            this.ColumnCopyright.Name = "ColumnCopyright";
-            // 
-            // ColumnSongBook
-            // 
-            resources.ApplyResources(this.ColumnSongBook, "ColumnSongBook");
-            this.ColumnSongBook.Name = "ColumnSongBook";
-            // 
-            // ColumnPublisher
-            // 
-            resources.ApplyResources(this.ColumnPublisher, "ColumnPublisher");
-            this.ColumnPublisher.Name = "ColumnPublisher";
-            // 
-            // ColumnRightsManagement
-            // 
-            resources.ApplyResources(this.ColumnRightsManagement, "ColumnRightsManagement");
-            this.ColumnRightsManagement.Name = "ColumnRightsManagement";
-            // 
+            // metadataGrid
+            //
+            resources.ApplyResources(this.metadataGrid, "songMetadata");
+            this.metadataGrid.Name = "songMetadata";
+            this.metadataGrid.MainView = this.metadataView;
+            this.metadataView.OptionsBehavior.AutoPopulateColumns = false;
+            this.metadataView.OptionsView.ShowGroupPanel = false;
+            this.metadataView.OptionsView.ShowIndicator = false;
+            this.metadataView.OptionsView.ColumnAutoWidth = false;
+            this.metadataView.ShowingEditor += this.metadataView_ShowingEditor;
+            this.metadataView.ValidatingEditor += this.metadataView_ValidatingEditor;
+            //
             // SongMetadataEditor
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.metadataGrid);
             this.Controls.Add(this.statusStrip1);
             this.MinimizeBox = false;
             this.Name = "SongMetadataEditor";
             this.ShowIcon = false;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.SongMetadataEditor_FormClosing);
-            this.Load += new System.EventHandler(this.SongStatsticsViewer_Load);
+            this.Load += new System.EventHandler(this.SongMetadataEditor_Load);
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)this.metadataView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)this.metadataGrid).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -167,13 +120,7 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel3;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabelNotification;
         private System.Windows.Forms.Timer timerNotification;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnSongName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnAuthor;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnCCLI;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnCopyright;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnSongBook;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnPublisher;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnRightsManagement;
+        private DevExpress.XtraGrid.GridControl metadataGrid;
+        private DevExpress.XtraGrid.Views.Grid.GridView metadataView;
     }
 }

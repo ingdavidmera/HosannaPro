@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
 using Presentador.Controls;
 using Presentador.Manager;
 using Presentador.Projection;
@@ -10,7 +11,6 @@ namespace Presentador
 {
     public partial class MainWindow
     {
-        private Label _projectionStatus;
         private Label _emptySongDetails;
         private Label _emptySongList;
         private Label _setlistName;
@@ -25,28 +25,34 @@ namespace Presentador
             SuspendLayout();
             BackColor = WorkspaceStyle.Canvas;
             ForeColor = WorkspaceStyle.Ink;
-            Icon = Properties.Resources.Computer;
+            Icon = Properties.Resources.AppIcon;
 
             ArrangeWorkspace();
+            ArrangeSystemStatus();
             ArrangeProjectionSidebar();
             ArrangeSongLibrary();
+            ArrangeBible();
             ArrangeVideoControls();
             ArrangeLiveTextControls();
+            ArrangeBackgroundTabs();
             CreateSetlistMenu();
-            WorkspaceStyle.StyleMenu(menuStrip1);
-            WorkspaceStyle.StyleToolbar(toolStrip1);
-            ConfigureToolbar();
-            ConfigureTransitionMenu();
+            ConfigureProjectionMenus();
             ConfigureSupportingIcons();
-            Controls.Add(CreateOperatorHeader());
 
-            // El panel de trabajo debe ocupar el espacio que dejan las barras superiores.
+            // El área de trabajo ocupa el espacio entre el ribbon y la barra de estado.
             splitContainerLayerContent.Parent.BringToFront();
 
             foreach (var tabs in new[] { tabControl1, tabControlTextLayer, tabControl2 })
-            {
                 WorkspaceStyle.StyleTabs(tabs);
-            }
+            foreach (var (page, icon) in new[]
+            {
+                (tabPage1, WorkspaceIcon.Playlist), (tabPage2, WorkspaceIcon.Edit),
+                (tabPage5, WorkspaceIcon.Document), (tabPageWebVideo, WorkspaceIcon.Globe),
+                (tabPage3, WorkspaceIcon.Playlist), (tabPage4, WorkspaceIcon.Clock),
+                (tabPageImageBrowser, WorkspaceIcon.Image), (tabPageImageHistory, WorkspaceIcon.Clock),
+                (tabPageImageFavorites, WorkspaceIcon.Check), (tabPageSlideShow, WorkspaceIcon.Play)
+            })
+                WorkspaceStyle.StyleTabPage(page, icon);
 
             WorkspaceStyle.StyleButtons(splitContainerLayerContent.Parent);
             SetListActions();
@@ -139,7 +145,6 @@ namespace Presentador
 
             pictureBoxbeamerPreview.Dock = DockStyle.Fill;
             pictureBoxbeamerPreview.Margin = Padding.Empty;
-            pictureBoxbeamerPreview.SizeMode = PictureBoxSizeMode.Zoom;
             body.Controls.Add(pictureBoxbeamerPreview, 0, 2);
             body.Controls.Add(CreateLayerControls(), 0, 3);
             void AdjustPreview() => body.RowStyles[2].Height = Math.Max(body.LogicalToDeviceUnits(58),
@@ -161,14 +166,21 @@ namespace Presentador
             var information = new Panel { Dock = DockStyle.Top, Height = 47, Padding = new Padding(4, 0, 4, 2) };
             _setlistName = new Label
             {
-                Name = "setlistName", Dock = DockStyle.Top, Height = 25, AutoEllipsis = true,
-                Font = WorkspaceStyle.HeadingFont, ForeColor = WorkspaceStyle.Ink,
+                Name = "setlistName",
+                Dock = DockStyle.Top,
+                Height = 25,
+                AutoEllipsis = true,
+                Font = WorkspaceStyle.HeadingFont,
+                ForeColor = WorkspaceStyle.Ink,
                 TextAlign = ContentAlignment.BottomLeft
             };
             _setlistSummary = new Label
             {
-                Name = "setlistSummary", Dock = DockStyle.Fill, AutoEllipsis = true,
-                Font = WorkspaceStyle.BodyFont, ForeColor = WorkspaceStyle.Muted,
+                Name = "setlistSummary",
+                Dock = DockStyle.Fill,
+                AutoEllipsis = true,
+                Font = WorkspaceStyle.BodyFont,
+                ForeColor = WorkspaceStyle.Muted,
                 TextAlign = ContentAlignment.MiddleLeft
             };
             information.Controls.Add(_setlistSummary);
@@ -187,9 +199,13 @@ namespace Presentador
 
             _emptySetlist = new Label
             {
-                Name = "emptySetlist", Dock = DockStyle.Fill, BackColor = WorkspaceStyle.Surface,
-                ForeColor = WorkspaceStyle.Muted, Font = WorkspaceStyle.BodyFont,
-                TextAlign = ContentAlignment.MiddleCenter, Padding = new Padding(8),
+                Name = "emptySetlist",
+                Dock = DockStyle.Fill,
+                BackColor = WorkspaceStyle.Surface,
+                ForeColor = WorkspaceStyle.Muted,
+                Font = WorkspaceStyle.BodyFont,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Padding = new Padding(8),
                 Text = "Selecciona una canción y pulsa «Añadir a la lista», o abre una lista guardada."
             };
 
@@ -208,7 +224,7 @@ namespace Presentador
                 listViewSetList.ClientSize.Width - SystemInformation.VerticalScrollBarWidth);
         }
 
-        private static FlowLayoutPanel CreateSetlistActions(string name, DockStyle dock, params Button[] actions)
+        private static FlowLayoutPanel CreateSetlistActions(string name, DockStyle dock, params SimpleButton[] actions)
         {
             var listActions = WorkspaceStyle.CreateCommandBar(name, dock);
             foreach (var action in actions)
@@ -234,36 +250,53 @@ namespace Presentador
             listViewSongs.Dock = DockStyle.Fill;
             listViewSongs.TabIndex = 1;
             listViewSongs.AccessibleName = "Canciones de la biblioteca";
+            _songLibraryView = WorkspaceStyle.CreateReadOnlyGrid(listViewSongs);
+            _songLibraryView.OptionsSelection.EnableAppearanceFocusedCell = false;
+            _songLibraryView.Columns.AddVisible(nameof(LibrarySongRow.Title), "Canción");
+            _songLibraryView.FocusedRowChanged += (_, _) => SelectLibraryRow();
+            _songLibraryView.RowClick += (_, args) =>
+            {
+                if (args.Button == MouseButtons.Right && _songLibraryView.GetRow(args.RowHandle) is LibrarySongRow row)
+                    AddSongToSetList(row.Key);
+                else if (args.Button == MouseButtons.Left)
+                    SelectLibraryRow();
+            };
+            listViewSongHistory.SelectedIndexChanged += listViewSongHistory_SelectedIndexChanged;
+            var modes = new TableLayoutPanel
+            {
+                Name = "songViewModeActions", Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, RowCount = 1
+            };
+            modes.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            modes.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            foreach (var button in new[] { buttonSongViewModeStructure, buttonSongViewModeSequence })
+            {
+                WorkspaceStyle.SizeCommandButton(button);
+                button.AutoSize = false;
+                button.Height = button.LogicalToDeviceUnits(30);
+                button.Margin = new Padding(0, 3, 0, 3);
+                button.Dock = DockStyle.Fill;
+                modes.Controls.Add(button);
+            }
             library.Controls.Add(listViewSongs);
             library.Controls.Add(buttonSetListAdd);
+            library.Controls.Add(modes);
             library.Controls.Add(songSearchTextBox);
             grid.Controls.Add(library, 0, 0);
 
             var details = new Panel { Name = "songDetails", Dock = DockStyle.Fill, Margin = new Padding(4) };
-            var header = new TableLayoutPanel
-            {
-                Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 2, RowCount = 1
-            };
-            header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             label3.AutoSize = false;
             label3.AutoEllipsis = true;
-            label3.Dock = DockStyle.Fill;
+            label3.Dock = DockStyle.Top;
+            label3.Height = 24;
             label3.TextAlign = ContentAlignment.MiddleLeft;
             label3.Font = WorkspaceStyle.HeadingFont;
-            WorkspaceStyle.SizeCommandButton(buttonSongViewModeStructure);
-            WorkspaceStyle.SizeCommandButton(buttonSongViewModeSequence);
-            var actions = CreateSetlistActions("songViewModeActions", DockStyle.Fill, buttonSongViewModeStructure, buttonSongViewModeSequence);
-            header.Controls.Add(label3, 0, 0);
-            header.Controls.Add(actions, 1, 0);
             songDetailElement.Dock = DockStyle.Fill;
             details.Controls.Add(songDetailElement);
-            details.Controls.Add(header);
+            details.Controls.Add(label3);
             grid.Controls.Add(details, 1, 0);
             tabPage1.Controls.Add(grid);
 
-            void AdjustLibraryWidth() => grid.ColumnStyles[0].Width = Math.Clamp((int)(grid.DisplayRectangle.Width * 0.32),
+            void AdjustLibraryWidth() => grid.ColumnStyles[0].Width = Math.Clamp((int)(grid.DisplayRectangle.Width * 0.28),
                 grid.LogicalToDeviceUnits(146), grid.LogicalToDeviceUnits(300));
             grid.ClientSizeChanged += (_, _) => AdjustLibraryWidth();
             grid.DpiChangedAfterParent += (_, _) => AdjustLibraryWidth();
@@ -276,8 +309,14 @@ namespace Presentador
             tabPageWebVideo.Controls.Add(commands);
             var fields = new TableLayoutPanel
             {
-                Name = "webVideoFields", Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 2, RowCount = 2, Padding = new Padding(6), MaximumSize = new Size(640, 0)
+                Name = "webVideoFields",
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 2,
+                RowCount = 2,
+                Padding = new Padding(6),
+                MaximumSize = new Size(640, 0)
             };
             fields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
@@ -301,17 +340,56 @@ namespace Presentador
             tabPage2.Controls.Add(CreateSetlistActions("liveTextActions", DockStyle.Bottom, buttonShowLiveText));
             textBoxLiveText.Dock = DockStyle.Fill;
             textBoxLiveText.BringToFront();
-            tabPage5.AutoScroll = true;
+        }
+
+        private void ArrangeBackgroundTabs()
+        {
+            var gallery = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(6),
+                ColumnCount = 2,
+                RowCount = 3
+            };
+            gallery.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30));
+            gallery.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70));
+            gallery.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            gallery.RowStyles.Add(new RowStyle(SizeType.Absolute, 24));
+            gallery.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            searchTextBoxImages.Dock = DockStyle.Fill;
+            searchTextBoxImages.PlaceHolderText = "Buscar imágenes";
+            treeViewImageDirectories.Dock = DockStyle.Fill;
+            treeViewImageDirectories.AccessibleName = "Carpetas de fondos";
+            labelImgDirName.Dock = DockStyle.Fill;
+            labelImgDirName.AutoEllipsis = true;
+            labelImgDirName.Font = WorkspaceStyle.HeadingFont;
+            listViewDirectoryImages.Dock = DockStyle.Fill;
+            listViewDirectoryImages.AccessibleName = "Fondos de la carpeta";
+            gallery.Controls.Add(searchTextBoxImages, 0, 0);
+            gallery.SetColumnSpan(searchTextBoxImages, 2);
+            gallery.Controls.Add(treeViewImageDirectories, 0, 1);
+            gallery.SetRowSpan(treeViewImageDirectories, 2);
+            gallery.Controls.Add(labelImgDirName, 1, 1);
+            gallery.Controls.Add(listViewDirectoryImages, 1, 2);
+            tabPageImageBrowser.Controls.Add(gallery);
+
+            tabPageImageHistory.Padding = tabPageImageFavorites.Padding = new Padding(6);
+            listViewImageHistory.Dock = listViewFavorites.Dock = DockStyle.Fill;
+            buttonClearImageHistory.Text = "Limpiar historial";
+            WorkspaceStyle.StyleCommandButton(buttonClearImageHistory, WorkspaceIcon.Delete, buttonClearImageHistory.Text);
+            tabPageImageHistory.Controls.Add(CreateSetlistActions("imageHistoryActions", DockStyle.Top, buttonClearImageHistory));
+            listViewImageHistory.BringToFront();
         }
 
         private void CreateSetlistMenu()
         {
             var menu = new ToolStripMenuItem("Lista de canciones", WorkspaceIcons.Get(WorkspaceIcon.Playlist, WorkspaceStyle.Accent));
-            _newSetlistMenuItem = new ToolStripMenuItem("Nueva lista", null, buttonSetListClear_Click);
-            var open = new ToolStripMenuItem("Abrir lista…", null, buttonOpenSetList_Click, Keys.Control | Keys.O);
-            _saveSetlistMenuItem = new ToolStripMenuItem("Guardar lista", null, buttonSaveSetList_Click, Keys.Control | Keys.S);
+            _newSetlistMenuItem = new ToolStripMenuItem("Nueva lista", null, buttonSetListClear_Click) { Name = "newSetlist" };
+            var open = new ToolStripMenuItem("Abrir lista…", null, buttonOpenSetList_Click, Keys.Control | Keys.O) { Name = "openSetlist" };
+            _saveSetlistMenuItem = new ToolStripMenuItem("Guardar lista", null, buttonSaveSetList_Click, Keys.Control | Keys.S) { Name = "saveSetlist" };
             _saveSetlistAsMenuItem = new ToolStripMenuItem("Guardar lista como…", null, (_, _) => TrySaveSetlist(saveAs: true),
-                Keys.Control | Keys.Shift | Keys.S);
+                Keys.Control | Keys.Shift | Keys.S)
+            { Name = "saveSetlistAs" };
             menu.DropDownItems.AddRange([_newSetlistMenuItem, open, _saveSetlistMenuItem, _saveSetlistAsMenuItem]);
             dateiToolStripMenuItem.DropDownItems.Insert(0, menu);
         }
@@ -360,75 +438,6 @@ namespace Presentador
             return layers;
         }
 
-        private Control CreateOperatorHeader()
-        {
-            var header = new TableLayoutPanel
-            {
-                Name = "operatorHeader",
-                Dock = DockStyle.Top,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 3,
-                RowCount = 1,
-                Padding = new Padding(16, 12, 16, 12),
-                BackColor = WorkspaceStyle.Header
-            };
-            header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            var logo = new PictureBox
-            {
-                Size = new Size(29, 29),
-                Margin = new Padding(0, 0, 10, 0),
-                Anchor = AnchorStyles.Left,
-                BackColor = WorkspaceStyle.Header,
-                Image = Icon.ToBitmap(),
-                SizeMode = PictureBoxSizeMode.Zoom,
-                TabStop = false
-            };
-            var title = new Label
-            {
-                Text = "Presentador",
-                AutoSize = true,
-                Anchor = AnchorStyles.Left,
-                Font = WorkspaceStyle.BrandFont,
-                ForeColor = Color.White
-            };
-            _projectionStatus = new Label
-            {
-                Name = "projectionStatus",
-                AutoSize = true,
-                Anchor = AnchorStyles.Right,
-                Margin = Padding.Empty,
-                Padding = new Padding(11, 5, 11, 5),
-                Font = WorkspaceStyle.BodyFont
-            };
-            header.Controls.Add(logo, 0, 0);
-            header.Controls.Add(title, 1, 0);
-            header.Controls.Add(_projectionStatus, 2, 0);
-            return header;
-        }
-
-        private void ConfigureToolbar()
-        {
-            toolStrip1.Items.Remove(toolStripButtonProjectionOn);
-            toolStrip1.Items.Insert(0, toolStripButtonProjectionOn);
-
-            WorkspaceStyle.StyleAction(toolStripButtonProjectionOn, WorkspaceIcon.Play, "Proyectar", primary: true);
-            WorkspaceStyle.StyleAction(toolStripButtonProjectionOff, WorkspaceIcon.Stop, "Ocultar");
-            WorkspaceStyle.StyleAction(toolStripButtonBlackout, WorkspaceIcon.Blackout, "Pantalla negra");
-            WorkspaceStyle.StyleAction(toolStripButton5, WorkspaceIcon.Edit, "Editor");
-            WorkspaceStyle.StyleAction(toolStripButton1, WorkspaceIcon.Search);
-            WorkspaceStyle.StyleAction(toolStripButtonImportFile, WorkspaceIcon.Import, "Importar");
-            WorkspaceStyle.StyleAction(toolStripButtonDataFolder, WorkspaceIcon.Folder);
-            WorkspaceStyle.StyleAction(toolStripButton4, WorkspaceIcon.Settings, "Ajustes");
-            WorkspaceStyle.StyleAction(toolStripButtonDisplaySettings, WorkspaceIcon.Monitor);
-            WorkspaceStyle.StyleAction(toolStripButtonChromaKeying, WorkspaceIcon.ColorFilter);
-            WorkspaceStyle.StyleAction(toolStripButtonQA, WorkspaceIcon.Check);
-            WorkspaceStyle.StyleAction(toolStripButtonToggleTranslationText, WorkspaceIcon.Translation);
-            toolStripButton4.Alignment = ToolStripItemAlignment.Right;
-        }
-
         private void ConfigureSupportingIcons()
         {
             WorkspaceStyle.StyleIconButton(buttonResetImageQueue, WorkspaceIcon.Delete, "Vaciar la cola de imágenes");
@@ -440,44 +449,57 @@ namespace Presentador
             SetLinkLayerUi();
         }
 
-        private void ConfigureTransitionMenu()
+        private void ConfigureProjectionMenus()
         {
-            var menu = new ToolStripMenuItem("Transición de diapositivas") { Name = "projectionTransitionMenu" };
-            (ProjectionTransition Effect, string Label)[] choices =
+            AddProjectionChoices("projectionTransitionMenu", "Transición de diapositivas",
+                () => Settings.Default.ProjectionTransition, effect => Settings.Default.ProjectionTransition = effect,
             [
                 (ProjectionTransition.Cut, "Inmediata"), (ProjectionTransition.Fade, "Fundido"),
-                (ProjectionTransition.Slide, "Deslizamiento"), (ProjectionTransition.Zoom, "Acercamiento")
-            ];
-            foreach (var (effect, label) in choices)
+                (ProjectionTransition.Slide, "Deslizamiento vertical"), (ProjectionTransition.Zoom, "Acercamiento"),
+                (ProjectionTransition.SlideHorizontal, "Deslizamiento lateral"), (ProjectionTransition.Wipe, "Barrido"),
+                (ProjectionTransition.Focus, "Enfoque")
+            ]);
+            AddProjectionChoices("projectionBackgroundEffectMenu", "Efectos del fondo",
+                () => Settings.Default.ProjectionBackgroundEffect, effect => Settings.Default.ProjectionBackgroundEffect = effect,
+            [
+                (ProjectionBackgroundEffect.Original, "Color original"),
+                (ProjectionBackgroundEffect.Dim, "Atenuar fondo"),
+                (ProjectionBackgroundEffect.Grayscale, "Escala de grises")
+            ], () => ProjectionManager.Instance.RedrawLayers());
+        }
+
+        private void AddProjectionChoices<T>(string name, string title, Func<T> get, Action<T> set,
+            (T Value, string Label)[] choices, Action refresh = null) where T : struct, Enum
+        {
+            var menu = new ToolStripMenuItem(title) { Name = name };
+            foreach (var (value, label) in choices)
             {
-                var option = new ToolStripMenuItem(label) { Tag = effect };
-                option.Click += (_, _) => ChangeTransition(effect);
+                var option = new ToolStripMenuItem(label) { Name = name + value, Tag = value, Checked = value.Equals(get()) };
+                option.Click += (_, _) =>
+                {
+                    var previous = get();
+                    try
+                    {
+                        set(value);
+                        Settings.Default.Save();
+                    }
+                    catch (Exception error)
+                    {
+                        set(previous);
+                        log.Error(error, "No se pudo guardar la preferencia de proyección {Preferencia}", name);
+                        XtraMessageBox.Show(this, "No se pudo guardar la preferencia de proyección.", Text,
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    foreach (ToolStripMenuItem choice in menu.DropDownItems)
+                        choice.Checked = value.Equals(choice.Tag);
+                    refresh?.Invoke();
+                };
                 menu.DropDownItems.Add(option);
             }
 
-            menu.DropDownOpening += (_, _) =>
-            {
-                foreach (ToolStripMenuItem option in menu.DropDownItems)
-                    option.Checked = (ProjectionTransition)option.Tag == Settings.Default.ProjectionTransition;
-            };
             präsentationToolStripMenuItem.DropDownItems.Add(menu);
-        }
-
-        private void ChangeTransition(ProjectionTransition effect)
-        {
-            var previous = Settings.Default.ProjectionTransition;
-            try
-            {
-                Settings.Default.ProjectionTransition = effect;
-                Settings.Default.Save();
-                log.Information("Se cambió la transición de proyección a {Transicion}", effect);
-            }
-            catch (System.Exception error)
-            {
-                Settings.Default.ProjectionTransition = previous;
-                log.Error(error, "No se pudo guardar la transición de proyección");
-                MessageBox.Show(this, "No se pudo guardar el efecto de transición.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
         }
 
         private void SetListActions()
@@ -492,7 +514,7 @@ namespace Presentador
             buttonSetListAdd.Enabled = false;
         }
 
-        private void SetListButton(Button button, string text, string description, WorkspaceIcon icon)
+        private void SetListButton(SimpleButton button, string text, string description, WorkspaceIcon icon)
         {
             button.Text = text;
             WorkspaceStyle.StyleCommandButton(button, icon, description);
@@ -510,11 +532,10 @@ namespace Presentador
                 Font = WorkspaceStyle.BodyFont,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Padding = new Padding(12),
-                Text = "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
+                Text = _startupStatus ?? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
             };
             listViewSongs.Parent.Controls.Add(_emptySongList);
             _emptySongList.BringToFront();
-            listViewSongs.SelectedIndexChanged += (_, _) => ShowSelectedLibrarySong();
 
             _emptySongDetails = new Label
             {
@@ -533,16 +554,14 @@ namespace Presentador
 
         private void UpdateProjectionStatus()
         {
-            var (text, background, foreground) = toolStripButtonProjectionOn.Checked
-                ? ("Proyección activa", Color.FromArgb(16, 68, 56), Color.FromArgb(173, 249, 218))
+            var text = toolStripButtonProjectionOn.Checked
+                ? "Proyección activa"
                 : toolStripButtonBlackout.Checked
-                    ? ("Pantalla negra", Color.FromArgb(65, 50, 24), Color.FromArgb(255, 219, 147))
-                    : ("Proyección oculta", Color.FromArgb(43, 58, 84), Color.FromArgb(222, 233, 251));
+                    ? "Pantalla negra"
+                    : "Proyección oculta";
 
             _projectionStatus.Text = "●  " + text;
             _projectionStatus.AccessibleName = text;
-            _projectionStatus.BackColor = background;
-            _projectionStatus.ForeColor = foreground;
         }
 
         private void StyleViewModeButtons(SongViewMode mode)

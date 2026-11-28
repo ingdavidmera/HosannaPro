@@ -31,97 +31,88 @@ namespace Presentador
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.Button buttonChooseDiaDir;
+            DevExpress.XtraEditors.SimpleButton buttonChooseDiaDir;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
+            this.presenterRibbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            this.homeRibbonPage = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            this.libraryRibbonPage = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            this.multimediaRibbonPage = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            this.settingsRibbonPage = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            this.helpRibbonPage = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            ((System.ComponentModel.ISupportInitialize)(this.presenterRibbon)).BeginInit();
             this.splitContainerLayerContent = new System.Windows.Forms.SplitContainer();
             this.customGroupBox2 = new Presentador.Controls.CustomGroupBox();
-            this.tabControlTextLayer = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.buttonSongViewModeSequence = new System.Windows.Forms.Button();
-            this.buttonSongViewModeStructure = new System.Windows.Forms.Button();
+            this.tabControlTextLayer = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPage1 = new DevExpress.XtraTab.XtraTabPage();
+            this.buttonSongViewModeSequence = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSongViewModeStructure = new DevExpress.XtraEditors.SimpleButton();
             this.songSearchTextBox = new Presentador.Controls.SearchTextBox();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.titelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.titelUndTextToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.listViewSongs = new System.Windows.Forms.ListView();
-            this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.listViewSongs = new DevExpress.XtraGrid.GridControl();
             this.label3 = new System.Windows.Forms.Label();
             this.songDetailElement = new Presentador.Controls.SongDetail();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
-            this.buttonShowLiveText = new System.Windows.Forms.Button();
-            this.textBoxLiveText = new System.Windows.Forms.TextBox();
-            this.tabPage5 = new System.Windows.Forms.TabPage();
-            this.checkBoxBibleAutoShowVerse = new System.Windows.Forms.CheckBox();
+            this.tabPage2 = new DevExpress.XtraTab.XtraTabPage();
+            this.buttonShowLiveText = new DevExpress.XtraEditors.SimpleButton();
+            this.textBoxLiveText = new DevExpress.XtraEditors.MemoEdit();
+            this.tabPage5 = new DevExpress.XtraTab.XtraTabPage();
+            this.checkBoxBibleAutoShowVerse = new DevExpress.XtraEditors.CheckEdit();
             this.labelBibleTextName = new System.Windows.Forms.Label();
-            this.listViewBibleVerses = new System.Windows.Forms.ListView();
-            this.columnHeaderVerseIndex = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.columnHeaderVerseText = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.listViewBibleVerses = new DevExpress.XtraGrid.GridControl();
             this.labelBibleSearchMsg = new System.Windows.Forms.Label();
-            this.checkBoxBibleShowVerseFromListDirectly = new System.Windows.Forms.CheckBox();
-            this.buttonAddToBibleVerseList = new System.Windows.Forms.Button();
-            this.buttonRemoveFromBibleVerseList = new System.Windows.Forms.Button();
-            this.label12 = new System.Windows.Forms.Label();
+            this.buttonAddToBibleVerseList = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonRemoveFromBibleVerseList = new DevExpress.XtraEditors.SimpleButton();
             this.searchTextBoxBible = new Presentador.Controls.SearchTextBox();
             this.listViewBibleVerseList = new Presentador.Controls.DragAndDropListView();
-            this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.buttonBibleTextShow = new System.Windows.Forms.Button();
+            this.buttonBibleTextShow = new DevExpress.XtraEditors.SimpleButton();
             this.labelBibleVerses = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.listBoxBibleChapter = new System.Windows.Forms.ListBox();
-            this.listBoxBibleBook = new System.Windows.Forms.ListBox();
-            this.comboBoxBible = new System.Windows.Forms.ComboBox();
-            this.tabPageWebVideo = new System.Windows.Forms.TabPage();
+            this.listBoxBibleChapter = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.listBoxBibleBook = new DevExpress.XtraEditors.ComboBoxEdit();
+            this.comboBoxBible = new DevExpress.XtraEditors.ImageComboBoxEdit();
+            this.tabPageWebVideo = new DevExpress.XtraTab.XtraTabPage();
             this.labelWebVideoService = new System.Windows.Forms.Label();
-            this.comboBoxWebVideoService = new System.Windows.Forms.ComboBox();
+            this.comboBoxWebVideoService = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelVideoId = new System.Windows.Forms.Label();
-            this.buttonStopWebVideo = new System.Windows.Forms.Button();
-            this.buttonPlayWebVideo = new System.Windows.Forms.Button();
-            this.textBoxWebVideoID = new System.Windows.Forms.TextBox();
+            this.buttonStopWebVideo = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonPlayWebVideo = new DevExpress.XtraEditors.SimpleButton();
+            this.textBoxWebVideoID = new DevExpress.XtraEditors.TextEdit();
             this.customGroupBox3 = new Presentador.Controls.CustomGroupBox();
             this.label13 = new System.Windows.Forms.Label();
-            this.tabControl2 = new System.Windows.Forms.TabControl();
-            this.tabPageImageBrowser = new System.Windows.Forms.TabPage();
+            this.tabControl2 = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPageImageBrowser = new DevExpress.XtraTab.XtraTabPage();
             this.searchTextBoxImages = new Presentador.Controls.SearchTextBox();
             this.treeViewImageDirectories = new System.Windows.Forms.TreeView();
             this.listViewDirectoryImages = new System.Windows.Forms.ListView();
             this.labelImgDirName = new System.Windows.Forms.Label();
-            this.buttonClearImageHistory = new System.Windows.Forms.Button();
-            this.tabPageImageHistory = new System.Windows.Forms.TabPage();
+            this.buttonClearImageHistory = new DevExpress.XtraEditors.SimpleButton();
+            this.tabPageImageHistory = new DevExpress.XtraTab.XtraTabPage();
             this.listViewImageHistory = new System.Windows.Forms.ListView();
             this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.tabPageImageFavorites = new System.Windows.Forms.TabPage();
+            this.tabPageImageFavorites = new DevExpress.XtraTab.XtraTabPage();
             this.listViewFavorites = new System.Windows.Forms.ListView();
-            this.tabPageSlideShow = new System.Windows.Forms.TabPage();
+            this.tabPageSlideShow = new DevExpress.XtraTab.XtraTabPage();
             this.radioButtonAutoDiaShow = new System.Windows.Forms.RadioButton();
             this.radioButtonManualDiashow = new System.Windows.Forms.RadioButton();
             this.listViewDias = new System.Windows.Forms.ListView();
             this.label1 = new System.Windows.Forms.Label();
             this.labelDiaDirectory = new System.Windows.Forms.Label();
-            this.textBoxDiaDuration = new System.Windows.Forms.TextBox();
-            this.buttonEnableAllDias = new System.Windows.Forms.Button();
-            this.buttonDiaShow = new System.Windows.Forms.Button();
-            this.buttonDisableAllDias = new System.Windows.Forms.Button();
+            this.textBoxDiaDuration = new DevExpress.XtraEditors.TextEdit();
+            this.buttonEnableAllDias = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonDiaShow = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonDisableAllDias = new DevExpress.XtraEditors.SimpleButton();
             this.listViewImageQueue = new System.Windows.Forms.ListView();
             this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.buttonResetImageQueue = new System.Windows.Forms.Button();
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.buttonResetImageQueue = new DevExpress.XtraEditors.SimpleButton();
             this.dateiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.liedSuchenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.liededitorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemMetadataEditor = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItemSongStatistics = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
             this.beendenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.präsentationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.präsentationausToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.blackoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.präsentationeinToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItemChromaKeying = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
             this.bildschirmeSuchenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ansichtToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.vordergrundToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -137,15 +128,12 @@ namespace Presentador
             this.toolStripSeparator15 = new System.Windows.Forms.ToolStripSeparator();
             this.importBibleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.einstellungenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.optionenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.datenverzeichnisÖffnenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.datenverzeichnisToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator10 = new System.Windows.Forms.ToolStripSeparator();
             this.liederToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.bilderToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.setlistenToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
             this.liederlisteNeuLadenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bilderlisteNeuLadenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.miniaturbilderPrüfenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -153,42 +141,31 @@ namespace Presentador
             this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
             this.fehlerMeldenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.webToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripMenuItemLogFile = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
             this.infoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.buttonOpenSetList = new System.Windows.Forms.Button();
+            this.tabControl1 = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPage3 = new DevExpress.XtraTab.XtraTabPage();
+            this.buttonOpenSetList = new DevExpress.XtraEditors.SimpleButton();
             this.listViewSetList = new Presentador.Controls.DragAndDropListView();
             this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.buttonSaveSetList = new System.Windows.Forms.Button();
-            this.buttonSetListAdd = new System.Windows.Forms.Button();
-            this.buttonSetListUp = new System.Windows.Forms.Button();
-            this.buttonSetListClear = new System.Windows.Forms.Button();
-            this.buttonSetListDown = new System.Windows.Forms.Button();
-            this.buttonSetListRem = new System.Windows.Forms.Button();
-            this.tabPage4 = new System.Windows.Forms.TabPage();
-            this.listViewSongHistory = new System.Windows.Forms.ListView();
-            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
+            this.buttonSaveSetList = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSetListAdd = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSetListUp = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSetListClear = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSetListDown = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSetListRem = new DevExpress.XtraEditors.SimpleButton();
+            this.tabPage4 = new DevExpress.XtraTab.XtraTabPage();
+            this.listViewSongHistory = new DevExpress.XtraEditors.ListBoxControl();
             this.timerElementHighlight = new System.Windows.Forms.Timer(this.components);
             this.toolStripButtonProjectionOff = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonBlackout = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonProjectionOn = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonDataFolder = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton4 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonDisplaySettings = new System.Windows.Forms.ToolStripButton();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripButtonChromaKeying = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButtonImportFile = new System.Windows.Forms.ToolStripSplitButton();
-            this.textToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.lieddateiToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripButtonToggleTranslationText = new System.Windows.Forms.ToolStripButton();
             this.toolStripButtonQA = new System.Windows.Forms.ToolStripDropDownButton();
             this.openSongEditorToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -201,17 +178,17 @@ namespace Presentador
             this.qAcommentsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.customGroupBox1 = new Presentador.Controls.CustomGroupBox();
             this.labelFadeTime = new System.Windows.Forms.Label();
-            this.pictureBoxbeamerPreview = new System.Windows.Forms.PictureBox();
+            this.pictureBoxbeamerPreview = new DevExpress.XtraEditors.PictureEdit();
             this.labelFadeTimeLayer1 = new System.Windows.Forms.Label();
-            this.buttonToggleLayerMode = new System.Windows.Forms.Button();
+            this.buttonToggleLayerMode = new DevExpress.XtraEditors.SimpleButton();
             this.label6 = new System.Windows.Forms.Label();
-            this.buttonToggleLayer2 = new System.Windows.Forms.Button();
-            this.buttonToggleLayer1 = new System.Windows.Forms.Button();
+            this.buttonToggleLayer2 = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonToggleLayer1 = new DevExpress.XtraEditors.SimpleButton();
             this.label14 = new System.Windows.Forms.Label();
             this.trackBarFadeTimeLayer1 = new System.Windows.Forms.TrackBar();
             this.trackBarFadeTime = new System.Windows.Forms.TrackBar();
             this.toolTipMyTooltip = new System.Windows.Forms.ToolTip(this.components);
-            buttonChooseDiaDir = new System.Windows.Forms.Button();
+            buttonChooseDiaDir = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainerLayerContent)).BeginInit();
             this.splitContainerLayerContent.Panel1.SuspendLayout();
             this.splitContainerLayerContent.Panel2.SuspendLayout();
@@ -229,13 +206,11 @@ namespace Presentador
             this.tabPageImageHistory.SuspendLayout();
             this.tabPageImageFavorites.SuspendLayout();
             this.tabPageSlideShow.SuspendLayout();
-            this.menuStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage4.SuspendLayout();
-            this.toolStrip1.SuspendLayout();
             this.customGroupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxbeamerPreview)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxbeamerPreview.Properties)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarFadeTimeLayer1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarFadeTime)).BeginInit();
             this.SuspendLayout();
@@ -244,7 +219,6 @@ namespace Presentador
             // 
             resources.ApplyResources(buttonChooseDiaDir, "buttonChooseDiaDir");
             buttonChooseDiaDir.Name = "buttonChooseDiaDir";
-            buttonChooseDiaDir.UseVisualStyleBackColor = true;
             buttonChooseDiaDir.Click += new System.EventHandler(this.button1_Click);
             // 
             // splitContainerLayerContent
@@ -273,13 +247,13 @@ namespace Presentador
             // tabControlTextLayer
             // 
             resources.ApplyResources(this.tabControlTextLayer, "tabControlTextLayer");
-            this.tabControlTextLayer.Controls.Add(this.tabPage1);
-            this.tabControlTextLayer.Controls.Add(this.tabPage2);
-            this.tabControlTextLayer.Controls.Add(this.tabPage5);
-            this.tabControlTextLayer.Controls.Add(this.tabPageWebVideo);
+            this.tabControlTextLayer.TabPages.Add(this.tabPage1);
+            this.tabControlTextLayer.TabPages.Add(this.tabPage2);
+            this.tabControlTextLayer.TabPages.Add(this.tabPage5);
+            this.tabControlTextLayer.TabPages.Add(this.tabPageWebVideo);
             this.tabControlTextLayer.Name = "tabControlTextLayer";
-            this.tabControlTextLayer.SelectedIndex = 0;
-            this.tabControlTextLayer.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
+            this.tabControlTextLayer.SelectedTabPageIndex = 0;
+            this.tabControlTextLayer.SelectedPageChanged += this.TextLayerPageChanged;
             // 
             // tabPage1
             // 
@@ -291,14 +265,11 @@ namespace Presentador
             this.tabPage1.Controls.Add(this.songDetailElement);
             resources.ApplyResources(this.tabPage1, "tabPage1");
             this.tabPage1.Name = "tabPage1";
-            this.tabPage1.UseVisualStyleBackColor = true;
-            this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
             // 
             // buttonSongViewModeSequence
             // 
             resources.ApplyResources(this.buttonSongViewModeSequence, "buttonSongViewModeSequence");
             this.buttonSongViewModeSequence.Name = "buttonSongViewModeSequence";
-            this.buttonSongViewModeSequence.UseVisualStyleBackColor = true;
             this.buttonSongViewModeSequence.Click += new System.EventHandler(this.buttonSongViewModeSequence_Click);
             // 
             // buttonSongViewModeStructure
@@ -306,7 +277,6 @@ namespace Presentador
             resources.ApplyResources(this.buttonSongViewModeStructure, "buttonSongViewModeStructure");
             this.buttonSongViewModeStructure.ForeColor = System.Drawing.SystemColors.ControlText;
             this.buttonSongViewModeStructure.Name = "buttonSongViewModeStructure";
-            this.buttonSongViewModeStructure.UseVisualStyleBackColor = true;
             this.buttonSongViewModeStructure.Click += new System.EventHandler(this.buttonToggleSongViewMode_Click);
             // 
             // songSearchTextBox
@@ -342,16 +312,7 @@ namespace Presentador
             // listViewSongs
             // 
             resources.ApplyResources(this.listViewSongs, "listViewSongs");
-            this.listViewSongs.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader2});
-            this.listViewSongs.FullRowSelect = true;
-            this.listViewSongs.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
-            this.listViewSongs.HideSelection = false;
-            this.listViewSongs.MultiSelect = false;
             this.listViewSongs.Name = "listViewSongs";
-            this.listViewSongs.UseCompatibleStateImageBehavior = false;
-            this.listViewSongs.View = System.Windows.Forms.View.Details;
-            this.listViewSongs.MouseClick += new System.Windows.Forms.MouseEventHandler(this.listViewSongs_MouseClick);
             // 
             // label3
             // 
@@ -361,7 +322,6 @@ namespace Presentador
             // songDetailElement
             // 
             resources.ApplyResources(this.songDetailElement, "songDetailElement");
-            this.songDetailElement.AvailableSongCaption = null;
             this.songDetailElement.BackColor = System.Drawing.Color.White;
             this.songDetailElement.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.songDetailElement.ForeColor = System.Drawing.SystemColors.WindowText;
@@ -382,13 +342,11 @@ namespace Presentador
             this.tabPage2.Controls.Add(this.textBoxLiveText);
             resources.ApplyResources(this.tabPage2, "tabPage2");
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // buttonShowLiveText
             // 
             resources.ApplyResources(this.buttonShowLiveText, "buttonShowLiveText");
             this.buttonShowLiveText.Name = "buttonShowLiveText";
-            this.buttonShowLiveText.UseVisualStyleBackColor = true;
             this.buttonShowLiveText.Click += new System.EventHandler(this.buttonShowLiveText_Click);
             // 
             // textBoxLiveText
@@ -402,10 +360,8 @@ namespace Presentador
             this.tabPage5.Controls.Add(this.labelBibleTextName);
             this.tabPage5.Controls.Add(this.listViewBibleVerses);
             this.tabPage5.Controls.Add(this.labelBibleSearchMsg);
-            this.tabPage5.Controls.Add(this.checkBoxBibleShowVerseFromListDirectly);
             this.tabPage5.Controls.Add(this.buttonAddToBibleVerseList);
             this.tabPage5.Controls.Add(this.buttonRemoveFromBibleVerseList);
-            this.tabPage5.Controls.Add(this.label12);
             this.tabPage5.Controls.Add(this.searchTextBoxBible);
             this.tabPage5.Controls.Add(this.listViewBibleVerseList);
             this.tabPage5.Controls.Add(this.buttonBibleTextShow);
@@ -418,13 +374,11 @@ namespace Presentador
             this.tabPage5.Controls.Add(this.comboBoxBible);
             resources.ApplyResources(this.tabPage5, "tabPage5");
             this.tabPage5.Name = "tabPage5";
-            this.tabPage5.UseVisualStyleBackColor = true;
             // 
             // checkBoxBibleAutoShowVerse
             // 
             resources.ApplyResources(this.checkBoxBibleAutoShowVerse, "checkBoxBibleAutoShowVerse");
             this.checkBoxBibleAutoShowVerse.Name = "checkBoxBibleAutoShowVerse";
-            this.checkBoxBibleAutoShowVerse.UseVisualStyleBackColor = true;
             // 
             // labelBibleTextName
             // 
@@ -434,55 +388,24 @@ namespace Presentador
             // listViewBibleVerses
             // 
             resources.ApplyResources(this.listViewBibleVerses, "listViewBibleVerses");
-            this.listViewBibleVerses.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeaderVerseIndex,
-            this.columnHeaderVerseText});
-            this.listViewBibleVerses.FullRowSelect = true;
-            this.listViewBibleVerses.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.listViewBibleVerses.HideSelection = false;
             this.listViewBibleVerses.Name = "listViewBibleVerses";
-            this.listViewBibleVerses.UseCompatibleStateImageBehavior = false;
-            this.listViewBibleVerses.View = System.Windows.Forms.View.Details;
-            this.listViewBibleVerses.SelectedIndexChanged += new System.EventHandler(this.listViewBibleVerses_SelectedIndexChanged);
-            this.listViewBibleVerses.Resize += new System.EventHandler(this.listViewBibleVerses_Resize);
-            // 
-            // columnHeaderVerseIndex
-            // 
-            resources.ApplyResources(this.columnHeaderVerseIndex, "columnHeaderVerseIndex");
-            // 
-            // columnHeaderVerseText
-            // 
-            resources.ApplyResources(this.columnHeaderVerseText, "columnHeaderVerseText");
             // 
             // labelBibleSearchMsg
             // 
             resources.ApplyResources(this.labelBibleSearchMsg, "labelBibleSearchMsg");
             this.labelBibleSearchMsg.Name = "labelBibleSearchMsg";
             // 
-            // checkBoxBibleShowVerseFromListDirectly
-            // 
-            resources.ApplyResources(this.checkBoxBibleShowVerseFromListDirectly, "checkBoxBibleShowVerseFromListDirectly");
-            this.checkBoxBibleShowVerseFromListDirectly.Name = "checkBoxBibleShowVerseFromListDirectly";
-            this.checkBoxBibleShowVerseFromListDirectly.UseVisualStyleBackColor = true;
-            // 
             // buttonAddToBibleVerseList
             // 
             resources.ApplyResources(this.buttonAddToBibleVerseList, "buttonAddToBibleVerseList");
             this.buttonAddToBibleVerseList.Name = "buttonAddToBibleVerseList";
-            this.buttonAddToBibleVerseList.UseVisualStyleBackColor = true;
             this.buttonAddToBibleVerseList.Click += new System.EventHandler(this.buttonAddToBibleVerseList_Click);
             // 
             // buttonRemoveFromBibleVerseList
             // 
             resources.ApplyResources(this.buttonRemoveFromBibleVerseList, "buttonRemoveFromBibleVerseList");
             this.buttonRemoveFromBibleVerseList.Name = "buttonRemoveFromBibleVerseList";
-            this.buttonRemoveFromBibleVerseList.UseVisualStyleBackColor = true;
             this.buttonRemoveFromBibleVerseList.Click += new System.EventHandler(this.buttonRemoveFromBibleVerseList_Click);
-            // 
-            // label12
-            // 
-            resources.ApplyResources(this.label12, "label12");
-            this.label12.Name = "label12";
             // 
             // searchTextBoxBible
             // 
@@ -496,22 +419,12 @@ namespace Presentador
             this.listViewBibleVerseList.AllowDrop = true;
             this.listViewBibleVerseList.AllowRowReorder = true;
             resources.ApplyResources(this.listViewBibleVerseList, "listViewBibleVerseList");
-            this.listViewBibleVerseList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader3});
-            this.listViewBibleVerseList.FullRowSelect = true;
-            this.listViewBibleVerseList.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
-            this.listViewBibleVerseList.HideSelection = false;
-            this.listViewBibleVerseList.MultiSelect = false;
             this.listViewBibleVerseList.Name = "listViewBibleVerseList";
-            this.listViewBibleVerseList.UseCompatibleStateImageBehavior = false;
-            this.listViewBibleVerseList.View = System.Windows.Forms.View.Details;
-            this.listViewBibleVerseList.SelectedIndexChanged += new System.EventHandler(this.listViewBibleVerseList_SelectedIndexChanged);
             // 
             // buttonBibleTextShow
             // 
             resources.ApplyResources(this.buttonBibleTextShow, "buttonBibleTextShow");
             this.buttonBibleTextShow.Name = "buttonBibleTextShow";
-            this.buttonBibleTextShow.UseVisualStyleBackColor = true;
             this.buttonBibleTextShow.Click += new System.EventHandler(this.buttonBibleTextShow_Click);
             // 
             // labelBibleVerses
@@ -537,24 +450,20 @@ namespace Presentador
             // listBoxBibleChapter
             // 
             resources.ApplyResources(this.listBoxBibleChapter, "listBoxBibleChapter");
-            this.listBoxBibleChapter.FormattingEnabled = true;
             this.listBoxBibleChapter.Name = "listBoxBibleChapter";
             this.listBoxBibleChapter.SelectedIndexChanged += new System.EventHandler(this.listBoxBibleChapter_SelectedIndexChanged);
             // 
             // listBoxBibleBook
             // 
             resources.ApplyResources(this.listBoxBibleBook, "listBoxBibleBook");
-            this.listBoxBibleBook.FormattingEnabled = true;
             this.listBoxBibleBook.Name = "listBoxBibleBook";
             this.listBoxBibleBook.SelectedIndexChanged += new System.EventHandler(this.listBoxBibleBook_SelectedIndexChanged);
             // 
             // comboBoxBible
             // 
-            this.comboBoxBible.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxBible.FormattingEnabled = true;
             resources.ApplyResources(this.comboBoxBible, "comboBoxBible");
             this.comboBoxBible.Name = "comboBoxBible";
-            this.comboBoxBible.SelectedIndexChanged += new System.EventHandler(this.comboBoxBible_SelectedIndexChanged);
+            this.comboBoxBible.EditValueChanged += new System.EventHandler(this.comboBoxBible_SelectedIndexChanged);
             // 
             // tabPageWebVideo
             // 
@@ -566,7 +475,6 @@ namespace Presentador
             this.tabPageWebVideo.Controls.Add(this.textBoxWebVideoID);
             resources.ApplyResources(this.tabPageWebVideo, "tabPageWebVideo");
             this.tabPageWebVideo.Name = "tabPageWebVideo";
-            this.tabPageWebVideo.UseVisualStyleBackColor = true;
             // 
             // labelWebVideoService
             // 
@@ -575,9 +483,8 @@ namespace Presentador
             // 
             // comboBoxWebVideoService
             // 
-            this.comboBoxWebVideoService.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.comboBoxWebVideoService.FormattingEnabled = true;
-            this.comboBoxWebVideoService.Items.AddRange(new object[] {
+            this.comboBoxWebVideoService.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
+            this.comboBoxWebVideoService.Properties.Items.AddRange(new object[] {
             resources.GetString("comboBoxWebVideoService.Items"),
             resources.GetString("comboBoxWebVideoService.Items1")});
             resources.ApplyResources(this.comboBoxWebVideoService, "comboBoxWebVideoService");
@@ -593,15 +500,13 @@ namespace Presentador
             // 
             resources.ApplyResources(this.buttonStopWebVideo, "buttonStopWebVideo");
             this.buttonStopWebVideo.Name = "buttonStopWebVideo";
-            this.buttonStopWebVideo.UseVisualStyleBackColor = true;
             this.buttonStopWebVideo.Click += new System.EventHandler(this.buttonStopWebVideo_Click);
             // 
             // buttonPlayWebVideo
             // 
             resources.ApplyResources(this.buttonPlayWebVideo, "buttonPlayWebVideo");
-            this.buttonPlayWebVideo.Image = global::Presentador.Properties.Resources.leinwand16;
+            this.buttonPlayWebVideo.ImageOptions.Image = global::Presentador.Properties.Resources.leinwand16;
             this.buttonPlayWebVideo.Name = "buttonPlayWebVideo";
-            this.buttonPlayWebVideo.UseVisualStyleBackColor = true;
             this.buttonPlayWebVideo.Click += new System.EventHandler(this.buttonPlayWebVideo_Click);
             // 
             // textBoxWebVideoID
@@ -629,12 +534,12 @@ namespace Presentador
             // tabControl2
             // 
             resources.ApplyResources(this.tabControl2, "tabControl2");
-            this.tabControl2.Controls.Add(this.tabPageImageBrowser);
-            this.tabControl2.Controls.Add(this.tabPageImageHistory);
-            this.tabControl2.Controls.Add(this.tabPageImageFavorites);
-            this.tabControl2.Controls.Add(this.tabPageSlideShow);
+            this.tabControl2.TabPages.Add(this.tabPageImageBrowser);
+            this.tabControl2.TabPages.Add(this.tabPageImageHistory);
+            this.tabControl2.TabPages.Add(this.tabPageImageFavorites);
+            this.tabControl2.TabPages.Add(this.tabPageSlideShow);
             this.tabControl2.Name = "tabControl2";
-            this.tabControl2.SelectedIndex = 0;
+            this.tabControl2.SelectedTabPageIndex = 0;
             // 
             // tabPageImageBrowser
             // 
@@ -645,7 +550,6 @@ namespace Presentador
             this.tabPageImageBrowser.Controls.Add(this.buttonClearImageHistory);
             resources.ApplyResources(this.tabPageImageBrowser, "tabPageImageBrowser");
             this.tabPageImageBrowser.Name = "tabPageImageBrowser";
-            this.tabPageImageBrowser.UseVisualStyleBackColor = true;
             // 
             // searchTextBoxImages
             // 
@@ -682,12 +586,10 @@ namespace Presentador
             // 
             resources.ApplyResources(this.buttonClearImageHistory, "buttonClearImageHistory");
             this.buttonClearImageHistory.Name = "buttonClearImageHistory";
-            this.buttonClearImageHistory.UseVisualStyleBackColor = true;
             this.buttonClearImageHistory.Click += new System.EventHandler(this.buttonClearImageHistory_Click);
             // 
             // tabPageImageHistory
             // 
-            this.tabPageImageHistory.BackColor = System.Drawing.Color.White;
             this.tabPageImageHistory.Controls.Add(this.listViewImageHistory);
             resources.ApplyResources(this.tabPageImageHistory, "tabPageImageHistory");
             this.tabPageImageHistory.Name = "tabPageImageHistory";
@@ -715,7 +617,6 @@ namespace Presentador
             this.tabPageImageFavorites.Controls.Add(this.listViewFavorites);
             resources.ApplyResources(this.tabPageImageFavorites, "tabPageImageFavorites");
             this.tabPageImageFavorites.Name = "tabPageImageFavorites";
-            this.tabPageImageFavorites.UseVisualStyleBackColor = true;
             // 
             // listViewFavorites
             // 
@@ -742,7 +643,6 @@ namespace Presentador
             this.tabPageSlideShow.Controls.Add(this.buttonDisableAllDias);
             resources.ApplyResources(this.tabPageSlideShow, "tabPageSlideShow");
             this.tabPageSlideShow.Name = "tabPageSlideShow";
-            this.tabPageSlideShow.UseVisualStyleBackColor = true;
             // 
             // radioButtonAutoDiaShow
             // 
@@ -788,21 +688,18 @@ namespace Presentador
             // 
             resources.ApplyResources(this.buttonEnableAllDias, "buttonEnableAllDias");
             this.buttonEnableAllDias.Name = "buttonEnableAllDias";
-            this.buttonEnableAllDias.UseVisualStyleBackColor = true;
             this.buttonEnableAllDias.Click += new System.EventHandler(this.buttonEnableAllDias_Click);
             // 
             // buttonDiaShow
             // 
             resources.ApplyResources(this.buttonDiaShow, "buttonDiaShow");
             this.buttonDiaShow.Name = "buttonDiaShow";
-            this.buttonDiaShow.UseVisualStyleBackColor = true;
             this.buttonDiaShow.Click += new System.EventHandler(this.button2_Click);
             // 
             // buttonDisableAllDias
             // 
             resources.ApplyResources(this.buttonDisableAllDias, "buttonDisableAllDias");
             this.buttonDisableAllDias.Name = "buttonDisableAllDias";
-            this.buttonDisableAllDias.UseVisualStyleBackColor = true;
             this.buttonDisableAllDias.Click += new System.EventHandler(this.buttonDisableAllDias_Click);
             // 
             // listViewImageQueue
@@ -825,33 +722,24 @@ namespace Presentador
             // buttonResetImageQueue
             // 
             resources.ApplyResources(this.buttonResetImageQueue, "buttonResetImageQueue");
-            this.buttonResetImageQueue.Image = global::Presentador.Properties.Resources.Trash_16x16;
+            this.buttonResetImageQueue.ImageOptions.Image = global::Presentador.Properties.Resources.Trash_16x16;
             this.buttonResetImageQueue.Name = "buttonResetImageQueue";
-            this.buttonResetImageQueue.UseVisualStyleBackColor = true;
             this.buttonResetImageQueue.Click += new System.EventHandler(this.button1_Click_1);
             // 
-            // menuStrip1
-            // 
-            this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.dateiToolStripMenuItem,
-            this.präsentationToolStripMenuItem,
-            this.ansichtToolStripMenuItem,
-            this.importToolStripMenuItem,
-            this.einstellungenToolStripMenuItem,
-            this.toolStripMenuItem1});
-            resources.ApplyResources(this.menuStrip1, "menuStrip1");
-            this.menuStrip1.Name = "menuStrip1";
+            this.components.Add(this.dateiToolStripMenuItem);
+            this.components.Add(this.präsentationToolStripMenuItem);
+            this.components.Add(this.ansichtToolStripMenuItem);
+            this.components.Add(this.importToolStripMenuItem);
+            this.components.Add(this.importSongTextToolStripMenuItem);
+            this.components.Add(this.einstellungenToolStripMenuItem);
+            this.components.Add(this.toolStripMenuItem1);
             // 
             // dateiToolStripMenuItem
             // 
             this.dateiToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.liedSuchenToolStripMenuItem,
-            this.liededitorToolStripMenuItem,
-            this.toolStripMenuItem3,
             this.toolStripMenuItemMetadataEditor,
             this.toolStripMenuItemSongStatistics,
-            this.toolStripSeparator5,
             this.beendenToolStripMenuItem});
             this.dateiToolStripMenuItem.Name = "dateiToolStripMenuItem";
             resources.ApplyResources(this.dateiToolStripMenuItem, "dateiToolStripMenuItem");
@@ -861,18 +749,6 @@ namespace Presentador
             this.liedSuchenToolStripMenuItem.Name = "liedSuchenToolStripMenuItem";
             resources.ApplyResources(this.liedSuchenToolStripMenuItem, "liedSuchenToolStripMenuItem");
             this.liedSuchenToolStripMenuItem.Click += new System.EventHandler(this.liedSuchenToolStripMenuItem_Click);
-            // 
-            // liededitorToolStripMenuItem
-            // 
-            this.liededitorToolStripMenuItem.Name = "liededitorToolStripMenuItem";
-            resources.ApplyResources(this.liededitorToolStripMenuItem, "liededitorToolStripMenuItem");
-            this.liededitorToolStripMenuItem.Click += new System.EventHandler(this.toolStripButton5_Click);
-            // 
-            // toolStripMenuItem3
-            // 
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            resources.ApplyResources(this.toolStripMenuItem3, "toolStripMenuItem3");
-            this.toolStripMenuItem3.Click += new System.EventHandler(this.toolStripMenuItem3_Click);
             // 
             // toolStripMenuItemMetadataEditor
             // 
@@ -886,11 +762,6 @@ namespace Presentador
             resources.ApplyResources(this.toolStripMenuItemSongStatistics, "toolStripMenuItemSongStatistics");
             this.toolStripMenuItemSongStatistics.Click += new System.EventHandler(this.toolStripMenuItemSongStatistics_Click);
             // 
-            // toolStripSeparator5
-            // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            resources.ApplyResources(this.toolStripSeparator5, "toolStripSeparator5");
-            // 
             // beendenToolStripMenuItem
             // 
             this.beendenToolStripMenuItem.Name = "beendenToolStripMenuItem";
@@ -900,49 +771,9 @@ namespace Presentador
             // präsentationToolStripMenuItem
             // 
             this.präsentationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.präsentationausToolStripMenuItem,
-            this.blackoutToolStripMenuItem,
-            this.präsentationeinToolStripMenuItem,
-            this.toolStripSeparator16,
-            this.toolStripMenuItemChromaKeying,
-            this.toolStripSeparator11,
             this.bildschirmeSuchenToolStripMenuItem});
             this.präsentationToolStripMenuItem.Name = "präsentationToolStripMenuItem";
             resources.ApplyResources(this.präsentationToolStripMenuItem, "präsentationToolStripMenuItem");
-            // 
-            // präsentationausToolStripMenuItem
-            // 
-            this.präsentationausToolStripMenuItem.Name = "präsentationausToolStripMenuItem";
-            resources.ApplyResources(this.präsentationausToolStripMenuItem, "präsentationausToolStripMenuItem");
-            this.präsentationausToolStripMenuItem.Click += new System.EventHandler(this.ToggleProjection);
-            // 
-            // blackoutToolStripMenuItem
-            // 
-            this.blackoutToolStripMenuItem.Name = "blackoutToolStripMenuItem";
-            resources.ApplyResources(this.blackoutToolStripMenuItem, "blackoutToolStripMenuItem");
-            this.blackoutToolStripMenuItem.Click += new System.EventHandler(this.ToggleProjection);
-            // 
-            // präsentationeinToolStripMenuItem
-            // 
-            this.präsentationeinToolStripMenuItem.Name = "präsentationeinToolStripMenuItem";
-            resources.ApplyResources(this.präsentationeinToolStripMenuItem, "präsentationeinToolStripMenuItem");
-            this.präsentationeinToolStripMenuItem.Click += new System.EventHandler(this.ToggleProjection);
-            // 
-            // toolStripSeparator16
-            // 
-            this.toolStripSeparator16.Name = "toolStripSeparator16";
-            resources.ApplyResources(this.toolStripSeparator16, "toolStripSeparator16");
-            // 
-            // toolStripMenuItemChromaKeying
-            // 
-            this.toolStripMenuItemChromaKeying.Name = "toolStripMenuItemChromaKeying";
-            resources.ApplyResources(this.toolStripMenuItemChromaKeying, "toolStripMenuItemChromaKeying");
-            this.toolStripMenuItemChromaKeying.Click += new System.EventHandler(this.toolStripMenuItemChromaKeying_Click);
-            // 
-            // toolStripSeparator11
-            // 
-            this.toolStripSeparator11.Name = "toolStripSeparator11";
-            resources.ApplyResources(this.toolStripSeparator11, "toolStripSeparator11");
             // 
             // bildschirmeSuchenToolStripMenuItem
             // 
@@ -978,7 +809,6 @@ namespace Presentador
             // 
             this.importToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.importSongFileToolStripMenuItem,
-            this.importSongTextToolStripMenuItem,
             this.toolStripSeparator14,
             this.importPraiseBoxDatabaseToolStripMenuItem,
             this.importWorshipSystemDatabaseToolStripMenuItem,
@@ -1043,26 +873,12 @@ namespace Presentador
             // einstellungenToolStripMenuItem
             // 
             this.einstellungenToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.optionenToolStripMenuItem,
-            this.toolStripSeparator2,
             this.datenverzeichnisÖffnenToolStripMenuItem,
-            this.toolStripSeparator9,
             this.liederlisteNeuLadenToolStripMenuItem,
             this.bilderlisteNeuLadenToolStripMenuItem,
             this.miniaturbilderPrüfenToolStripMenuItem});
             this.einstellungenToolStripMenuItem.Name = "einstellungenToolStripMenuItem";
             resources.ApplyResources(this.einstellungenToolStripMenuItem, "einstellungenToolStripMenuItem");
-            // 
-            // optionenToolStripMenuItem
-            // 
-            this.optionenToolStripMenuItem.Name = "optionenToolStripMenuItem";
-            resources.ApplyResources(this.optionenToolStripMenuItem, "optionenToolStripMenuItem");
-            this.optionenToolStripMenuItem.Click += new System.EventHandler(this.optionenToolStripMenuItem_Click);
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            resources.ApplyResources(this.toolStripSeparator2, "toolStripSeparator2");
             // 
             // datenverzeichnisÖffnenToolStripMenuItem
             // 
@@ -1105,11 +921,6 @@ namespace Presentador
             resources.ApplyResources(this.setlistenToolStripMenuItem1, "setlistenToolStripMenuItem1");
             this.setlistenToolStripMenuItem1.Click += new System.EventHandler(this.setlistenToolStripMenuItem_Click);
             // 
-            // toolStripSeparator9
-            // 
-            this.toolStripSeparator9.Name = "toolStripSeparator9";
-            resources.ApplyResources(this.toolStripSeparator9, "toolStripSeparator9");
-            // 
             // liederlisteNeuLadenToolStripMenuItem
             // 
             this.liederlisteNeuLadenToolStripMenuItem.Name = "liederlisteNeuLadenToolStripMenuItem";
@@ -1134,9 +945,7 @@ namespace Presentador
             this.toolStripMenuItem2,
             this.fehlerMeldenToolStripMenuItem,
             this.webToolStripMenuItem,
-            this.toolStripSeparator7,
             this.toolStripMenuItemLogFile,
-            this.toolStripSeparator3,
             this.infoToolStripMenuItem});
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
             resources.ApplyResources(this.toolStripMenuItem1, "toolStripMenuItem1");
@@ -1159,21 +968,11 @@ namespace Presentador
             resources.ApplyResources(this.webToolStripMenuItem, "webToolStripMenuItem");
             this.webToolStripMenuItem.Click += new System.EventHandler(this.webToolStripMenuItem_Click);
             // 
-            // toolStripSeparator7
-            // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            resources.ApplyResources(this.toolStripSeparator7, "toolStripSeparator7");
-            // 
             // toolStripMenuItemLogFile
             // 
             this.toolStripMenuItemLogFile.Name = "toolStripMenuItemLogFile";
             resources.ApplyResources(this.toolStripMenuItemLogFile, "toolStripMenuItemLogFile");
             this.toolStripMenuItemLogFile.Click += new System.EventHandler(this.toolStripMenuItemLogFile_Click);
-            // 
-            // toolStripSeparator3
-            // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            resources.ApplyResources(this.toolStripSeparator3, "toolStripSeparator3");
             // 
             // infoToolStripMenuItem
             // 
@@ -1184,14 +983,13 @@ namespace Presentador
             // tabControl1
             // 
             resources.ApplyResources(this.tabControl1, "tabControl1");
-            this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Controls.Add(this.tabPage4);
+            this.tabControl1.TabPages.Add(this.tabPage3);
+            this.tabControl1.TabPages.Add(this.tabPage4);
             this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.SelectedTabPageIndex = 0;
             // 
             // tabPage3
             // 
-            this.tabPage3.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.tabPage3.Controls.Add(this.buttonOpenSetList);
             this.tabPage3.Controls.Add(this.listViewSetList);
             this.tabPage3.Controls.Add(this.buttonSaveSetList);
@@ -1206,10 +1004,9 @@ namespace Presentador
             // buttonOpenSetList
             // 
             resources.ApplyResources(this.buttonOpenSetList, "buttonOpenSetList");
-            this.buttonOpenSetList.Image = global::Presentador.Properties.Resources.Open_16x16;
+            this.buttonOpenSetList.ImageOptions.Image = global::Presentador.Properties.Resources.Open_16x16;
             this.buttonOpenSetList.Name = "buttonOpenSetList";
             this.toolTipMyTooltip.SetToolTip(this.buttonOpenSetList, resources.GetString("buttonOpenSetList.ToolTip"));
-            this.buttonOpenSetList.UseVisualStyleBackColor = true;
             this.buttonOpenSetList.Click += new System.EventHandler(this.buttonOpenSetList_Click);
             // 
             // listViewSetList
@@ -1231,60 +1028,53 @@ namespace Presentador
             // buttonSaveSetList
             // 
             resources.ApplyResources(this.buttonSaveSetList, "buttonSaveSetList");
-            this.buttonSaveSetList.Image = global::Presentador.Properties.Resources.Save_16x16;
+            this.buttonSaveSetList.ImageOptions.Image = global::Presentador.Properties.Resources.Save_16x16;
             this.buttonSaveSetList.Name = "buttonSaveSetList";
             this.toolTipMyTooltip.SetToolTip(this.buttonSaveSetList, resources.GetString("buttonSaveSetList.ToolTip"));
-            this.buttonSaveSetList.UseVisualStyleBackColor = true;
             this.buttonSaveSetList.Click += new System.EventHandler(this.buttonSaveSetList_Click);
             // 
             // buttonSetListAdd
             // 
             resources.ApplyResources(this.buttonSetListAdd, "buttonSetListAdd");
-            this.buttonSetListAdd.Image = global::Presentador.Properties.Resources.Add_16x16;
+            this.buttonSetListAdd.ImageOptions.Image = global::Presentador.Properties.Resources.Add_16x16;
             this.buttonSetListAdd.Name = "buttonSetListAdd";
             this.toolTipMyTooltip.SetToolTip(this.buttonSetListAdd, resources.GetString("buttonSetListAdd.ToolTip"));
-            this.buttonSetListAdd.UseVisualStyleBackColor = true;
             this.buttonSetListAdd.Click += new System.EventHandler(this.buttonSetListAdd_Click);
             // 
             // buttonSetListUp
             // 
             resources.ApplyResources(this.buttonSetListUp, "buttonSetListUp");
-            this.buttonSetListUp.Image = global::Presentador.Properties.Resources.Previous_16x16;
+            this.buttonSetListUp.ImageOptions.Image = global::Presentador.Properties.Resources.Previous_16x16;
             this.buttonSetListUp.Name = "buttonSetListUp";
             this.toolTipMyTooltip.SetToolTip(this.buttonSetListUp, resources.GetString("buttonSetListUp.ToolTip"));
-            this.buttonSetListUp.UseVisualStyleBackColor = true;
             this.buttonSetListUp.Click += new System.EventHandler(this.buttonSetListUp_Click);
             // 
             // buttonSetListClear
             // 
             resources.ApplyResources(this.buttonSetListClear, "buttonSetListClear");
-            this.buttonSetListClear.Image = global::Presentador.Properties.Resources.Trash_16x16;
+            this.buttonSetListClear.ImageOptions.Image = global::Presentador.Properties.Resources.Trash_16x16;
             this.buttonSetListClear.Name = "buttonSetListClear";
             this.toolTipMyTooltip.SetToolTip(this.buttonSetListClear, resources.GetString("buttonSetListClear.ToolTip"));
-            this.buttonSetListClear.UseVisualStyleBackColor = true;
             this.buttonSetListClear.Click += new System.EventHandler(this.buttonSetListClear_Click);
             // 
             // buttonSetListDown
             // 
             resources.ApplyResources(this.buttonSetListDown, "buttonSetListDown");
-            this.buttonSetListDown.Image = global::Presentador.Properties.Resources.Next_16x16;
+            this.buttonSetListDown.ImageOptions.Image = global::Presentador.Properties.Resources.Next_16x16;
             this.buttonSetListDown.Name = "buttonSetListDown";
             this.toolTipMyTooltip.SetToolTip(this.buttonSetListDown, resources.GetString("buttonSetListDown.ToolTip"));
-            this.buttonSetListDown.UseVisualStyleBackColor = true;
             this.buttonSetListDown.Click += new System.EventHandler(this.buttonSetListDown_Click);
             // 
             // buttonSetListRem
             // 
             resources.ApplyResources(this.buttonSetListRem, "buttonSetListRem");
-            this.buttonSetListRem.Image = global::Presentador.Properties.Resources.Remove_16x16;
+            this.buttonSetListRem.ImageOptions.Image = global::Presentador.Properties.Resources.Remove_16x16;
             this.buttonSetListRem.Name = "buttonSetListRem";
             this.toolTipMyTooltip.SetToolTip(this.buttonSetListRem, resources.GetString("buttonSetListRem.ToolTip"));
-            this.buttonSetListRem.UseVisualStyleBackColor = true;
             this.buttonSetListRem.Click += new System.EventHandler(this.buttonSetListRem_Click);
             // 
             // tabPage4
             // 
-            this.tabPage4.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.tabPage4.Controls.Add(this.listViewSongHistory);
             resources.ApplyResources(this.tabPage4, "tabPage4");
             this.tabPage4.Name = "tabPage4";
@@ -1293,16 +1083,7 @@ namespace Presentador
             // 
             this.listViewSongHistory.AllowDrop = true;
             resources.ApplyResources(this.listViewSongHistory, "listViewSongHistory");
-            this.listViewSongHistory.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader1});
-            this.listViewSongHistory.FullRowSelect = true;
-            this.listViewSongHistory.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
-            this.listViewSongHistory.HideSelection = false;
-            this.listViewSongHistory.MultiSelect = false;
             this.listViewSongHistory.Name = "listViewSongHistory";
-            this.listViewSongHistory.UseCompatibleStateImageBehavior = false;
-            this.listViewSongHistory.View = System.Windows.Forms.View.Details;
-            this.listViewSongHistory.SelectedIndexChanged += new System.EventHandler(this.listViewSongHistory_SelectedIndexChanged);
             // 
             // timerElementHighlight
             // 
@@ -1331,11 +1112,6 @@ namespace Presentador
             resources.ApplyResources(this.toolStripButtonProjectionOn, "toolStripButtonProjectionOn");
             this.toolStripButtonProjectionOn.Name = "toolStripButtonProjectionOn";
             this.toolStripButtonProjectionOn.Click += new System.EventHandler(this.ToggleProjection);
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            resources.ApplyResources(this.toolStripSeparator1, "toolStripSeparator1");
             // 
             // toolStripButton5
             // 
@@ -1376,33 +1152,17 @@ namespace Presentador
             this.toolStripButtonDisplaySettings.Name = "toolStripButtonDisplaySettings";
             this.toolStripButtonDisplaySettings.Click += new System.EventHandler(this.toolStripButtonDisplaySettings_Click);
             // 
-            // toolStrip1
-            // 
-            this.toolStrip1.ImageScalingSize = new System.Drawing.Size(36, 36);
-            this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButtonProjectionOff,
-            this.toolStripButtonBlackout,
-            this.toolStripButtonProjectionOn,
-            this.toolStripSeparator17,
-            this.toolStripButtonChromaKeying,
-            this.toolStripSeparator1,
-            this.toolStripButton5,
-            this.toolStripButton1,
-            this.toolStripButtonImportFile,
-            this.toolStripSeparator4,
-            this.toolStripButton4,
-            this.toolStripButtonDisplaySettings,
-            this.toolStripButtonDataFolder,
-            this.toolStripSeparator8,
-            this.toolStripButtonToggleTranslationText,
-            this.toolStripButtonQA});
-            resources.ApplyResources(this.toolStrip1, "toolStrip1");
-            this.toolStrip1.Name = "toolStrip1";
-            // 
-            // toolStripSeparator17
-            // 
-            this.toolStripSeparator17.Name = "toolStripSeparator17";
-            resources.ApplyResources(this.toolStripSeparator17, "toolStripSeparator17");
+            this.components.Add(this.toolStripButtonProjectionOff);
+            this.components.Add(this.toolStripButtonBlackout);
+            this.components.Add(this.toolStripButtonProjectionOn);
+            this.components.Add(this.toolStripButtonChromaKeying);
+            this.components.Add(this.toolStripButton5);
+            this.components.Add(this.toolStripButton1);
+            this.components.Add(this.toolStripButton4);
+            this.components.Add(this.toolStripButtonDisplaySettings);
+            this.components.Add(this.toolStripButtonDataFolder);
+            this.components.Add(this.toolStripButtonToggleTranslationText);
+            this.components.Add(this.toolStripButtonQA);
             // 
             // toolStripButtonChromaKeying
             // 
@@ -1410,40 +1170,7 @@ namespace Presentador
             this.toolStripButtonChromaKeying.Image = global::Presentador.Properties.Resources.BO_Security_Permission_Action_32x32;
             resources.ApplyResources(this.toolStripButtonChromaKeying, "toolStripButtonChromaKeying");
             this.toolStripButtonChromaKeying.Name = "toolStripButtonChromaKeying";
-            this.toolStripButtonChromaKeying.Click += new System.EventHandler(this.toolStripMenuItemChromaKeying_Click);
-            // 
-            // toolStripButtonImportFile
-            // 
-            this.toolStripButtonImportFile.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButtonImportFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.textToolStripMenuItem,
-            this.lieddateiToolStripMenuItem});
-            this.toolStripButtonImportFile.Image = global::Presentador.Properties.Resources.file_upload;
-            resources.ApplyResources(this.toolStripButtonImportFile, "toolStripButtonImportFile");
-            this.toolStripButtonImportFile.Name = "toolStripButtonImportFile";
-            this.toolStripButtonImportFile.ButtonClick += new System.EventHandler(this.toolStripButtonImportFile_ButtonClick);
-            // 
-            // textToolStripMenuItem
-            // 
-            this.textToolStripMenuItem.Name = "textToolStripMenuItem";
-            resources.ApplyResources(this.textToolStripMenuItem, "textToolStripMenuItem");
-            this.textToolStripMenuItem.Click += new System.EventHandler(this.toolStripMenuItemImportText_Click);
-            // 
-            // lieddateiToolStripMenuItem
-            // 
-            this.lieddateiToolStripMenuItem.Name = "lieddateiToolStripMenuItem";
-            resources.ApplyResources(this.lieddateiToolStripMenuItem, "lieddateiToolStripMenuItem");
-            this.lieddateiToolStripMenuItem.Click += new System.EventHandler(this.toolStripButtonImportFile_Click);
-            // 
-            // toolStripSeparator4
-            // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            resources.ApplyResources(this.toolStripSeparator4, "toolStripSeparator4");
-            // 
-            // toolStripSeparator8
-            // 
-            this.toolStripSeparator8.Name = "toolStripSeparator8";
-            resources.ApplyResources(this.toolStripSeparator8, "toolStripSeparator8");
+            this.toolStripButtonChromaKeying.Click += new System.EventHandler(this.toolStripButtonChromaKeying_Click);
             // 
             // toolStripButtonToggleTranslationText
             // 
@@ -1546,6 +1273,9 @@ namespace Presentador
             // 
             resources.ApplyResources(this.pictureBoxbeamerPreview, "pictureBoxbeamerPreview");
             this.pictureBoxbeamerPreview.BackColor = System.Drawing.Color.Black;
+            this.pictureBoxbeamerPreview.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
+            this.pictureBoxbeamerPreview.Properties.ReadOnly = true;
+            this.pictureBoxbeamerPreview.Properties.ShowMenu = false;
             this.pictureBoxbeamerPreview.Name = "pictureBoxbeamerPreview";
             this.pictureBoxbeamerPreview.TabStop = false;
             // 
@@ -1557,12 +1287,8 @@ namespace Presentador
             // buttonToggleLayerMode
             // 
             resources.ApplyResources(this.buttonToggleLayerMode, "buttonToggleLayerMode");
-            this.buttonToggleLayerMode.FlatAppearance.BorderSize = 0;
-            this.buttonToggleLayerMode.FlatAppearance.MouseDownBackColor = System.Drawing.SystemColors.Control;
-            this.buttonToggleLayerMode.FlatAppearance.MouseOverBackColor = System.Drawing.SystemColors.Control;
             this.buttonToggleLayerMode.Name = "buttonToggleLayerMode";
             this.toolTipMyTooltip.SetToolTip(this.buttonToggleLayerMode, resources.GetString("buttonToggleLayerMode.ToolTip"));
-            this.buttonToggleLayerMode.UseVisualStyleBackColor = true;
             this.buttonToggleLayerMode.Click += new System.EventHandler(this.button2_Click_1);
             // 
             // label6
@@ -1575,7 +1301,6 @@ namespace Presentador
             resources.ApplyResources(this.buttonToggleLayer2, "buttonToggleLayer2");
             this.buttonToggleLayer2.Name = "buttonToggleLayer2";
             this.toolTipMyTooltip.SetToolTip(this.buttonToggleLayer2, resources.GetString("buttonToggleLayer2.ToolTip"));
-            this.buttonToggleLayer2.UseVisualStyleBackColor = true;
             this.buttonToggleLayer2.Click += new System.EventHandler(this.buttonToggleLayer2_Click);
             // 
             // buttonToggleLayer1
@@ -1583,7 +1308,6 @@ namespace Presentador
             resources.ApplyResources(this.buttonToggleLayer1, "buttonToggleLayer1");
             this.buttonToggleLayer1.Name = "buttonToggleLayer1";
             this.toolTipMyTooltip.SetToolTip(this.buttonToggleLayer1, resources.GetString("buttonToggleLayer1.ToolTip"));
-            this.buttonToggleLayer1.UseVisualStyleBackColor = true;
             this.buttonToggleLayer1.Click += new System.EventHandler(this.buttonToggleLayer1_Click);
             // 
             // label14
@@ -1607,6 +1331,29 @@ namespace Presentador
             this.trackBarFadeTime.Value = 1;
             this.trackBarFadeTime.Scroll += new System.EventHandler(this.trackBarFadeTime_Scroll);
             // 
+            // presenterRibbon
+            //
+            this.presenterRibbon.Name = "presenterRibbon";
+            this.presenterRibbon.Dock = System.Windows.Forms.DockStyle.Top;
+            this.presenterRibbon.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2019;
+            this.presenterRibbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
+            this.presenterRibbon.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
+            this.presenterRibbon.ShowToolbarCustomizeItem = false;
+            this.presenterRibbon.AllowMinimizeRibbon = true;
+            this.presenterRibbon.AllowGlyphSkinning = false;
+            this.presenterRibbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] {
+                this.homeRibbonPage, this.libraryRibbonPage, this.multimediaRibbonPage, this.settingsRibbonPage, this.helpRibbonPage });
+            this.homeRibbonPage.Name = "homeRibbonPage";
+            this.homeRibbonPage.Text = "Inicio";
+            this.libraryRibbonPage.Name = "libraryRibbonPage";
+            this.libraryRibbonPage.Text = "Biblioteca";
+            this.multimediaRibbonPage.Name = "multimediaRibbonPage";
+            this.multimediaRibbonPage.Text = "Multimedia";
+            this.settingsRibbonPage.Name = "settingsRibbonPage";
+            this.settingsRibbonPage.Text = "Configuración";
+            this.helpRibbonPage.Name = "helpRibbonPage";
+            this.helpRibbonPage.Text = "Ayuda";
+            //
             // MainWindow
             // 
             resources.ApplyResources(this, "$this");
@@ -1614,9 +1361,8 @@ namespace Presentador
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.Controls.Add(this.splitContainerLayerContent);
             this.Controls.Add(this.customGroupBox1);
-            this.Controls.Add(this.toolStrip1);
-            this.Controls.Add(this.menuStrip1);
-            this.MainMenuStrip = this.menuStrip1;
+            this.Controls.Add(this.presenterRibbon);
+            this.Ribbon = this.presenterRibbon;
             this.Name = "MainWindow";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.mainWindow_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -1644,18 +1390,15 @@ namespace Presentador
             this.tabPageImageFavorites.ResumeLayout(false);
             this.tabPageSlideShow.ResumeLayout(false);
             this.tabPageSlideShow.PerformLayout();
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
             this.tabControl1.ResumeLayout(false);
             this.tabPage3.ResumeLayout(false);
             this.tabPage4.ResumeLayout(false);
-            this.toolStrip1.ResumeLayout(false);
-            this.toolStrip1.PerformLayout();
             this.customGroupBox1.ResumeLayout(false);
             this.customGroupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxbeamerPreview)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxbeamerPreview.Properties)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarFadeTimeLayer1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackBarFadeTime)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.presenterRibbon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1663,7 +1406,12 @@ namespace Presentador
 
         #endregion
 
-        private System.Windows.Forms.MenuStrip menuStrip1;
+        private DevExpress.XtraBars.Ribbon.RibbonControl presenterRibbon;
+        private DevExpress.XtraBars.Ribbon.RibbonPage homeRibbonPage;
+        private DevExpress.XtraBars.Ribbon.RibbonPage libraryRibbonPage;
+        private DevExpress.XtraBars.Ribbon.RibbonPage multimediaRibbonPage;
+        private DevExpress.XtraBars.Ribbon.RibbonPage settingsRibbonPage;
+        private DevExpress.XtraBars.Ribbon.RibbonPage helpRibbonPage;
         private System.Windows.Forms.ToolStripMenuItem dateiToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem beendenToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
@@ -1673,105 +1421,91 @@ namespace Presentador
         private System.Windows.Forms.ToolStripMenuItem webToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem bilderlisteNeuLadenToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
-        private System.Windows.Forms.ToolStripMenuItem liededitorToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem datenverzeichnisÖffnenToolStripMenuItem;
         private System.Windows.Forms.RadioButton radioButtonAutoDiaShow;
         private System.Windows.Forms.RadioButton radioButtonManualDiashow;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBoxDiaDuration;
-        private System.Windows.Forms.Button buttonDiaShow;
-        private System.Windows.Forms.Button buttonDisableAllDias;
-        private System.Windows.Forms.Button buttonEnableAllDias;
+        private DevExpress.XtraEditors.TextEdit textBoxDiaDuration;
+        private DevExpress.XtraEditors.SimpleButton buttonDiaShow;
+        private DevExpress.XtraEditors.SimpleButton buttonDisableAllDias;
+        private DevExpress.XtraEditors.SimpleButton buttonEnableAllDias;
         private System.Windows.Forms.Label labelDiaDirectory;
         private System.Windows.Forms.ListView listViewDias;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.ListView listViewSongs;
-        private System.Windows.Forms.ColumnHeader columnHeader2;
-        private System.Windows.Forms.TabControl tabControlTextLayer;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
+        private DevExpress.XtraTab.XtraTabPage tabPage1;
+        private DevExpress.XtraGrid.GridControl listViewSongs;
+        private DevExpress.XtraTab.XtraTabControl tabControlTextLayer;
         private System.Windows.Forms.ToolStripMenuItem fehlerMeldenToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator9;
         private System.Windows.Forms.ToolStripMenuItem datenverzeichnisToolStripMenuItem1;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator10;
         private System.Windows.Forms.ToolStripMenuItem liederToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem bilderToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem setlistenToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem miniaturbilderPrüfenToolStripMenuItem;
-        private System.Windows.Forms.TabControl tabControl2;
-        private System.Windows.Forms.TabPage tabPageSlideShow;
-        private System.Windows.Forms.TabPage tabPageImageFavorites;
-        private System.Windows.Forms.TabPage tabPageImageHistory;
+        private DevExpress.XtraTab.XtraTabControl tabControl2;
+        private DevExpress.XtraTab.XtraTabPage tabPageSlideShow;
+        private DevExpress.XtraTab.XtraTabPage tabPageImageFavorites;
+        private DevExpress.XtraTab.XtraTabPage tabPageImageHistory;
         private System.Windows.Forms.ListView listViewImageHistory;
         private System.Windows.Forms.ColumnHeader columnHeader5;
-        private System.Windows.Forms.TabPage tabPageImageBrowser;
+        private DevExpress.XtraTab.XtraTabPage tabPageImageBrowser;
         private System.Windows.Forms.TreeView treeViewImageDirectories;
         private System.Windows.Forms.ListView listViewDirectoryImages;
         private System.Windows.Forms.Label labelImgDirName;
-        private System.Windows.Forms.Button buttonClearImageHistory;
+        private DevExpress.XtraEditors.SimpleButton buttonClearImageHistory;
         private System.Windows.Forms.ListView listViewFavorites;
         private SongDetail songDetailElement;
-        private System.Windows.Forms.Button buttonResetImageQueue;
-        private System.Windows.Forms.TabPage tabPage2;
-        private System.Windows.Forms.TextBox textBoxLiveText;
-        private System.Windows.Forms.Button buttonShowLiveText;
+        private DevExpress.XtraEditors.SimpleButton buttonResetImageQueue;
+        private DevExpress.XtraTab.XtraTabPage tabPage2;
+        private DevExpress.XtraEditors.MemoEdit textBoxLiveText;
+        private DevExpress.XtraEditors.SimpleButton buttonShowLiveText;
         private System.Windows.Forms.ListView listViewImageQueue;
         private System.Windows.Forms.ColumnHeader columnHeader6;
         private System.Windows.Forms.ToolStripMenuItem präsentationToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem präsentationausToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem blackoutToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem präsentationeinToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator11;
         private System.Windows.Forms.ToolStripMenuItem bildschirmeSuchenToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem liedSuchenToolStripMenuItem;
         private System.Windows.Forms.Timer timerElementHighlight;
-        private System.Windows.Forms.Button buttonOpenSetList;
-        private System.Windows.Forms.Button buttonSaveSetList;
-        private System.Windows.Forms.Button buttonSetListAdd;
-        private System.Windows.Forms.Button buttonSetListClear;
+        private DevExpress.XtraEditors.SimpleButton buttonOpenSetList;
+        private DevExpress.XtraEditors.SimpleButton buttonSaveSetList;
+        private DevExpress.XtraEditors.SimpleButton buttonSetListAdd;
+        private DevExpress.XtraEditors.SimpleButton buttonSetListClear;
         private DragAndDropListView listViewSetList;
         private System.Windows.Forms.ColumnHeader columnHeader4;
-        private System.Windows.Forms.Button buttonSetListRem;
-        private System.Windows.Forms.Button buttonSetListDown;
-        private System.Windows.Forms.Button buttonSetListUp;
+        private DevExpress.XtraEditors.SimpleButton buttonSetListRem;
+        private DevExpress.XtraEditors.SimpleButton buttonSetListDown;
+        private DevExpress.XtraEditors.SimpleButton buttonSetListUp;
         private SearchTextBox songSearchTextBox;
         private SearchTextBox searchTextBoxImages;
-        private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage3;
-        private System.Windows.Forms.TabPage tabPage4;
-        private System.Windows.Forms.ListView listViewSongHistory;
-        private System.Windows.Forms.ColumnHeader columnHeader1;
-        private System.Windows.Forms.TabPage tabPage5;
+        private DevExpress.XtraTab.XtraTabControl tabControl1;
+        private DevExpress.XtraTab.XtraTabPage tabPage3;
+        private DevExpress.XtraTab.XtraTabPage tabPage4;
+        private DevExpress.XtraEditors.ListBoxControl listViewSongHistory;
+        private DevExpress.XtraTab.XtraTabPage tabPage5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ListBox listBoxBibleChapter;
-        private System.Windows.Forms.ListBox listBoxBibleBook;
-        private System.Windows.Forms.ComboBox comboBoxBible;
+        private DevExpress.XtraEditors.ComboBoxEdit listBoxBibleChapter;
+        private DevExpress.XtraEditors.ComboBoxEdit listBoxBibleBook;
+        private DevExpress.XtraEditors.ImageComboBoxEdit comboBoxBible;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label labelBibleVerses;
-        private System.Windows.Forms.Button buttonBibleTextShow;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Button buttonAddToBibleVerseList;
-        private System.Windows.Forms.Button buttonRemoveFromBibleVerseList;
-        private System.Windows.Forms.CheckBox checkBoxBibleShowVerseFromListDirectly;
+        private DevExpress.XtraEditors.SimpleButton buttonBibleTextShow;
+        private DevExpress.XtraEditors.SimpleButton buttonAddToBibleVerseList;
+        private DevExpress.XtraEditors.SimpleButton buttonRemoveFromBibleVerseList;
         private SearchTextBox searchTextBoxBible;
         private System.Windows.Forms.Label labelBibleSearchMsg;
         private System.Windows.Forms.ToolStripButton toolStripButtonProjectionOff;
         private System.Windows.Forms.ToolStripButton toolStripButtonBlackout;
         private System.Windows.Forms.ToolStripButton toolStripButtonProjectionOn;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripButton toolStripButton5;
         private System.Windows.Forms.ToolStripButton toolStripButton1;
         private System.Windows.Forms.ToolStripButton toolStripButtonDataFolder;
         private System.Windows.Forms.ToolStripButton toolStripButton4;
         private System.Windows.Forms.ToolStripButton toolStripButtonDisplaySettings;
-        private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.TrackBar trackBarFadeTimeLayer1;
-        private System.Windows.Forms.Button buttonToggleLayerMode;
-        private System.Windows.Forms.Button buttonToggleLayer1;
+        private DevExpress.XtraEditors.SimpleButton buttonToggleLayerMode;
+        private DevExpress.XtraEditors.SimpleButton buttonToggleLayer1;
         private System.Windows.Forms.Label labelFadeTimeLayer1;
         private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Button buttonToggleLayer2;
+        private DevExpress.XtraEditors.SimpleButton buttonToggleLayer2;
         private System.Windows.Forms.Label labelFadeTime;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TrackBar trackBarFadeTime;
@@ -1783,13 +1517,8 @@ namespace Presentador
         private System.Windows.Forms.ToolStripMenuItem titelToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem titelUndTextToolStripMenuItem;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.PictureBox pictureBoxbeamerPreview;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
-        private System.Windows.Forms.ToolStripMenuItem optionenToolStripMenuItem;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
+        private DevExpress.XtraEditors.PictureEdit pictureBoxbeamerPreview;
         private System.Windows.Forms.ToolTip toolTipMyTooltip;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator8;
         private System.Windows.Forms.ToolStripButton toolStripButtonToggleTranslationText;
         private System.Windows.Forms.ToolStripDropDownButton toolStripButtonQA;
         private System.Windows.Forms.ToolStripMenuItem openSongEditorToolStripMenuItem;
@@ -1802,30 +1531,20 @@ namespace Presentador
         private System.Windows.Forms.ToolStripMenuItem qAcommentsToolStripMenuItem;
         private System.Windows.Forms.SplitContainer splitContainerLayerContent;
         private DragAndDropListView listViewBibleVerseList;
-        private System.Windows.Forms.ColumnHeader columnHeader3;
-        private System.Windows.Forms.Button buttonSongViewModeStructure;
-        private System.Windows.Forms.Button buttonSongViewModeSequence;
-        private System.Windows.Forms.ListView listViewBibleVerses;
-        private System.Windows.Forms.ColumnHeader columnHeaderVerseIndex;
-        private System.Windows.Forms.ColumnHeader columnHeaderVerseText;
+        private DevExpress.XtraEditors.SimpleButton buttonSongViewModeStructure;
+        private DevExpress.XtraEditors.SimpleButton buttonSongViewModeSequence;
+        private DevExpress.XtraGrid.GridControl listViewBibleVerses;
         private System.Windows.Forms.Label labelBibleTextName;
-        private System.Windows.Forms.CheckBox checkBoxBibleAutoShowVerse;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
+        private DevExpress.XtraEditors.CheckEdit checkBoxBibleAutoShowVerse;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemLogFile;
-        private System.Windows.Forms.TabPage tabPageWebVideo;
-        private System.Windows.Forms.Button buttonPlayWebVideo;
-        private System.Windows.Forms.TextBox textBoxWebVideoID;
-        private System.Windows.Forms.Button buttonStopWebVideo;
+        private DevExpress.XtraTab.XtraTabPage tabPageWebVideo;
+        private DevExpress.XtraEditors.SimpleButton buttonPlayWebVideo;
+        private DevExpress.XtraEditors.TextEdit textBoxWebVideoID;
+        private DevExpress.XtraEditors.SimpleButton buttonStopWebVideo;
         private System.Windows.Forms.Label labelVideoId;
         private System.Windows.Forms.Label labelWebVideoService;
-        private System.Windows.Forms.ComboBox comboBoxWebVideoService;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator16;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemChromaKeying;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxWebVideoService;
         private System.Windows.Forms.ToolStripButton toolStripButtonChromaKeying;
-        private System.Windows.Forms.ToolStripSplitButton toolStripButtonImportFile;
-        private System.Windows.Forms.ToolStripMenuItem lieddateiToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem textToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemSongStatistics;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItemMetadataEditor;
         private System.Windows.Forms.ToolStripMenuItem importToolStripMenuItem;

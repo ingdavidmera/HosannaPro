@@ -95,7 +95,10 @@ public sealed class SqliteUserSettingsStore : IUserSettingsStore
     {
         var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
-            DataSource = path, Mode = mode, Pooling = false, DefaultTimeout = 4
+            DataSource = path,
+            Mode = mode,
+            Pooling = false,
+            DefaultTimeout = 4
         }.ToString());
         try
         {

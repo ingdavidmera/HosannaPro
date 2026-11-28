@@ -1,8 +1,8 @@
-﻿using Presentador.Model.Song;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Presentador.Model.Song;
 
 namespace Presentador.Util
 {

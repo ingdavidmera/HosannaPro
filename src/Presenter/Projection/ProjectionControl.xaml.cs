@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -26,6 +24,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 
 namespace Presentador.Projection
@@ -81,6 +80,9 @@ namespace Presentador.Projection
             back.BeginAnimation(OpacityProperty, null);
             front.BeginAnimation(OpacityProperty, null);
             front.RenderTransform = Transform.Identity;
+            front.RenderTransformOrigin = new Point(0, 0);
+            front.Clip = null;
+            front.Effect = null;
 
             var animate = fadeTime > 0 && transition != ProjectionTransition.Cut;
             back.Source = animate ? previous : null;
@@ -108,14 +110,18 @@ namespace Presentador.Projection
             if (source == null)
                 return;
 
-            front.BeginAnimation(OpacityProperty, CreateAnimation(0, 1, duration));
+            if (transition != ProjectionTransition.Wipe)
+                front.BeginAnimation(OpacityProperty, CreateAnimation(0, 1, duration));
             switch (transition)
             {
                 case ProjectionTransition.Slide:
+                case ProjectionTransition.SlideHorizontal:
                     var translation = new TranslateTransform();
                     front.RenderTransform = translation;
-                    var distance = Math.Clamp(front.ActualHeight * 0.055, 18, 64);
-                    translation.BeginAnimation(TranslateTransform.YProperty, CreateAnimation(distance, 0, duration));
+                    bool horizontal = transition == ProjectionTransition.SlideHorizontal;
+                    var distance = Math.Clamp((horizontal ? front.ActualWidth : front.ActualHeight) * 0.055, 18, 64);
+                    translation.BeginAnimation(horizontal ? TranslateTransform.XProperty : TranslateTransform.YProperty,
+                        CreateAnimation(distance, 0, duration));
                     break;
                 case ProjectionTransition.Zoom:
                     var scale = new ScaleTransform(1, 1);
@@ -124,7 +130,42 @@ namespace Presentador.Projection
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty, CreateAnimation(0.94, 1, duration));
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty, CreateAnimation(0.94, 1, duration));
                     break;
+                case ProjectionTransition.Wipe:
+                    RevealFromLeft(front, duration);
+                    break;
+                case ProjectionTransition.Focus:
+                    var blur = new BlurEffect { Radius = 0, RenderingBias = RenderingBias.Performance };
+                    front.Effect = blur;
+                    var focus = CreateAnimation(10, 0, duration);
+                    focus.Completed += (_, _) =>
+                    {
+                        if (front.Effect == blur)
+                            front.Effect = null;
+                    };
+                    blur.BeginAnimation(BlurEffect.RadiusProperty, focus);
+                    break;
             }
+        }
+
+        private static void RevealFromLeft(Image front, TimeSpan duration)
+        {
+            if (front.ActualWidth <= 0 || front.ActualHeight <= 0)
+                return;
+
+            var bounds = new Rect(0, 0, front.ActualWidth, front.ActualHeight);
+            var clip = new RectangleGeometry(bounds);
+            var sweep = new RectAnimation(new Rect(0, 0, 0, bounds.Height), bounds, duration)
+            {
+                FillBehavior = FillBehavior.Stop,
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            };
+            sweep.Completed += (_, _) =>
+            {
+                if (front.Clip == clip)
+                    front.Clip = null;
+            };
+            front.Clip = clip;
+            clip.BeginAnimation(RectangleGeometry.RectProperty, sweep);
         }
 
         private static DoubleAnimation CreateAnimation(double from, double to, TimeSpan duration) => new(from, to, duration)
@@ -170,7 +211,8 @@ namespace Presentador.Projection
             if (fadeTime > 0)
             {
                 blackoutImage.BeginAnimation(OpacityProperty, new DoubleAnimation(previousOpacity,
-                    blackoutImage.Opacity, TimeSpan.FromMilliseconds(fadeTime)) { FillBehavior = FillBehavior.Stop });
+                    blackoutImage.Opacity, TimeSpan.FromMilliseconds(fadeTime))
+                { FillBehavior = FillBehavior.Stop });
             }
         }
 

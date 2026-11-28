@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -97,11 +95,16 @@ namespace Presentador.Manager
         /// <summary>
         ///     Loads information of all bibles
         /// </summary>
-        public void LoadBibleInfo()
+        public void LoadBibleInfo() => LoadBibleInfo(null);
+
+        public void LoadBibleInfo(IProgress<(int Read, int Total)> progress)
         {
             var editions = new Dictionary<string, BibleItem>();
-            foreach (var file in GetBibleFiles())
+            var files = GetBibleFiles();
+            progress?.Report((0, files.Count));
+            for (var index = 0; index < files.Count; index++)
             {
+                var file = files[index];
                 try
                 {
                     var bi = new BibleItem
@@ -116,6 +119,7 @@ namespace Presentador.Manager
                 {
                     _reportError?.Invoke($"No se pudo leer la edición bíblica {file}.", e);
                 }
+                progress?.Report((index + 1, files.Count));
             }
             BibleList = editions;
         }

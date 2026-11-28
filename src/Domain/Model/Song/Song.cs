@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -104,27 +102,27 @@ namespace Presentador.Model.Song
             unchecked
             {
                 var hashCode = (ModifiedTimestamp != null ? ModifiedTimestamp.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CreatedIn != null ? CreatedIn.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (ModifiedIn != null ? ModifiedIn.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Title != null ? Title.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Language != null ? Language.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CcliIdentifier != null ? CcliIdentifier.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (ReleaseYear != null ? ReleaseYear.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Authors != null ? Authors.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (RightsManagement != null ? RightsManagement.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Publisher != null ? Publisher.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Version != null ? Version.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Key != null ? Key.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ Transposition;
-                hashCode = (hashCode*397) ^ (Tempo != null ? Tempo.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Variant != null ? Variant.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Themes != null ? Themes.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Comment != null ? Comment.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (SongBooks != null ? SongBooks.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Parts != null ? Parts.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (PartSequence != null ? PartSequence.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (QualityIssues != null ? QualityIssues.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CreatedIn != null ? CreatedIn.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (ModifiedIn != null ? ModifiedIn.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Title != null ? Title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Language != null ? Language.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CcliIdentifier != null ? CcliIdentifier.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (ReleaseYear != null ? ReleaseYear.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Authors != null ? Authors.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (RightsManagement != null ? RightsManagement.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Publisher != null ? Publisher.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Version != null ? Version.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Key != null ? Key.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ Transposition;
+                hashCode = (hashCode * 397) ^ (Tempo != null ? Tempo.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Variant != null ? Variant.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Themes != null ? Themes.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Comment != null ? Comment.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SongBooks != null ? SongBooks.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Parts != null ? Parts.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (PartSequence != null ? PartSequence.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (QualityIssues != null ? QualityIssues.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -150,7 +148,7 @@ namespace Presentador.Model.Song
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((Song) obj);
+            return Equals((Song)obj);
         }
 
         #region Fields

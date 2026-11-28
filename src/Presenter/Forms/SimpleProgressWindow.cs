@@ -3,7 +3,7 @@ using System.Windows.Forms;
 
 namespace Presentador.Forms
 {
-    public partial class SimpleProgressWindow : Form
+    public partial class SimpleProgressWindow : DevExpress.XtraEditors.XtraForm
     {
         public SimpleProgressWindow(string title)
         {

@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -42,7 +40,7 @@ namespace Presentador.Model
 
         public object Clone()
         {
-            return new TextFormatting(Font, Color, (TextOutline) Outline.Clone(), (TextShadow) Shadow.Clone());
+            return new TextFormatting(Font, Color, (TextOutline)Outline.Clone(), (TextShadow)Shadow.Clone());
         }
 
         /// <summary>
@@ -55,9 +53,9 @@ namespace Presentador.Model
             unchecked
             {
                 var hashCode = (Font != null ? Font.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ Color.GetHashCode();
-                hashCode = (hashCode*397) ^ (Outline != null ? Outline.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Shadow != null ? Shadow.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ Color.GetHashCode();
+                hashCode = (hashCode * 397) ^ (Outline != null ? Outline.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Shadow != null ? Shadow.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -73,7 +71,7 @@ namespace Presentador.Model
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((TextFormatting) obj);
+            return Equals((TextFormatting)obj);
         }
     }
 }

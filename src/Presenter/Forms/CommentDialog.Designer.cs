@@ -30,9 +30,9 @@
 		{
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CommentDialog));
             this.label1 = new System.Windows.Forms.Label();
-            this.textBoxComment = new System.Windows.Forms.TextBox();
-            this.buttonAccept = new System.Windows.Forms.Button();
-            this.buttonCancl = new System.Windows.Forms.Button();
+            this.textBoxComment = new DevExpress.XtraEditors.MemoEdit();
+            this.buttonAccept = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonCancl = new DevExpress.XtraEditors.SimpleButton();
             this.SuspendLayout();
             // 
             // label1
@@ -49,7 +49,6 @@
             // 
             resources.ApplyResources(this.buttonAccept, "buttonAccept");
             this.buttonAccept.Name = "buttonAccept";
-            this.buttonAccept.UseVisualStyleBackColor = true;
             this.buttonAccept.Click += new System.EventHandler(this.buttonAccept_Click);
             // 
             // buttonCancl
@@ -57,7 +56,6 @@
             resources.ApplyResources(this.buttonCancl, "buttonCancl");
             this.buttonCancl.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancl.Name = "buttonCancl";
-            this.buttonCancl.UseVisualStyleBackColor = true;
             // 
             // CommentDialog
             // 
@@ -71,7 +69,6 @@
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "CommentDialog";
-            this.Load += new System.EventHandler(this.CommentDialog_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -80,8 +77,8 @@
 		#endregion
 
         private System.Windows.Forms.Label label1;
-		private System.Windows.Forms.TextBox textBoxComment;
-		private System.Windows.Forms.Button buttonAccept;
-		private System.Windows.Forms.Button buttonCancl;
+		private DevExpress.XtraEditors.MemoEdit textBoxComment;
+		private DevExpress.XtraEditors.SimpleButton buttonAccept;
+		private DevExpress.XtraEditors.SimpleButton buttonCancl;
 	}
 }

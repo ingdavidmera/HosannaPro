@@ -3402,7 +3402,4 @@
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>SongEditor</value>
   </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>Presentador.Forms.LocalizableForm, Presentador, Version=1.5.0.0, Culture=neutral, PublicKeyToken=null</value>
-  </data>
 </root>

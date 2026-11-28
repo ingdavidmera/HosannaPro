@@ -63,14 +63,14 @@ namespace Presentador.Persistence.CCLI
                 if (ReferenceEquals(null, obj)) return false;
                 if (ReferenceEquals(this, obj)) return true;
                 if (obj.GetType() != GetType()) return false;
-                return Equals((Verse) obj);
+                return Equals((Verse)obj);
             }
 
             public override int GetHashCode()
             {
                 unchecked
                 {
-                    return ((Caption != null ? Caption.GetHashCode() : 0)*397) ^
+                    return ((Caption != null ? Caption.GetHashCode() : 0) * 397) ^
                            (Lines != null ? Lines.GetHashCode() : 0);
                 }
             }
@@ -139,7 +139,7 @@ namespace Presentador.Persistence.CCLI
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((SongSelectFile) obj);
+            return Equals((SongSelectFile)obj);
         }
 
         public override int GetHashCode()
@@ -147,13 +147,13 @@ namespace Presentador.Persistence.CCLI
             unchecked
             {
                 var hashCode = (CcliIdentifier != null ? CcliIdentifier.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Title != null ? Title.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Author != null ? Author.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Admin != null ? Admin.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Themes != null ? Themes.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Key != null ? Key.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Verses != null ? Verses.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Title != null ? Title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Author != null ? Author.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Admin != null ? Admin.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Themes != null ? Themes.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Key != null ? Key.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Verses != null ? Verses.GetHashCode() : 0);
                 return hashCode;
             }
         }

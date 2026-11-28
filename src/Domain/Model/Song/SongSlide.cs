@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -96,7 +94,7 @@ namespace Presentador.Model.Song
             set
             {
                 Lines = new List<string>();
-                var ln = value.Trim().Split(new[] {Environment.NewLine, "<br/>"}, StringSplitOptions.None);
+                var ln = value.Trim().Split(new[] { Environment.NewLine, "<br/>" }, StringSplitOptions.None);
                 foreach (var sl in ln)
                 {
                     Lines.Add(sl.Trim());
@@ -125,7 +123,7 @@ namespace Presentador.Model.Song
             set
             {
                 Translation = new List<string>();
-                var tr = value.Split(new[] {Environment.NewLine}, StringSplitOptions.None);
+                var tr = value.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
                 foreach (var sl in tr)
                 {
                     Translation.Add(sl.Trim());
@@ -196,10 +194,10 @@ namespace Presentador.Model.Song
             unchecked
             {
                 var hashCode = (TranslationText != null ? TranslationText.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Text != null ? Text.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Background != null ? Background.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ TextSize.GetHashCode();
-                hashCode = (hashCode*397) ^ (PartName != null ? PartName.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Text != null ? Text.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Background != null ? Background.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ TextSize.GetHashCode();
+                hashCode = (hashCode * 397) ^ (PartName != null ? PartName.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -216,7 +214,7 @@ namespace Presentador.Model.Song
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((SongSlide) obj);
+            return Equals((SongSlide)obj);
         }
     };
 }

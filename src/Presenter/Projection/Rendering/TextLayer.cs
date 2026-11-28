@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -80,8 +78,8 @@ namespace Presentador.Projection
             var lines = MainText ?? [];
             if (lines.Length > 0)
             {
-                var mainTextFormat = (TextFormatting) _formatting.Text.MainText.Clone();
-                var subTextFormat = (TextFormatting) _formatting.Text.SubText.Clone();
+                var mainTextFormat = (TextFormatting)_formatting.Text.MainText.Clone();
+                var subTextFormat = (TextFormatting)_formatting.Text.SubText.Clone();
                 using var mainFont = mainTextFormat.Font.ToDrawingFont();
 
                 // Width and height of text box
@@ -133,7 +131,7 @@ namespace Presentador.Projection
                 var strMeasureMain = gr.MeasureString(string.Join(Environment.NewLine, lines), mainFont);
                 var mainTextBlockWidth = strMeasureMain.Width;
                 var mainTextBlockHeight = strMeasureMain.Height;
-                var mainTextLineHeight = mainTextBlockHeight/numberOfLines;
+                var mainTextLineHeight = mainTextBlockHeight / numberOfLines;
 
                 // Measure sub text
                 var subTextBlockWidth = 0f;
@@ -145,33 +143,33 @@ namespace Presentador.Projection
                     var strMeasureSub = gr.MeasureString(string.Join(Environment.NewLine, SubText), subFont);
                     subTextBlockWidth = strMeasureSub.Width;
                     subTextBlockHeight = strMeasureSub.Height;
-                    subTextLineHeight = subTextBlockHeight/numberOfLines;
+                    subTextLineHeight = subTextBlockHeight / numberOfLines;
                 }
 
                 // Calculate used width
                 var usedWidth = Math.Max(mainTextBlockWidth, subTextBlockWidth);
 
                 // Calculate used height (text block + spacing beween lines)
-                var usedHeight = mainTextBlockHeight + ((numberOfLines - 1)*mainTextLineSpacing);
+                var usedHeight = mainTextBlockHeight + ((numberOfLines - 1) * mainTextLineSpacing);
                 if (hasSubText)
                 {
                     // Add one sub text line height with spacing)
-                    usedHeight += subTextBlockHeight + (numberOfLines*subTextLineSpacing);
+                    usedHeight += subTextBlockHeight + (numberOfLines * subTextLineSpacing);
                 }
 
                 // Scale text
                 if (_formatting.ScaleFontSize && (usedWidth > usableWidth || usedHeight > usableHeight))
                 {
                     // Calculate scaling factor
-                    var scalingFactor = Math.Min(usableWidth/usedWidth, usableHeight/usedHeight);
+                    var scalingFactor = Math.Min(usableWidth / usedWidth, usableHeight / usedHeight);
 
                     // Adapt main text format
                     mainTextFormat.Font = mainTextFormat.Font with { Size = mainTextFormat.Font.Size * scalingFactor };
-                    mainTextLineSpacing = (int) (mainTextLineSpacing*scalingFactor);
+                    mainTextLineSpacing = (int)(mainTextLineSpacing * scalingFactor);
 
                     // Adapt sub text format
                     subTextFormat.Font = subTextFormat.Font with { Size = subTextFormat.Font.Size * scalingFactor };
-                    subTextLineSpacing = (int) (subTextLineSpacing*scalingFactor);
+                    subTextLineSpacing = (int)(subTextLineSpacing * scalingFactor);
 
                     // Adapt used width and height
                     usedWidth *= scalingFactor;
@@ -186,7 +184,7 @@ namespace Presentador.Projection
                 float textStartX = horizontalPadding;
                 if (_formatting.Text.Orientation.Horizontal == HorizontalOrientation.Center)
                 {
-                    textStartX = canvasWidth/2;
+                    textStartX = canvasWidth / 2;
                 }
                 else if (_formatting.Text.Orientation.Horizontal == HorizontalOrientation.Right)
                 {
@@ -197,7 +195,7 @@ namespace Presentador.Projection
                 float textStartY = verticalPadding;
                 if (_formatting.Text.Orientation.Vertical == VerticalOrientation.Middle)
                 {
-                    textStartY = textStartY + (usableHeight/2) - (usedHeight/2);
+                    textStartY = textStartY + (usableHeight / 2) - (usedHeight / 2);
                 }
                 else if (_formatting.Text.Orientation.Vertical == VerticalOrientation.Bottom)
                 {
@@ -303,12 +301,12 @@ namespace Presentador.Projection
             // Calculate y starting position if measuring upwards
             if (upwards)
             {
-                var lineSpacingHeight = ((numberOfLines - 1)*lineSpacing);
+                var lineSpacingHeight = ((numberOfLines - 1) * lineSpacing);
                 y -= textBlockHeight + lineSpacingHeight;
             }
 
             // Text height
-            var textLineHeight = (textBlockHeight/numberOfLines);
+            var textLineHeight = (textBlockHeight / numberOfLines);
             var lineHeight = textLineHeight + lineSpacing;
 
             // Draw lines
@@ -326,7 +324,7 @@ namespace Presentador.Projection
             float x = formatting.HorizontalPadding;
             if (formatting.HorizontalOrientation == HorizontalOrientation.Center)
             {
-                x = canvasWidth/2f;
+                x = canvasWidth / 2f;
             }
             else if (formatting.HorizontalOrientation == HorizontalOrientation.Right)
             {
@@ -383,8 +381,8 @@ namespace Presentador.Projection
                 var size = textFormatting.Shadow.Size;
                 var distance = textFormatting.Shadow.Distance;
 
-                var shadowX = textX - (distance*(float) Math.Cos(Math.PI*(90 + textFormatting.Shadow.Direction)/180));
-                var shadowY = textY - (distance*(float) Math.Sin(Math.PI*(90 + textFormatting.Shadow.Direction)/180));
+                var shadowX = textX - (distance * (float)Math.Cos(Math.PI * (90 + textFormatting.Shadow.Direction) / 180));
+                var shadowY = textY - (distance * (float)Math.Sin(Math.PI * (90 + textFormatting.Shadow.Direction) / 180));
 
                 using Brush shadowBrush = new SolidBrush(Color.FromArgb(15, textFormatting.Shadow.Color));
                 if (_formatting.SmoothShadow)
@@ -452,7 +450,7 @@ namespace Presentador.Projection
         private void DrawDebugRectangle(Graphics gr, Rectangle rect, Brush brush)
         {
             gr.DrawString(rect.Width + " x " + rect.Height, SystemFonts.DefaultFont, brush, new Point(rect.X + 10, rect.Y + 10));
-                gr.DrawRectangle(new Pen(brush, 1f), new Rectangle(rect.X, rect.Y, rect.Width - 1, rect.Height - 1));
+            gr.DrawRectangle(new Pen(brush, 1f), new Rectangle(rect.X, rect.Y, rect.Width - 1, rect.Height - 1));
         }
     }
 }

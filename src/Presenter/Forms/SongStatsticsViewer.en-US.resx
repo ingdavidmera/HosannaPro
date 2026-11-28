@@ -154,18 +154,6 @@
   <data name="labelEndDate.Text" xml:space="preserve">
     <value>End:</value>
   </data>
-  <data name="labelMethod.Size" type="System.Drawing.Size, System.Drawing">
-    <value>46, 13</value>
-  </data>
-  <data name="labelMethod.Text" xml:space="preserve">
-    <value>Method:</value>
-  </data>
-  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>91, 13</value>
-  </data>
-  <data name="label1.Text" xml:space="preserve">
-    <value>Analysis of setlists</value>
-  </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Song Statistics</value>
   </data>

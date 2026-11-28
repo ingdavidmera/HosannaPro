@@ -1,4 +1,10 @@
 /packages/
+**/.vs/
+*.suo
+*.csproj.user
+/Presenter/Transcripcion/
 **/bin/
 **/obj/
+/Instalador/HosannaPro-backups/
+/Instalador/HosannaPro-cache/
 TestResults/

@@ -15,7 +15,7 @@ namespace Presentador.Persistence
 
         static SongFilePluginFactory()
         {
-            var interfaceType = typeof (ISongFilePlugin);
+            var interfaceType = typeof(ISongFilePlugin);
             var allTypes = AppDomain.CurrentDomain.GetAssemblies()
                 .SelectMany(GetLoadableTypes)
                 .Where(x => interfaceType.IsAssignableFrom(x) && !x.IsInterface && !x.IsAbstract);

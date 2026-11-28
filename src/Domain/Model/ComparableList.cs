@@ -9,7 +9,7 @@ namespace Presentador.Model
         {
             unchecked
             {
-                return this.Aggregate(19, (current, e) => current*31 + e.GetHashCode());
+                return this.Aggregate(19, (current, e) => current * 31 + e.GetHashCode());
             }
         }
 
@@ -28,7 +28,7 @@ namespace Presentador.Model
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((ComparableList<T>) obj);
+            return Equals((ComparableList<T>)obj);
         }
     }
 }

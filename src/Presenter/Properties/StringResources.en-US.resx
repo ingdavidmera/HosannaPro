@@ -262,7 +262,7 @@
     <value>Search results</value>
   </data>
   <data name="SetlistFile" xml:space="preserve">
-    <value>PraiseBase presenter setlist</value>
+    <value>HosannaPro setlist</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
@@ -338,9 +338,6 @@
   </data>
   <data name="TopDirectory" xml:space="preserve">
     <value>Root directory</value>
-  </data>
-  <data name="UpdateAvailable" xml:space="preserve">
-    <value>A software update to version {0} is available (you have version {1}).</value>
   </data>
   <data name="CopiedIntoClipBoard" xml:space="preserve">
     <value>'{0}' copied into the clipboard</value>

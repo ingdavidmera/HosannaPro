@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<song xmlns="http://openlyrics.info/namespace/2009/song" version="0.8" createdIn="Presentador">
+  <properties>
+    <titles><title>Firmes y adelante</title></titles>
+    <authors>
+      <author type="words">Sabine Baring-Gould</author>
+      <author type="translation" lang="es">Juan Bautista Cabrera</author>
+    </authors>
+    <copyright>Dominio público</copyright>
+    <verseOrder>v1 c1 v2 c1 v3 c1 v4 c1</verseOrder>
+    <songbooks><songbook name="Himnos clásicos"/></songbooks>
+  </properties>
+  <lyrics>
+    <verse name="v1">
+      <lines>Firmes y adelante, huestes de la fe,<br/>Sin temor alguno, que Jesús nos ve.<br/>Jefe soberano, Cristo al frente va.<br/>Y la regia enseña tremolando está.</lines>
+    </verse>
+    <verse name="v2">
+      <lines>Muévese potente la iglesia de Dios,<br/>De los ya gloriosos vamos hoy en pos:<br/>Somos sólo un cuerpo, y uno es el Señor,<br/>Una la esperanza, y uno nuestro amor.</lines>
+    </verse>
+    <verse name="v3">
+      <lines>Tronos y coronas pueden perecer;<br/>De Jesús la iglesia siempre habrá de ser;<br/>Nada en contra suya prevalecerá,<br/>Porque la promesa nunca faltará.</lines>
+    </verse>
+    <verse name="v4">
+      <lines>Pueblos, vuestras voces a la nuestra unid,<br/>Y el cantar de triunfo todos repetid:<br/>Prez, honor y gloria dad a Cristo el Rey:<br/>Y por las edades cante así su grey.</lines>
+    </verse>
+    <verse name="c1">
+      <lines>Firmes y adelante, huestes de la fe,<br/>Sin temor alguno, que Jesús nos ve.</lines>
+    </verse>
+  </lyrics>
+</song>

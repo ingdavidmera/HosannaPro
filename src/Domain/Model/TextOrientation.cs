@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -54,14 +52,14 @@ namespace Presentador.Model
         {
             if (ReferenceEquals(null, o)) return false;
             if (ReferenceEquals(this, o)) return true;
-            return o is TextOrientation && Equals((TextOrientation) o);
+            return o is TextOrientation && Equals((TextOrientation)o);
         }
 
         public override int GetHashCode()
         {
             unchecked
             {
-                return ((int) Vertical*397) ^ (int) Horizontal;
+                return ((int)Vertical * 397) ^ (int)Horizontal;
             }
         }
     }

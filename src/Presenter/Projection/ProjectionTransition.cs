@@ -5,5 +5,8 @@ public enum ProjectionTransition
     Cut,
     Fade,
     Slide,
-    Zoom
+    Zoom,
+    SlideHorizontal,
+    Wipe,
+    Focus
 }

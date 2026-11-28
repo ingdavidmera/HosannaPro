@@ -10,9 +10,9 @@ namespace Presentador.Projection
             slideFormatting.Text = new SlideTextFormatting.MainTextFormatting
             {
                 // TODO respect specific slide text size
-                MainText = (TextFormatting) s.Formatting.MainText.Clone(),
-                SubText = (TextFormatting) s.Formatting.TranslationText.Clone(),
-                Orientation = (TextOrientation) s.Formatting.TextOrientation.Clone(),
+                MainText = (TextFormatting)s.Formatting.MainText.Clone(),
+                SubText = (TextFormatting)s.Formatting.TranslationText.Clone(),
+                Orientation = (TextOrientation)s.Formatting.TextOrientation.Clone(),
                 HorizontalPadding = s.Formatting.TextBorders.TextLeft,
                 VerticalPadding = s.Formatting.TextBorders.TextTop,
                 // TODO Parametrize hard-coded value
@@ -20,7 +20,7 @@ namespace Presentador.Projection
             };
             slideFormatting.Header = new SlideTextFormatting.TextBoxFormatting
             {
-                Text = (TextFormatting) s.Formatting.SourceText.Clone(),
+                Text = (TextFormatting)s.Formatting.SourceText.Clone(),
                 // TODO Parametrize hard-coded value
                 HorizontalOrientation = HorizontalOrientation.Right,
                 HorizontalPadding = s.Formatting.TextBorders.SourceRight,
@@ -28,7 +28,7 @@ namespace Presentador.Projection
             };
             slideFormatting.Footer = new SlideTextFormatting.TextBoxFormatting
             {
-                Text = (TextFormatting) s.Formatting.CopyrightText.Clone(),
+                Text = (TextFormatting)s.Formatting.CopyrightText.Clone(),
                 // TODO Parametrize hard-coded value
                 HorizontalOrientation = HorizontalOrientation.Left,
                 HorizontalPadding = s.Formatting.TextBorders.CopyrightBottom,

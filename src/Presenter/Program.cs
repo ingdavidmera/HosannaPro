@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -21,24 +19,26 @@
  */
 
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
+using DevExpress.LookAndFeel;
+using DevExpress.Skins;
+using DevExpress.UserSkins;
 using Presentador.Editor;
 using Presentador.Forms;
 using Presentador.Manager;
 using Presentador.Persistence;
 using Presentador.Persistence.Setlists;
 using Presentador.Persistence.ZefaniaXML;
-using Presentador.Setlists;
-using Presentador;
 using Presentador.Properties;
-using System.Diagnostics;
+using Presentador.Setlists;
 using Serilog;
 
-namespace PraiseBase.Presenter
+namespace Presentador
 {
     internal static class Program
     {
@@ -61,6 +61,7 @@ namespace PraiseBase.Presenter
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
             try
             {
+                WindowsShell.SetTaskbarIdentity();
                 Run(args);
             }
             catch (Exception error)
@@ -112,15 +113,30 @@ namespace PraiseBase.Presenter
                     Environment.NewLine + error.Message, "Configuración", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
-            // Check Data directory
-            if (SettingsUtil.SetDefaultDataDirIfEmpty(Settings.Default))
+            SkinManager.EnableFormSkins();
+            BonusSkins.Register();
+            var savedSkin = Settings.Default.PresenterSkin;
+            var skin = string.IsNullOrWhiteSpace(savedSkin) ? "WXI" : savedSkin;
+            var palette = Settings.Default.PresenterSkinPalette;
+            try
             {
-                Settings.Default.Save();
+                if (string.IsNullOrEmpty(palette))
+                    UserLookAndFeel.Default.SetSkinStyle(skin);
+                else
+                    UserLookAndFeel.Default.SetSkinStyle(skin, palette);
             }
+            catch (ArgumentException error)
+            {
+                log.Warning(error, "No se pudo restaurar el tema {Skin}", skin);
+            }
+
+            Presentador.Controls.WorkspaceStyle.FollowApplicationSkin();
+
+            if (SettingsUtil.InitializeDataDirectory(Settings.Default, Environment.GetFolderPath(Environment.SpecialFolder.Personal)))
+                Settings.Default.Save();
 
             var songFiles = new SongFiles();
             var songManager = new SongManager(SettingsUtil.GetSongDirPath(Settings.Default), songFiles, (message, error) => log.Error(error, "{Operacion}", message));
-
             ImageManager imgManager = new ImageManager(SettingsUtil.GetImageDirPath(Settings.Default), SettingsUtil.GetThumbDirPath(Settings.Default))
             {
                 DefaultThumbSize = Settings.Default.ThumbSize,
@@ -130,26 +146,6 @@ namespace PraiseBase.Presenter
             var bibleFiles = new ZefaniaBibleFiles(Path.Combine(AppContext.BaseDirectory, "Biblias"));
             var bibleManager = new BibleManager(SettingsUtil.GetBibleDirPath(Settings.Default), bibleFiles,
                 (message, error) => log.Error(error, "{Operacion}", message));
-
-            using (var loading = Settings.Default.ShowLoadingScreen ? new LoadingScreen(songManager, imgManager) : null)
-            {
-                loading?.SetLabel("Preparando miniaturas…");
-                loading?.Show();
-                try
-                {
-                    imgManager.CheckThumbs(true);
-                }
-                catch (Exception error)
-                {
-                    log.Warning(error, "Presentador inició con miniaturas pendientes de generar");
-                }
-
-                loading?.SetLabel("Cargando biblioteca de canciones…");
-                songManager.Reload();
-            }
-
-            log.Information("Biblioteca lista: {Canciones} canciones, {Ilegibles} archivos ilegibles en {Milisegundos} ms",
-                songManager.SongList.Count, songManager.LoadFailures.Count, timer.ElapsedMilliseconds);
 
             string setlistFile = null;
             string songFile = null;
@@ -170,6 +166,7 @@ namespace PraiseBase.Presenter
                 }
             }
 
+            using var splash = Settings.Default.ShowLoadingScreen ? LoadingScreen.Begin() : null;
             Form mw;
             if (songFile != null)
             {
@@ -177,10 +174,23 @@ namespace PraiseBase.Presenter
             }
             else
             {
-                mw = new MainWindow(songManager, imgManager, bibleManager, songFiles, new FileSetlistStore(), setlistFile, settingsStore);
+                mw = new MainWindow(songManager, imgManager, bibleManager, songFiles, new FileSetlistStore(), setlistFile,
+                    settingsStore, prepareLibrariesOnStartup: true);
             }
+            mw.Shown += (_, _) =>
+            {
+                splash?.Dispose();
+                Application.Idle += LogFirstIdle;
+            };
+            mw.Disposed += (_, _) => Application.Idle -= LogFirstIdle;
             using (mw)
                 Application.Run(mw);
+
+            void LogFirstIdle(object sender, EventArgs e)
+            {
+                Application.Idle -= LogFirstIdle;
+                log.Information("Interfaz de {Formulario} presentada en {Milisegundos} ms", mw.Name, timer.ElapsedMilliseconds);
+            }
         }
 
         private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)

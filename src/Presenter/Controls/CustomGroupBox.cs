@@ -8,16 +8,16 @@ namespace Presentador.Controls
     public partial class CustomGroupBox : Panel
     {
         [Description("Title of the groupbox"), Category("CustomGroupBox"), DefaultValue("Title"), Localizable(true)]
-        public String Title 
-        { 
-            get 
-            { 
-                return labelTitle.Text; 
-            } 
+        public String Title
+        {
+            get
+            {
+                return labelTitle.Text;
+            }
             set
-            { 
-                labelTitle.Text = value; 
-            } 
+            {
+                labelTitle.Text = value;
+            }
         }
 
         public CustomGroupBox()

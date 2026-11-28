@@ -33,7 +33,7 @@ namespace Presentador.Persistence.OpenLyrics
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((OpenLyricsSong) obj);
+            return Equals((OpenLyricsSong)obj);
         }
 
         public override int GetHashCode()
@@ -41,14 +41,14 @@ namespace Presentador.Persistence.OpenLyrics
             unchecked
             {
                 var hashCode = (ModifiedTimestamp != null ? ModifiedTimestamp.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CreatedIn != null ? CreatedIn.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (ModifiedIn != null ? ModifiedIn.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Title != null ? Title.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (CcliIdentifier != null ? CcliIdentifier.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (ReleaseYear != null ? ReleaseYear.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Comments != null ? Comments.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (Verses != null ? Verses.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CreatedIn != null ? CreatedIn.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (ModifiedIn != null ? ModifiedIn.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Title != null ? Title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CcliIdentifier != null ? CcliIdentifier.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Copyright != null ? Copyright.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (ReleaseYear != null ? ReleaseYear.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Comments != null ? Comments.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (Verses != null ? Verses.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -106,7 +106,7 @@ namespace Presentador.Persistence.OpenLyrics
                 if (ReferenceEquals(null, obj)) return false;
                 if (ReferenceEquals(this, obj)) return true;
                 if (obj.GetType() != GetType()) return false;
-                return Equals((Verse) obj);
+                return Equals((Verse)obj);
             }
 
             public override int GetHashCode()
@@ -114,9 +114,9 @@ namespace Presentador.Persistence.OpenLyrics
                 unchecked
                 {
                     var hashCode = (Name != null ? Name.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ (Language != null ? Language.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ (Transliteration != null ? Transliteration.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ (Lines != null ? Lines.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Language != null ? Language.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Transliteration != null ? Transliteration.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (Lines != null ? Lines.GetHashCode() : 0);
                     return hashCode;
                 }
             }
@@ -162,14 +162,14 @@ namespace Presentador.Persistence.OpenLyrics
                 if (ReferenceEquals(null, obj)) return false;
                 if (ReferenceEquals(this, obj)) return true;
                 if (obj.GetType() != GetType()) return false;
-                return Equals((TextLines) obj);
+                return Equals((TextLines)obj);
             }
 
             public override int GetHashCode()
             {
                 unchecked
                 {
-                    return ((Part != null ? Part.GetHashCode() : 0)*397) ^ (Text != null ? Text.GetHashCode() : 0);
+                    return ((Part != null ? Part.GetHashCode() : 0) * 397) ^ (Text != null ? Text.GetHashCode() : 0);
                 }
             }
         }

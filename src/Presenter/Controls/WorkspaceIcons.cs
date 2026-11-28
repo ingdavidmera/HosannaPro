@@ -11,7 +11,8 @@ internal enum WorkspaceIcon
 {
     Play, Stop, Blackout, Monitor, Edit, Search, Folder, Settings, Import, ColorFilter,
     Translation, Check, Alert, Add, Up, Down, Save, Delete, Link, Unlink, Close, Chevron,
-    HideLayer, Previous, Next, Playlist, AddSlide, Duplicate
+    HideLayer, Previous, Next, Playlist, AddSlide, Duplicate, Document, Info, Globe, Image, Clock, Chart,
+    Audio, Pause, Subtitles
 }
 
 internal static class WorkspaceIcons
@@ -30,7 +31,9 @@ internal static class WorkspaceIcons
         graphics.ScaleTransform(size / 24f, size / 24f);
         using var pen = new Pen(color, 1.75f)
         {
-            StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round
+            StartCap = LineCap.Round,
+            EndCap = LineCap.Round,
+            LineJoin = LineJoin.Round
         };
         using var fill = new SolidBrush(color);
 
@@ -48,6 +51,23 @@ internal static class WorkspaceIcons
             case WorkspaceIcon.Play:
                 PointF[] play = [new(7, 3.8f), new(20, 12), new(7, 20.2f)];
                 graphics.FillPolygon(fill, play);
+                break;
+            case WorkspaceIcon.Pause:
+                graphics.FillRectangle(fill, 6, 4, 4, 16);
+                graphics.FillRectangle(fill, 14, 4, 4, 16);
+                break;
+            case WorkspaceIcon.Audio:
+                Line(new(6, 16), new(6, 6), new(19, 3), new(19, 14));
+                Line(new(6, 10), new(19, 7));
+                graphics.FillEllipse(fill, 2, 15, 5, 4);
+                graphics.FillEllipse(fill, 15, 13, 5, 4);
+                break;
+            case WorkspaceIcon.Subtitles:
+                Box(3, 5, 18, 14);
+                Line(new(6, 12), new(11, 12));
+                Line(new(14, 12), new(18, 12));
+                Line(new(6, 15), new(8, 15));
+                Line(new(11, 15), new(18, 15));
                 break;
             case WorkspaceIcon.Stop:
                 Box(5, 5, 14, 14, 2.5f);
@@ -185,6 +205,37 @@ internal static class WorkspaceIcons
             case WorkspaceIcon.Duplicate:
                 Box(8, 8, 12, 12);
                 Line(new(5, 16), new(4, 16), new(4, 4), new(16, 4), new(16, 5));
+                break;
+            case WorkspaceIcon.Document:
+                Shape(new(5, 3), new(14, 3), new(19, 8), new(19, 21), new(5, 21));
+                Line(new(14, 3), new(14, 8), new(19, 8));
+                Line(new(8, 13), new(16, 13));
+                Line(new(8, 17), new(16, 17));
+                break;
+            case WorkspaceIcon.Info:
+                graphics.DrawEllipse(pen, 3.5f, 3.5f, 17, 17);
+                graphics.FillEllipse(fill, 11, 7, 2, 2);
+                Line(new(12, 11), new(12, 16));
+                break;
+            case WorkspaceIcon.Globe:
+                graphics.DrawEllipse(pen, 3.5f, 3.5f, 17, 17);
+                graphics.DrawEllipse(pen, 8, 3.5f, 8, 17);
+                Line(new(4, 12), new(20, 12));
+                break;
+            case WorkspaceIcon.Image:
+                Box(3, 4, 18, 16);
+                graphics.FillEllipse(fill, 7, 7, 3, 3);
+                Line(new(4, 17), new(10, 12), new(13, 15), new(17, 11), new(20, 14));
+                break;
+            case WorkspaceIcon.Clock:
+                graphics.DrawEllipse(pen, 3.5f, 3.5f, 17, 17);
+                Line(new(12, 7), new(12, 12), new(16, 14.5f));
+                break;
+            case WorkspaceIcon.Chart:
+                Line(new(4, 4), new(4, 20), new(21, 20));
+                Line(new(9, 16), new(9, 11));
+                Line(new(14, 16), new(14, 7));
+                Line(new(19, 16), new(19, 9));
                 break;
         }
 

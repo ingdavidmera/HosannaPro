@@ -5,8 +5,8 @@ using Presentador.Util;
 
 namespace Presentador.Persistence.PowerPraise.Extended
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for PowerPraiseSongFileReaderTest and is intended
     ///to contain all PowerPraiseSongFileReaderTest Unit Tests
@@ -162,7 +162,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
             Song source = ExtendedPowerPraiseTestUtil.GetExpectedSongExtended();
             ExtendedPowerPraiseSong expected = ExtendedPowerPraiseTestUtil.GetExpectedExtendedPowerPraiseSong();
             ExtendedPowerPraiseSong actual = new ExtendedPowerPraiseSong();
-            
+
             mapper.Map(source, actual);
 
             // General
@@ -196,7 +196,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
 
             // Order
             Assert.AreEqual(expected.Order.Count, actual.Order.Count, "Order incomplete");
-            for (int i = 0; i < expected.Order.Count; i++) 
+            for (int i = 0; i < expected.Order.Count; i++)
             {
                 Assert.AreEqual(expected.Order[i].Caption, actual.Order[i].Caption, "Wrong verse name in verse " + i);
             }

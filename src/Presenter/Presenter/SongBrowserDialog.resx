@@ -352,7 +352,7 @@
     <value>buttonReset</value>
   </data>
   <data name="&gt;&gt;buttonReset.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonReset.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -382,7 +382,7 @@
     <value>buttonSearch</value>
   </data>
   <data name="&gt;&gt;buttonSearch.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSearch.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -556,7 +556,7 @@
     <value>buttonUseInEditor</value>
   </data>
   <data name="&gt;&gt;buttonUseInEditor.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonUseInEditor.Parent" xml:space="preserve">
     <value>$this</value>
@@ -586,7 +586,7 @@
     <value>buttonUseInSetlist</value>
   </data>
   <data name="&gt;&gt;buttonUseInSetlist.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonUseInSetlist.Parent" xml:space="preserve">
     <value>$this</value>
@@ -616,7 +616,7 @@
     <value>buttonCancel</value>
   </data>
   <data name="&gt;&gt;buttonCancel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonCancel.Parent" xml:space="preserve">
     <value>$this</value>

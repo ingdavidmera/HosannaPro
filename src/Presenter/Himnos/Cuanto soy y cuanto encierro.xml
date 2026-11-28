@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<song xmlns="http://openlyrics.info/namespace/2009/song" version="0.8" createdIn="Presentador">
+  <properties>
+    <titles><title>Cuanto soy y cuanto encierro</title></titles>
+    <authors>
+      <author type="words">Juan Bautista Cabrera</author>
+    </authors>
+    <copyright>Dominio público</copyright>
+    <verseOrder>v1 v2 v3 v4 v5</verseOrder>
+    <songbooks><songbook name="Himnos clásicos"/></songbooks>
+  </properties>
+  <lyrics>
+    <verse name="v1">
+      <lines>Cuanto soy y cuanto encierro<br/>Manifiesto es para ti;<br/>Pues tu vista escrutadora,<br/>O Señor, penetra en mí.</lines>
+    </verse>
+    <verse name="v2">
+      <lines>Si se agita mi conciencia,<br/>Tú percibes su emoción;<br/>Razonar ves a la mente,<br/>Meditar al corazón.</lines>
+    </verse>
+    <verse name="v3">
+      <lines>Ves mis dudas o esperanzas,<br/>Mi sosiego o mi inquietud,<br/>Mis tristezas o alegrías,<br/>Mi dolencia o mi salud.</lines>
+    </verse>
+    <verse name="v4">
+      <lines>Y hasta el íntimo deseo<br/>Que en mi pecho se abrigó,<br/>Sin que el labio lo expresara,<br/>En tu oído resonó.</lines>
+    </verse>
+    <verse name="v5">
+      <lines>¡Oh gran Dios! si yo contemplo<br/>Tu infinita perfección,<br/>El asombro llena mi alma,<br/>¡Se confunde mi razón!</lines>
+    </verse>
+  </lyrics>
+</song>

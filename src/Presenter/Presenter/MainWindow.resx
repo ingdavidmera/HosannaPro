@@ -145,7 +145,7 @@
     <value>buttonChooseDiaDir</value>
   </data>
   <data name="&gt;&gt;buttonChooseDiaDir.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonChooseDiaDir.Parent" xml:space="preserve">
     <value>tabPageSlideShow</value>
@@ -186,9 +186,6 @@
   <data name="buttonSongViewModeSequence.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
   </data>
-  <data name="buttonSongViewModeSequence.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
   <data name="buttonSongViewModeSequence.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -208,7 +205,7 @@
     <value>buttonSongViewModeSequence</value>
   </data>
   <data name="&gt;&gt;buttonSongViewModeSequence.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSongViewModeSequence.Parent" xml:space="preserve">
     <value>tabPage1</value>
@@ -221,9 +218,6 @@
   </metadata>
   <data name="buttonSongViewModeStructure.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
-  </data>
-  <data name="buttonSongViewModeStructure.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
   </data>
   <data name="buttonSongViewModeStructure.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -244,7 +238,7 @@
     <value>buttonSongViewModeStructure</value>
   </data>
   <data name="&gt;&gt;buttonSongViewModeStructure.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSongViewModeStructure.Parent" xml:space="preserve">
     <value>tabPage1</value>
@@ -459,7 +453,7 @@
     <value>tabPage1</value>
   </data>
   <data name="&gt;&gt;tabPage1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPage1.Parent" xml:space="preserve">
     <value>tabControlTextLayer</value>
@@ -563,7 +557,7 @@
     <value>buttonShowLiveText</value>
   </data>
   <data name="&gt;&gt;buttonShowLiveText.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonShowLiveText.Parent" xml:space="preserve">
     <value>tabPage2</value>
@@ -623,7 +617,7 @@
     <value>tabPage2</value>
   </data>
   <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
     <value>tabControlTextLayer</value>
@@ -763,42 +757,6 @@
   <data name="&gt;&gt;labelBibleSearchMsg.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <metadata name="checkBoxBibleShowVerseFromListDirectly.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="checkBoxBibleShowVerseFromListDirectly.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Bottom, Left</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.Location" type="System.Drawing.Point, System.Drawing">
-    <value>75, 295</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 17</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.TabIndex" type="System.Int32, mscorlib">
-    <value>37</value>
-  </data>
-  <data name="checkBoxBibleShowVerseFromListDirectly.Text" xml:space="preserve">
-    <value>Proyectar al seleccionar</value>
-  </data>
-  <data name="&gt;&gt;checkBoxBibleShowVerseFromListDirectly.Name" xml:space="preserve">
-    <value>checkBoxBibleShowVerseFromListDirectly</value>
-  </data>
-  <data name="&gt;&gt;checkBoxBibleShowVerseFromListDirectly.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;checkBoxBibleShowVerseFromListDirectly.Parent" xml:space="preserve">
-    <value>tabPage5</value>
-  </data>
-  <data name="&gt;&gt;checkBoxBibleShowVerseFromListDirectly.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <metadata name="buttonAddToBibleVerseList.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -891,7 +849,7 @@
     <value>buttonAddToBibleVerseList</value>
   </data>
   <data name="&gt;&gt;buttonAddToBibleVerseList.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonAddToBibleVerseList.Parent" xml:space="preserve">
     <value>tabPage5</value>
@@ -988,7 +946,7 @@
     <value>buttonRemoveFromBibleVerseList</value>
   </data>
   <data name="&gt;&gt;buttonRemoveFromBibleVerseList.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonRemoveFromBibleVerseList.Parent" xml:space="preserve">
     <value>tabPage5</value>
@@ -1191,7 +1149,7 @@
     <value>buttonBibleTextShow</value>
   </data>
   <data name="&gt;&gt;buttonBibleTextShow.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonBibleTextShow.Parent" xml:space="preserve">
     <value>tabPage5</value>
@@ -1452,7 +1410,7 @@
     <value>tabPage5</value>
   </data>
   <data name="&gt;&gt;tabPage5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPage5.Parent" xml:space="preserve">
     <value>tabControlTextLayer</value>
@@ -1581,7 +1539,7 @@
     <value>buttonStopWebVideo</value>
   </data>
   <data name="&gt;&gt;buttonStopWebVideo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonStopWebVideo.Parent" xml:space="preserve">
     <value>tabPageWebVideo</value>
@@ -1617,7 +1575,7 @@
     <value>buttonPlayWebVideo</value>
   </data>
   <data name="&gt;&gt;buttonPlayWebVideo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonPlayWebVideo.Parent" xml:space="preserve">
     <value>tabPageWebVideo</value>
@@ -1668,16 +1626,13 @@
     <value>tabPageWebVideo</value>
   </data>
   <data name="&gt;&gt;tabPageWebVideo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPageWebVideo.Parent" xml:space="preserve">
     <value>tabControlTextLayer</value>
   </data>
   <data name="&gt;&gt;tabPageWebVideo.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="tabControlTextLayer.ItemSize" type="System.Drawing.Size, System.Drawing">
-    <value>60, 25</value>
   </data>
   <data name="tabControlTextLayer.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 32</value>
@@ -1692,7 +1647,7 @@
     <value>tabControlTextLayer</value>
   </data>
   <data name="&gt;&gt;tabControlTextLayer.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabControl, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabControlTextLayer.Parent" xml:space="preserve">
     <value>customGroupBox2</value>
@@ -1932,7 +1887,7 @@
     <value>buttonClearImageHistory</value>
   </data>
   <data name="&gt;&gt;buttonClearImageHistory.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonClearImageHistory.Parent" xml:space="preserve">
     <value>tabPageImageBrowser</value>
@@ -1959,7 +1914,7 @@
     <value>tabPageImageBrowser</value>
   </data>
   <data name="&gt;&gt;tabPageImageBrowser.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPageImageBrowser.Parent" xml:space="preserve">
     <value>tabControl2</value>
@@ -2016,7 +1971,7 @@
     <value>tabPageImageHistory</value>
   </data>
   <data name="&gt;&gt;tabPageImageHistory.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPageImageHistory.Parent" xml:space="preserve">
     <value>tabControl2</value>
@@ -2073,7 +2028,7 @@
     <value>tabPageImageFavorites</value>
   </data>
   <data name="&gt;&gt;tabPageImageFavorites.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPageImageFavorites.Parent" xml:space="preserve">
     <value>tabControl2</value>
@@ -2298,7 +2253,7 @@
     <value>buttonEnableAllDias</value>
   </data>
   <data name="&gt;&gt;buttonEnableAllDias.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonEnableAllDias.Parent" xml:space="preserve">
     <value>tabPageSlideShow</value>
@@ -2328,7 +2283,7 @@
     <value>buttonDiaShow</value>
   </data>
   <data name="&gt;&gt;buttonDiaShow.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonDiaShow.Parent" xml:space="preserve">
     <value>tabPageSlideShow</value>
@@ -2358,7 +2313,7 @@
     <value>buttonDisableAllDias</value>
   </data>
   <data name="&gt;&gt;buttonDisableAllDias.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonDisableAllDias.Parent" xml:space="preserve">
     <value>tabPageSlideShow</value>
@@ -2385,16 +2340,13 @@
     <value>tabPageSlideShow</value>
   </data>
   <data name="&gt;&gt;tabPageSlideShow.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPageSlideShow.Parent" xml:space="preserve">
     <value>tabControl2</value>
   </data>
   <data name="&gt;&gt;tabPageSlideShow.ZOrder" xml:space="preserve">
     <value>3</value>
-  </data>
-  <data name="tabControl2.ItemSize" type="System.Drawing.Size, System.Drawing">
-    <value>80, 25</value>
   </data>
   <data name="tabControl2.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 32</value>
@@ -2409,7 +2361,7 @@
     <value>tabControl2</value>
   </data>
   <data name="&gt;&gt;tabControl2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabControl, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabControl2.Parent" xml:space="preserve">
     <value>customGroupBox3</value>
@@ -2472,7 +2424,7 @@
     <value>buttonResetImageQueue</value>
   </data>
   <data name="&gt;&gt;buttonResetImageQueue.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonResetImageQueue.Parent" xml:space="preserve">
     <value>customGroupBox3</value>
@@ -2537,12 +2489,6 @@
   <data name="&gt;&gt;splitContainerLayerContent.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <metadata name="menuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>172, 17</value>
-  </metadata>
-  <metadata name="menuStrip1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="liedSuchenToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
     <value>F2</value>
   </data>
@@ -2551,24 +2497,6 @@
   </data>
   <data name="liedSuchenToolStripMenuItem.Text" xml:space="preserve">
     <value>Buscar canción</value>
-  </data>
-  <data name="liededitorToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F3</value>
-  </data>
-  <data name="liededitorToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>225, 22</value>
-  </data>
-  <data name="liededitorToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Editor de canciones</value>
-  </data>
-  <data name="toolStripMenuItem3.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F4</value>
-  </data>
-  <data name="toolStripMenuItem3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>225, 22</value>
-  </data>
-  <data name="toolStripMenuItem3.Text" xml:space="preserve">
-    <value>&amp;Buscador de canciones...</value>
   </data>
   <data name="toolStripMenuItemMetadataEditor.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
     <value>F9</value>
@@ -2585,9 +2513,6 @@
   <data name="toolStripMenuItemSongStatistics.Text" xml:space="preserve">
     <value>Estadísticas de canciones</value>
   </data>
-  <data name="toolStripSeparator5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>222, 6</value>
-  </data>
   <data name="beendenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>225, 22</value>
   </data>
@@ -2599,45 +2524,6 @@
   </data>
   <data name="dateiToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;General</value>
-  </data>
-  <data name="präsentationausToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F6</value>
-  </data>
-  <data name="präsentationausToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>267, 22</value>
-  </data>
-  <data name="präsentationausToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Ocultar proyección</value>
-  </data>
-  <data name="blackoutToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F7</value>
-  </data>
-  <data name="blackoutToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>267, 22</value>
-  </data>
-  <data name="blackoutToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Pantalla negra</value>
-  </data>
-  <data name="präsentationeinToolStripMenuItem.ShortcutKeys" type="System.Windows.Forms.Keys, System.Windows.Forms">
-    <value>F8</value>
-  </data>
-  <data name="präsentationeinToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>267, 22</value>
-  </data>
-  <data name="präsentationeinToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Activar proyección</value>
-  </data>
-  <data name="toolStripSeparator16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>264, 6</value>
-  </data>
-  <data name="toolStripMenuItemChromaKeying.Size" type="System.Drawing.Size, System.Drawing">
-    <value>267, 22</value>
-  </data>
-  <data name="toolStripMenuItemChromaKeying.Text" xml:space="preserve">
-    <value>Clave de croma (pantalla azul/verde)</value>
-  </data>
-  <data name="toolStripSeparator11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>264, 6</value>
   </data>
   <data name="bildschirmeSuchenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>267, 22</value>
@@ -2720,20 +2606,11 @@
   <data name="importToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Importar</value>
   </data>
-  <data name="optionenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>216, 22</value>
-  </data>
-  <data name="optionenToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Configuración...</value>
-  </data>
   <data name="spracheToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 22</value>
   </data>
   <data name="spracheToolStripMenuItem.Text" xml:space="preserve">
     <value>Idioma</value>
-  </data>
-  <data name="toolStripSeparator2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 6</value>
   </data>
   <data name="datenverzeichnisToolStripMenuItem1.Size" type="System.Drawing.Size, System.Drawing">
     <value>180, 22</value>
@@ -2767,9 +2644,6 @@
   </data>
   <data name="datenverzeichnisÖffnenToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Directorios</value>
-  </data>
-  <data name="toolStripSeparator9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 6</value>
   </data>
   <data name="liederlisteNeuLadenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 22</value>
@@ -2816,17 +2690,11 @@
   <data name="webToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Web</value>
   </data>
-  <data name="toolStripSeparator7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 6</value>
-  </data>
   <data name="toolStripMenuItemLogFile.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 22</value>
   </data>
   <data name="toolStripMenuItemLogFile.Text" xml:space="preserve">
     <value>Mostrar archivo de registro</value>
-  </data>
-  <data name="toolStripSeparator3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 6</value>
   </data>
   <data name="infoToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 22</value>
@@ -2839,30 +2707,6 @@
   </data>
   <data name="toolStripMenuItem1.Text" xml:space="preserve">
     <value>A&amp;yuda</value>
-  </data>
-  <data name="menuStrip1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="menuStrip1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1008, 24</value>
-  </data>
-  <data name="menuStrip1.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="menuStrip1.Text" xml:space="preserve">
-    <value>menuStrip1</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Name" xml:space="preserve">
-    <value>menuStrip1</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.MenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;menuStrip1.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <metadata name="tabControl1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -2904,7 +2748,7 @@
     <value>buttonOpenSetList</value>
   </data>
   <data name="&gt;&gt;buttonOpenSetList.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonOpenSetList.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -2973,7 +2817,7 @@
     <value>buttonSaveSetList</value>
   </data>
   <data name="&gt;&gt;buttonSaveSetList.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSaveSetList.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3012,7 +2856,7 @@
     <value>buttonSetListAdd</value>
   </data>
   <data name="&gt;&gt;buttonSetListAdd.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSetListAdd.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3051,7 +2895,7 @@
     <value>buttonSetListUp</value>
   </data>
   <data name="&gt;&gt;buttonSetListUp.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSetListUp.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3090,7 +2934,7 @@
     <value>buttonSetListClear</value>
   </data>
   <data name="&gt;&gt;buttonSetListClear.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSetListClear.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3129,7 +2973,7 @@
     <value>buttonSetListDown</value>
   </data>
   <data name="&gt;&gt;buttonSetListDown.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSetListDown.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3168,7 +3012,7 @@
     <value>buttonSetListRem</value>
   </data>
   <data name="&gt;&gt;buttonSetListRem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonSetListRem.Parent" xml:space="preserve">
     <value>tabPage3</value>
@@ -3195,7 +3039,7 @@
     <value>tabPage3</value>
   </data>
   <data name="&gt;&gt;tabPage3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPage3.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -3255,16 +3099,13 @@
     <value>tabPage4</value>
   </data>
   <data name="&gt;&gt;tabPage4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabPage, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabPage4.Parent" xml:space="preserve">
     <value>tabControl1</value>
   </data>
   <data name="&gt;&gt;tabPage4.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="tabControl1.ItemSize" type="System.Drawing.Size, System.Drawing">
-    <value>46, 25</value>
   </data>
   <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
     <value>3, 32</value>
@@ -3279,7 +3120,7 @@
     <value>tabControl1</value>
   </data>
   <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraTab.XtraTabControl, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
     <value>customGroupBox1</value>
@@ -3474,9 +3315,6 @@
   <data name="toolStripButtonProjectionOn.Text" xml:space="preserve">
     <value>Activar proyección</value>
   </data>
-  <data name="toolStripSeparator1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 43</value>
-  </data>
   <data name="toolStripButton5.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
@@ -3578,15 +3416,6 @@
   <data name="toolStripButtonDisplaySettings.Text" xml:space="preserve">
     <value>Configuración de pantalla</value>
   </data>
-  <metadata name="toolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>287, 17</value>
-  </metadata>
-  <metadata name="toolStrip1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="toolStripSeparator17.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 43</value>
-  </data>
   <data name="toolStripButtonChromaKeying.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
@@ -3595,36 +3424,6 @@
   </data>
   <data name="toolStripButtonChromaKeying.Text" xml:space="preserve">
     <value>Clave de croma (pantalla azul o verde)</value>
-  </data>
-  <data name="textToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>131, 22</value>
-  </data>
-  <data name="textToolStripMenuItem.Text" xml:space="preserve">
-    <value>Texto...</value>
-  </data>
-  <data name="lieddateiToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>131, 22</value>
-  </data>
-  <data name="lieddateiToolStripMenuItem.Text" xml:space="preserve">
-    <value>Archivo de canción...</value>
-  </data>
-  <data name="toolStripButtonImportFile.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
-    <value>Magenta</value>
-  </data>
-  <data name="toolStripButtonImportFile.Size" type="System.Drawing.Size, System.Drawing">
-    <value>52, 40</value>
-  </data>
-  <data name="toolStripButtonImportFile.Text" xml:space="preserve">
-    <value>Importar canción</value>
-  </data>
-  <data name="toolStripButtonImportFile.ToolTipText" xml:space="preserve">
-    <value>Importar canción...</value>
-  </data>
-  <data name="toolStripSeparator4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 43</value>
-  </data>
-  <data name="toolStripSeparator8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>6, 43</value>
   </data>
   <data name="toolStripButtonToggleTranslationText.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -3703,30 +3502,6 @@
   </data>
   <data name="toolStripButtonQA.Text" xml:space="preserve">
     <value>Control de calidad y comentarios</value>
-  </data>
-  <data name="toolStrip1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 24</value>
-  </data>
-  <data name="toolStrip1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1008, 43</value>
-  </data>
-  <data name="toolStrip1.TabIndex" type="System.Int32, mscorlib">
-    <value>21</value>
-  </data>
-  <data name="toolStrip1.Text" xml:space="preserve">
-    <value>toolStrip1</value>
-  </data>
-  <data name="&gt;&gt;toolStrip1.Name" xml:space="preserve">
-    <value>toolStrip1</value>
-  </data>
-  <data name="&gt;&gt;toolStrip1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStrip1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;toolStrip1.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <metadata name="customGroupBox1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -3842,9 +3617,6 @@
   <data name="buttonToggleLayerMode.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
-  <data name="buttonToggleLayerMode.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
   <data name="buttonToggleLayerMode.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 8.25pt</value>
   </data>
@@ -3879,7 +3651,7 @@
     <value>buttonToggleLayerMode</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayerMode.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayerMode.Parent" xml:space="preserve">
     <value>customGroupBox1</value>
@@ -4012,7 +3784,7 @@
     <value>buttonToggleLayer2</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayer2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayer2.Parent" xml:space="preserve">
     <value>customGroupBox1</value>
@@ -4106,7 +3878,7 @@
     <value>buttonToggleLayer1</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayer1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>DevExpress.XtraEditors.SimpleButton, DevExpress.XtraEditors.v26.1</value>
   </data>
   <data name="&gt;&gt;buttonToggleLayer1.Parent" xml:space="preserve">
     <value>customGroupBox1</value>
@@ -6465,7 +6237,7 @@
     <value>CenterScreen</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>iNextsoft - Presentador de alabanzas y pasajes bíblicos</value>
+    <value>HosannaPro · iNextsoft</value>
   </data>
   <data name="&gt;&gt;titelToolStripMenuItem.Name" xml:space="preserve">
     <value>titelToolStripMenuItem</value>
@@ -6527,18 +6299,6 @@
   <data name="&gt;&gt;liedSuchenToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;liededitorToolStripMenuItem.Name" xml:space="preserve">
-    <value>liededitorToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;liededitorToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripMenuItem3.Name" xml:space="preserve">
-    <value>toolStripMenuItem3</value>
-  </data>
-  <data name="&gt;&gt;toolStripMenuItem3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripMenuItemMetadataEditor.Name" xml:space="preserve">
     <value>toolStripMenuItemMetadataEditor</value>
   </data>
@@ -6551,12 +6311,6 @@
   <data name="&gt;&gt;toolStripMenuItemSongStatistics.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;toolStripSeparator5.Name" xml:space="preserve">
-    <value>toolStripSeparator5</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;beendenToolStripMenuItem.Name" xml:space="preserve">
     <value>beendenToolStripMenuItem</value>
   </data>
@@ -6568,42 +6322,6 @@
   </data>
   <data name="&gt;&gt;präsentationToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;präsentationausToolStripMenuItem.Name" xml:space="preserve">
-    <value>präsentationausToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;präsentationausToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;blackoutToolStripMenuItem.Name" xml:space="preserve">
-    <value>blackoutToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;blackoutToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;präsentationeinToolStripMenuItem.Name" xml:space="preserve">
-    <value>präsentationeinToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;präsentationeinToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator16.Name" xml:space="preserve">
-    <value>toolStripSeparator16</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator16.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripMenuItemChromaKeying.Name" xml:space="preserve">
-    <value>toolStripMenuItemChromaKeying</value>
-  </data>
-  <data name="&gt;&gt;toolStripMenuItemChromaKeying.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator11.Name" xml:space="preserve">
-    <value>toolStripSeparator11</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator11.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;bildschirmeSuchenToolStripMenuItem.Name" xml:space="preserve">
     <value>bildschirmeSuchenToolStripMenuItem</value>
@@ -6695,23 +6413,11 @@
   <data name="&gt;&gt;einstellungenToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;optionenToolStripMenuItem.Name" xml:space="preserve">
-    <value>optionenToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;optionenToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;spracheToolStripMenuItem.Name" xml:space="preserve">
     <value>spracheToolStripMenuItem</value>
   </data>
   <data name="&gt;&gt;spracheToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator2.Name" xml:space="preserve">
-    <value>toolStripSeparator2</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;datenverzeichnisÖffnenToolStripMenuItem.Name" xml:space="preserve">
     <value>datenverzeichnisÖffnenToolStripMenuItem</value>
@@ -6748,12 +6454,6 @@
   </data>
   <data name="&gt;&gt;setlistenToolStripMenuItem1.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator9.Name" xml:space="preserve">
-    <value>toolStripSeparator9</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;liederlisteNeuLadenToolStripMenuItem.Name" xml:space="preserve">
     <value>liederlisteNeuLadenToolStripMenuItem</value>
@@ -6797,23 +6497,11 @@
   <data name="&gt;&gt;webToolStripMenuItem.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;toolStripSeparator7.Name" xml:space="preserve">
-    <value>toolStripSeparator7</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripMenuItemLogFile.Name" xml:space="preserve">
     <value>toolStripMenuItemLogFile</value>
   </data>
   <data name="&gt;&gt;toolStripMenuItemLogFile.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator3.Name" xml:space="preserve">
-    <value>toolStripSeparator3</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;infoToolStripMenuItem.Name" xml:space="preserve">
     <value>infoToolStripMenuItem</value>
@@ -6857,12 +6545,6 @@
   <data name="&gt;&gt;toolStripButtonProjectionOn.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;toolStripSeparator1.Name" xml:space="preserve">
-    <value>toolStripSeparator1</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripButton5.Name" xml:space="preserve">
     <value>toolStripButton5</value>
   </data>
@@ -6893,47 +6575,11 @@
   <data name="&gt;&gt;toolStripButtonDisplaySettings.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;toolStripSeparator17.Name" xml:space="preserve">
-    <value>toolStripSeparator17</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator17.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;toolStripButtonChromaKeying.Name" xml:space="preserve">
     <value>toolStripButtonChromaKeying</value>
   </data>
   <data name="&gt;&gt;toolStripButtonChromaKeying.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripButtonImportFile.Name" xml:space="preserve">
-    <value>toolStripButtonImportFile</value>
-  </data>
-  <data name="&gt;&gt;toolStripButtonImportFile.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSplitButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;textToolStripMenuItem.Name" xml:space="preserve">
-    <value>textToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;textToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;lieddateiToolStripMenuItem.Name" xml:space="preserve">
-    <value>lieddateiToolStripMenuItem</value>
-  </data>
-  <data name="&gt;&gt;lieddateiToolStripMenuItem.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripMenuItem, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator4.Name" xml:space="preserve">
-    <value>toolStripSeparator4</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator8.Name" xml:space="preserve">
-    <value>toolStripSeparator8</value>
-  </data>
-  <data name="&gt;&gt;toolStripSeparator8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ToolStripSeparator, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;toolStripButtonToggleTranslationText.Name" xml:space="preserve">
     <value>toolStripButtonToggleTranslationText</value>
@@ -7003,8 +6649,5 @@
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>MainWindow</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>Presentador.Forms.LocalizableForm, Presentador, Version=1.5.0.0, Culture=neutral, PublicKeyToken=null</value>
   </data>
 </root>

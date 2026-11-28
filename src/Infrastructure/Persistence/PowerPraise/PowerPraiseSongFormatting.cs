@@ -107,7 +107,7 @@ namespace Presentador.Persistence.PowerPraise
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((PowerPraiseSongFormatting) obj);
+            return Equals((PowerPraiseSongFormatting)obj);
         }
 
         public override int GetHashCode()
@@ -115,18 +115,18 @@ namespace Presentador.Persistence.PowerPraise
             unchecked
             {
                 var hashCode = MainText.GetHashCode();
-                hashCode = (hashCode*397) ^ TranslationText.GetHashCode();
-                hashCode = (hashCode*397) ^ CopyrightText.GetHashCode();
-                hashCode = (hashCode*397) ^ SourceText.GetHashCode();
-                hashCode = (hashCode*397) ^ Outline.GetHashCode();
-                hashCode = (hashCode*397) ^ Shadow.GetHashCode();
-                hashCode = (hashCode*397) ^ MainLineSpacing;
-                hashCode = (hashCode*397) ^ TranslationLineSpacing;
-                hashCode = (hashCode*397) ^ (TextOrientation != null ? TextOrientation.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (int) TranslationPosition;
-                hashCode = (hashCode*397) ^ (int) CopyrightTextPosition;
-                hashCode = (hashCode*397) ^ (int) SourceTextPosition;
-                hashCode = (hashCode*397) ^ Borders.GetHashCode();
+                hashCode = (hashCode * 397) ^ TranslationText.GetHashCode();
+                hashCode = (hashCode * 397) ^ CopyrightText.GetHashCode();
+                hashCode = (hashCode * 397) ^ SourceText.GetHashCode();
+                hashCode = (hashCode * 397) ^ Outline.GetHashCode();
+                hashCode = (hashCode * 397) ^ Shadow.GetHashCode();
+                hashCode = (hashCode * 397) ^ MainLineSpacing;
+                hashCode = (hashCode * 397) ^ TranslationLineSpacing;
+                hashCode = (hashCode * 397) ^ (TextOrientation != null ? TextOrientation.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (int)TranslationPosition;
+                hashCode = (hashCode * 397) ^ (int)CopyrightTextPosition;
+                hashCode = (hashCode * 397) ^ (int)SourceTextPosition;
+                hashCode = (hashCode * 397) ^ Borders.GetHashCode();
                 return hashCode;
             }
         }
@@ -171,7 +171,7 @@ namespace Presentador.Persistence.PowerPraise
             public override bool Equals(object obj)
             {
                 if (ReferenceEquals(null, obj)) return false;
-                return obj is FontFormatting && Equals((FontFormatting) obj);
+                return obj is FontFormatting && Equals((FontFormatting)obj);
             }
 
             public override int GetHashCode()
@@ -179,9 +179,9 @@ namespace Presentador.Persistence.PowerPraise
                 unchecked
                 {
                     var hashCode = (Font != null ? Font.GetHashCode() : 0);
-                    hashCode = (hashCode*397) ^ Color.GetHashCode();
-                    hashCode = (hashCode*397) ^ OutlineWidth;
-                    hashCode = (hashCode*397) ^ ShadowDistance;
+                    hashCode = (hashCode * 397) ^ Color.GetHashCode();
+                    hashCode = (hashCode * 397) ^ OutlineWidth;
+                    hashCode = (hashCode * 397) ^ ShadowDistance;
                     return hashCode;
                 }
             }
@@ -214,14 +214,14 @@ namespace Presentador.Persistence.PowerPraise
             public override bool Equals(object obj)
             {
                 if (ReferenceEquals(null, obj)) return false;
-                return obj is OutlineFormatting && Equals((OutlineFormatting) obj);
+                return obj is OutlineFormatting && Equals((OutlineFormatting)obj);
             }
 
             public override int GetHashCode()
             {
                 unchecked
                 {
-                    return (Enabled.GetHashCode()*397) ^ Color.GetHashCode();
+                    return (Enabled.GetHashCode() * 397) ^ Color.GetHashCode();
                 }
             }
 
@@ -258,7 +258,7 @@ namespace Presentador.Persistence.PowerPraise
             public override bool Equals(object obj)
             {
                 if (ReferenceEquals(null, obj)) return false;
-                return obj is ShadowFormatting && Equals((ShadowFormatting) obj);
+                return obj is ShadowFormatting && Equals((ShadowFormatting)obj);
             }
 
             public override int GetHashCode()
@@ -266,8 +266,8 @@ namespace Presentador.Persistence.PowerPraise
                 unchecked
                 {
                     var hashCode = Enabled.GetHashCode();
-                    hashCode = (hashCode*397) ^ Direction;
-                    hashCode = (hashCode*397) ^ Color.GetHashCode();
+                    hashCode = (hashCode * 397) ^ Direction;
+                    hashCode = (hashCode * 397) ^ Color.GetHashCode();
                     return hashCode;
                 }
             }
@@ -327,7 +327,7 @@ namespace Presentador.Persistence.PowerPraise
             public override bool Equals(object obj)
             {
                 if (ReferenceEquals(null, obj)) return false;
-                return obj is TextBorders && Equals((TextBorders) obj);
+                return obj is TextBorders && Equals((TextBorders)obj);
             }
 
             public override int GetHashCode()
@@ -335,12 +335,12 @@ namespace Presentador.Persistence.PowerPraise
                 unchecked
                 {
                     var hashCode = TextLeft;
-                    hashCode = (hashCode*397) ^ TextTop;
-                    hashCode = (hashCode*397) ^ TextBottom;
-                    hashCode = (hashCode*397) ^ CopyrightBottom;
-                    hashCode = (hashCode*397) ^ SourceTop;
-                    hashCode = (hashCode*397) ^ SourceRight;
-                    hashCode = (hashCode*397) ^ TextRight;
+                    hashCode = (hashCode * 397) ^ TextTop;
+                    hashCode = (hashCode * 397) ^ TextBottom;
+                    hashCode = (hashCode * 397) ^ CopyrightBottom;
+                    hashCode = (hashCode * 397) ^ SourceTop;
+                    hashCode = (hashCode * 397) ^ SourceRight;
+                    hashCode = (hashCode * 397) ^ TextRight;
                     return hashCode;
                 }
             }

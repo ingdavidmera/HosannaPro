@@ -21,7 +21,7 @@ public class BibleFilesTests
             var files = new ZefaniaBibleFiles(Path.Combine(AppContext.BaseDirectory, "Biblias"));
             var manager = new BibleManager(directory.FullName, files);
             manager.LoadBibleInfo();
-            var entry = manager.BibleList.Single();
+            var entry = manager.BibleList.Single(edition => edition.Value.Bible.Title == "Reina-Valera 1909");
             Assert.AreEqual("Reina-Valera 1909", entry.Value.Bible.Title);
             Assert.IsTrue(manager.LoadBibleData(entry.Key));
             Assert.AreEqual(66, entry.Value.Bible.Books.Count);
@@ -29,7 +29,33 @@ public class BibleFilesTests
             Assert.IsTrue(verses > 31_000, $"Versículos encontrados: {verses}");
             var result = manager.SearchPassage(entry.Value.Bible, "Juan 3:16");
             Assert.AreEqual(BibleManager.BiblePassageSearchStatus.Found, result.Status);
+            StringAssert.Contains(result.Passage.Verse.Text, "Dios al mundo");
             StringAssert.Contains(result.Passage.Verse.Text, "unigénito");
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void ReinaValeraGomezIncluidaContieneLosLibrosCompletosYConservaSuAtribucion()
+    {
+        var directory = Directory.CreateTempSubdirectory("Presentador-rvg-");
+        try
+        {
+            var manager = new BibleManager(directory.FullName, new ZefaniaBibleFiles(Path.Combine(AppContext.BaseDirectory, "Biblias")));
+            manager.LoadBibleInfo();
+            var key = ZefaniaBibleFiles.DefaultEditionId;
+            var bible = manager.BibleList[key].Bible;
+            Assert.AreEqual("Reina-Valera Gómez 2023", bible.Title);
+            StringAssert.Contains(bible.Publisher, "Humberto Gómez Caballero");
+            Assert.IsTrue(manager.LoadBibleData(key));
+            Assert.AreEqual(66, bible.Books.Count);
+            Assert.IsGreaterThan(31_000, bible.Books.SelectMany(book => book.Chapters).Sum(chapter => chapter.Verses.Count));
+            var result = manager.SearchPassage(bible, "Juan 3:16–18");
+            Assert.AreEqual(BibleManager.BiblePassageSearchStatus.Found, result.Status);
+            Assert.AreEqual(18, result.Passage.EndVerse.Number);
         }
         finally
         {

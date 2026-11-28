@@ -1,17 +1,20 @@
-﻿using System.ComponentModel;
-using System;
+﻿using System;
+using System.ComponentModel;
 using System.IO;
 using System.Windows.Forms;
+using Presentador.Controls;
 
 namespace Presentador.Forms
 {
-    public partial class TextFileViewer : Form
+    public partial class TextFileViewer : DevExpress.XtraEditors.XtraForm
     {
         private string _filePath;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string FilePath {
-            get {
+        public string FilePath
+        {
+            get
+            {
                 return _filePath;
             }
             set
@@ -38,11 +41,10 @@ namespace Presentador.Forms
         public TextFileViewer()
         {
             InitializeComponent();
-        }
-
-        private void TextFileViewer_Load(object sender, EventArgs e)
-        {
-
+            Padding = new Padding(10);
+            textBoxContent.Dock = DockStyle.Fill;
+            WorkspaceStyle.AddDialogActions(this, buttonClose);
+            CancelButton = buttonClose;
         }
     }
 }

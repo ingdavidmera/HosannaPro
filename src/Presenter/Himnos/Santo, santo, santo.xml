@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<song xmlns="http://openlyrics.info/namespace/2009/song" version="0.8" createdIn="Presentador">
+  <properties>
+    <titles><title>Santo, santo, santo</title></titles>
+    <authors>
+      <author type="words">Reginald Heber</author>
+      <author type="translation" lang="es">Juan Bautista Cabrera</author>
+    </authors>
+    <copyright>Dominio público</copyright>
+    <verseOrder>v1 v2 v3 v4 v5</verseOrder>
+    <songbooks><songbook name="Himnos clásicos"/></songbooks>
+  </properties>
+  <lyrics>
+    <verse name="v1">
+      <lines>¡Santo! ¡Santo! ¡Santo! Señor Omnipotente,<br/>Siempre el labio mío loores te dará;<br/>¡Santo! ¡Santo! ¡Santo! Te adoro reverente,<br/>Dios en tres personas, bendita Trinidad.</lines>
+    </verse>
+    <verse name="v2">
+      <lines>¡Santo! ¡Santo! ¡Santo! En numeroso coro,<br/>Santos escogidos te adoran con fervor,<br/>De alegría llenos, y sus coronas de oro<br/>Rinden ante el trono glorioso del Señor.</lines>
+    </verse>
+    <verse name="v3">
+      <lines>¡Santo! ¡Santo! ¡Santo! La inmensa muchedumbre,<br/>De ángeles que cumplen tu santa voluntad,<br/>Ante ti se postra bañada con tu lumbre,<br/>Ante ti que has sido, que eres y serás.</lines>
+    </verse>
+    <verse name="v4">
+      <lines>¡Santo! ¡Santo! ¡Santo! Por más que estés velado,<br/>E imposible sea tu gloria contemplar,<br/>Santo tu eres solo y nada hay a tu lado,<br/>En poder perfecto, pureza y caridad.</lines>
+    </verse>
+    <verse name="v5">
+      <lines>¡Santo! ¡Santo! ¡Santo! La gloria de tu nombre,<br/>Vemos en tus obras en cielo, tierra y más.<br/>¡Santo! ¡Santo! ¡Santo! Te adorara todo hombre,<br/>Dios en tres personas, bendita Trinidad.</lines>
+    </verse>
+  </lyrics>
+</song>

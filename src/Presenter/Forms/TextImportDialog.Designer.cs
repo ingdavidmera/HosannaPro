@@ -30,10 +30,10 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TextImportDialog));
-            this.textBoxContent = new System.Windows.Forms.TextBox();
+            this.textBoxContent = new DevExpress.XtraEditors.MemoEdit();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.buttonCancel = new System.Windows.Forms.Button();
-            this.buttonImport = new System.Windows.Forms.Button();
+            this.buttonCancel = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonImport = new DevExpress.XtraEditors.SimpleButton();
             this.SuspendLayout();
             // 
             // textBoxContent
@@ -52,13 +52,11 @@
             resources.ApplyResources(this.buttonCancel, "buttonCancel");
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
             // 
             // buttonImport
             // 
             resources.ApplyResources(this.buttonImport, "buttonImport");
             this.buttonImport.Name = "buttonImport";
-            this.buttonImport.UseVisualStyleBackColor = true;
             this.buttonImport.Click += new System.EventHandler(this.buttonImport_Click);
             // 
             // TextImportDialog
@@ -81,9 +79,9 @@
 
         #endregion
 
-        private System.Windows.Forms.TextBox textBoxContent;
+        private DevExpress.XtraEditors.MemoEdit textBoxContent;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.Button buttonCancel;
-        private System.Windows.Forms.Button buttonImport;
+        private DevExpress.XtraEditors.SimpleButton buttonCancel;
+        private DevExpress.XtraEditors.SimpleButton buttonImport;
     }
 }

@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -23,12 +21,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraTab;
 using Presentador.Controls;
 using Presentador.Editor;
 using Presentador.Forms;
@@ -38,12 +40,12 @@ using Presentador.Model;
 using Presentador.Model.Bible;
 using Presentador.Model.Song;
 using Presentador.Persistence;
-using Presentador.Setlists;
+using Presentador.Persistence.ZefaniaXML;
 using Presentador.Projection;
 using Presentador.Properties;
+using Presentador.Setlists;
 using Presentador.Util;
 using Timer = System.Windows.Forms.Timer;
-using System.ComponentModel;
 
 namespace Presentador
 {
@@ -52,7 +54,7 @@ namespace Presentador
     /// gui of this software, including the songlist,
     /// setlist, imagelist and the diashow interface.
     /// </summary>
-    public partial class MainWindow : Form
+    public partial class MainWindow : RibbonForm
     {
 
         private static Serilog.ILogger log => Serilog.Log.ForContext(typeof(MainWindow));
@@ -61,6 +63,9 @@ namespace Presentador
         private List<String> _imageSearchResults;
 
         private bool _linkLayers = true;
+        private MusicianView _musicianView;
+        private string _musicianSection;
+        private string _musicianLyrics;
 
         private SongEditor _songEditor;
 
@@ -76,9 +81,11 @@ namespace Presentador
         private readonly ImageManager _imgManager;
 
         private readonly BibleManager _bibleManager;
+        private readonly bool _prepareLibrariesOnStartup;
 
         public MainWindow(SongManager songManager, ImageManager imgManager, BibleManager bibleManager,
-            ISongFiles songFiles, ISetlistStore setlistStore, string setlistFile, IUserSettingsStore settingsStore = null)
+            ISongFiles songFiles, ISetlistStore setlistStore, string setlistFile, IUserSettingsStore settingsStore = null,
+            bool prepareLibrariesOnStartup = false)
         {
             _songManager = songManager;
             _imgManager = imgManager;
@@ -88,11 +95,16 @@ namespace Presentador
             _setlistStore = setlistStore;
             _settingsStore = settingsStore;
             _setlist = new SetlistSession(setlistStore);
+            _prepareLibrariesOnStartup = prepareLibrariesOnStartup;
+            if (prepareLibrariesOnStartup)
+                _startupStatus = LoadingSongsStatus;
 
             InitializeComponent();
+            SuspendLayout();
             _originalFormTitle = Text;
             InitializeAppearance();
             ConfigureMaintenanceMenu();
+            InitializeRibbon();
             RefreshSetlist();
 
             Size = Settings.Default.MainWindowSize;
@@ -101,8 +113,8 @@ namespace Presentador
             LoadSetListIfExists(setlistFile);
 
             songDetailElement.ImageManager = imgManager;
-
-            songDetailElement.AvailableSongCaption = Settings.Default.SongParts;
+            WorkspaceStyle.ApplyInitialFormColors(this);
+            ResumeLayout(performLayout: true);
         }
 
         /// <summary>
@@ -112,13 +124,6 @@ namespace Presentador
         /// <param name="e"></param>
         private void Form1_Load(object sender, EventArgs e)
         {
-            ProjectionManager.Instance.MonitorScreens(this);
-
-            var newThread = new Thread(DoUpdateCheck) { Name = "UpdateChecker" };
-            newThread.Start();
-
-            LoadBiblesInBackground();
-
             WindowState = Settings.Default.ViewerWindowState;
             //Text += " " + Assembly.GetExecutingAssembly().GetName().Version;
 
@@ -133,10 +138,9 @@ namespace Presentador
             splitContainerLayerContent.Panel1Collapsed = !Settings.Default.MainWindowForegroundSectionShown;
             splitContainerLayerContent.Panel2Collapsed = !Settings.Default.MainWindowBackgroundSectionShown;
 
-            tabControl1.SelectedTab = tabPage3;
-            LoadSongList();
-
-            ImageTreeViewInit();
+            tabControl1.SelectedTabPage = tabPage3;
+            if (!_prepareLibrariesOnStartup)
+                LoadSongList();
 
             trackBarFadeTime.Value = Settings.Default.ProjectionFadeTime / 500;
             labelFadeTime.Text = (trackBarFadeTime.Value * 0.5) + @" s";
@@ -161,15 +165,13 @@ namespace Presentador
 
             UpdatePresenterSongViewModeButtons(Settings.Default.PresenterSongViewMode);
 
-            ProjectionManager.Instance.ProjectionChanged += Instance_ProjectionChanged;
-
-            listViewBibleVerses.AutoResizeColumn(0, ColumnHeaderAutoResizeStyle.HeaderSize);
-
             checkBoxBibleAutoShowVerse.Checked = Settings.Default.AutoShowBibleVerse;
 
-            comboBoxWebVideoService.DataSource = Enum.GetValues(typeof(WebVideoService));
+            comboBoxWebVideoService.Properties.Items.Clear();
+            comboBoxWebVideoService.Properties.Items.AddRange(Enum.GetValues<WebVideoService>().Cast<object>().ToArray());
+            comboBoxWebVideoService.SelectedIndex = 0;
 
-            ToggleChromaKeying(Settings.Default.ChromaKeyingEnabled);
+            toolStripButtonChromaKeying.Checked = Settings.Default.ChromaKeyingEnabled;
         }
 
         #region SongEditor
@@ -248,48 +250,6 @@ namespace Presentador
 
         #endregion
 
-        #region UpdateCheck
-
-        /// <summary>
-        /// Checks if there is an update available. If yes, shows an info message
-        /// </summary>
-        void DoUpdateCheck()
-        {
-            UpdateChecker uc = new UpdateChecker();
-            UpdateInformation ui = uc.GetNewVersion(Settings.Default.UpdateCheckUrl);
-            if (ui.UpdateAvailable)
-            {
-                // Return if user already has hidden notifications about this update
-                if (Settings.Default.HideUpdateVersion != String.Empty)
-                {
-                    Version hideVer = new Version(Settings.Default.HideUpdateVersion);
-                    if (hideVer == ui.OnlineVersion)
-                    {
-                        return;
-                    }
-                }
-
-                // ask the user if he would like to download the new version
-                UpdateCheckDialog ucdlg = new UpdateCheckDialog(ui);
-                if (ucdlg.ShowDialog() == DialogResult.Yes)
-                {
-                    // navigate the default web browser to our app
-                    // homepage (the url comes from the xml content)
-                    WindowsShell.Open(ui.DownloadUrl);
-                }
-                else
-                {
-                    if (ucdlg.HideNotification)
-                    {
-                        Settings.Default.HideUpdateVersion = ui.OnlineVersion.ToString();
-                        Settings.Default.Save();
-                    }
-                }
-            }
-        }
-
-        #endregion
-
         void Instance_ProjectionChanged(object sender, ProjectionManager.ProjectionChangedEventArgs e)
         {
             var previous = pictureBoxbeamerPreview.Image;
@@ -304,7 +264,7 @@ namespace Presentador
 
         private void infoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var ab = new AboutDialog(Settings.Default.UpdateCheckUrl, Settings.Default.AuthorInfo);
+            using var ab = new AboutDialog();
             ab.ShowDialog(this);
         }
 
@@ -322,82 +282,61 @@ namespace Presentador
             SearchSongs(null);
         }
 
+        private GridView _songLibraryView;
+        private bool _searchingLibrary;
+        private LibrarySongRow _librarySelection;
+
+        private sealed record LibrarySongRow(string Key, string Title)
+        {
+            public override string ToString() => Title;
+        }
+
         private void SearchSongs(string needle)
         {
-            listViewSongs.BeginUpdate();
-            listViewSongs.SuspendLayout();
-            listViewSongs.Items.Clear();
-
-            var lviList = new List<ListViewItem>();
-
-            // Fill list of songs
-            int cnt = 0;
-            if (!string.IsNullOrEmpty(needle))
+            var songs = string.IsNullOrEmpty(needle) ? _songManager.SongList : _songManager.GetSearchResults(needle, Settings.Default.SongSearchMode);
+            var rows = songs.Select(song => new LibrarySongRow(song.Key, song.Value.Song.Title)).ToList();
+            _searchingLibrary = true;
+            try
             {
-                // Search matching songs
-                foreach (var elem in _songManager.GetSearchResults(needle, Settings.Default.SongSearchMode))
-                {
-                    var lvi = new ListViewItem(elem.Value.Song.Title)
-                    {
-                        Tag = elem.Key
-                    };
-                    lviList.Add(lvi);
-                    cnt++;
-                }
+                listViewSongs.DataSource = rows;
+                _songLibraryView.FocusedRowHandle = rows.Count == 1 ? 0 : DevExpress.XtraGrid.GridControl.InvalidRowHandle;
             }
-            else
+            finally
             {
-                // Load all songs
-                foreach (var elem in _songManager.SongList)
-                {
-                    var lvi = new ListViewItem(elem.Value.Song.Title)
-                    {
-                        Tag = elem.Key
-                    };
-                    lviList.Add(lvi);
-                    cnt++;
-                }
+                _searchingLibrary = false;
             }
-            listViewSongs.Items.AddRange(lviList.ToArray());
-
-            // If only one song remains, set this as current song
-            if (cnt == 1)
-                listViewSongs.Items[0].Selected = true;
-
-            listViewSongs.Columns[0].Width = -2;
-            listViewSongs.ResumeLayout();
-            listViewSongs.EndUpdate();
-            _emptySongList.Text = string.IsNullOrWhiteSpace(needle)
-                ? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
-                : "No hay resultados. Prueba con otras palabras.";
-            _emptySongList.Visible = cnt == 0;
+            _librarySelection = rows.Count == 1 ? rows[0] : null;
+            ShowSelectedLibrarySong();
+            _emptySongList.Text = _startupStatus == LoadingSongsStatus && rows.Count == 0
+                ? LoadingSongsStatus
+                : string.IsNullOrWhiteSpace(needle)
+                    ? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
+                    : "No hay resultados. Prueba con otras palabras.";
+            _emptySongList.Visible = rows.Count == 0;
         }
 
         private void ToggleProjection(object sender, EventArgs e)
         {
             // Disable projection
-            if (((ToolStripItem)sender).Name == "toolStripButtonProjectionOff"
-                || ((ToolStripItem)sender).Name == "präsentationausToolStripMenuItem")
+            if (sender == toolStripButtonProjectionOff)
             {
                 toolStripButtonProjectionOff.CheckState = CheckState.Checked;
                 toolStripButtonProjectionOn.CheckState = CheckState.Unchecked;
                 toolStripButtonBlackout.CheckState = CheckState.Unchecked;
-                
+
                 ProjectionManager.Instance.HideProjectionWindow();
             }
             // Blackout
-            else if (((ToolStripItem)sender).Name == "toolStripButtonBlackout"
-                     || ((ToolStripItem)sender).Name == "blackoutToolStripMenuItem")
+            else if (sender == toolStripButtonBlackout)
             {
                 toolStripButtonProjectionOff.CheckState = CheckState.Unchecked;
                 toolStripButtonBlackout.CheckState = CheckState.Checked;
                 toolStripButtonProjectionOn.CheckState = CheckState.Unchecked;
-                
+
                 ProjectionManager.Instance.ShowBlackout();
             }
             // Show projection
-            else if (((ToolStripItem)sender).Name == "toolStripButtonProjectionOn"
-                     || ((ToolStripItem)sender).Name == "präsentationeinToolStripMenuItem")
+            else if (sender == toolStripButtonProjectionOn)
             {
                 toolStripButtonProjectionOff.CheckState = CheckState.Unchecked;
                 toolStripButtonBlackout.CheckState = CheckState.Unchecked;
@@ -407,11 +346,6 @@ namespace Presentador
             }
             UpdateProjectionStatus();
             songSearchTextBox.Focus();
-        }
-
-        private void optionenToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            OpenSettingsDialog();
         }
 
         private void toolStripButton4_Click(object sender, EventArgs e)
@@ -424,6 +358,13 @@ namespace Presentador
             String dataDirectory = Settings.Default.DataDirectory;
             new ProgramSettingsDialog(Settings.Default).ShowDialog(this);
 
+            var captionStyle = CaptionStyle.FromSettings(Settings.Default);
+            if (_captionStyle != captionStyle)
+            {
+                _captionStyle = captionStyle;
+                _timedTextPanel.SetCaptionPresentation(captionStyle, _timedTextPanel.BackgroundLayer, _timedTextPanel.BackgroundPath);
+            }
+
             // Reload songs and images if data directory changed
             if (dataDirectory != Settings.Default.DataDirectory)
             {
@@ -433,7 +374,9 @@ namespace Presentador
 
         private void UpdateDataDir()
         {
+            SettingsUtil.EnsureDataDirectories(Settings.Default);
             _songManager.SongDirPath = SettingsUtil.GetSongDirPath(Settings.Default);
+            StarterHymns.Install(_songManager.SongDirPath);
             _imgManager.ImageDirPath = SettingsUtil.GetImageDirPath(Settings.Default);
             _imgManager.ThumbDirPath = SettingsUtil.GetThumbDirPath(Settings.Default);
             _bibleManager.BibleDirectory = SettingsUtil.GetBibleDirPath(Settings.Default);
@@ -455,21 +398,25 @@ namespace Presentador
             LoadSongList();
 
             RelinkSetlistSongs();
+            RefreshSystemStatus();
 
             songSearchTextBox.Focus();
             GC.Collect();
         }
 
-        private void listViewSongs_MouseClick(object sender, MouseEventArgs e)
+        private void SelectLibraryRow()
         {
-            if (e.Button == MouseButtons.Right && listViewSongs.GetItemAt(e.X, e.Y)?.Tag is string key)
-                AddSongToSetList(key);
+            if (_searchingLibrary)
+                return;
+
+            _librarySelection = _songLibraryView.GetFocusedRow() as LibrarySongRow;
+            ShowSelectedLibrarySong();
         }
 
         private void ShowSelectedLibrarySong()
         {
-            buttonSetListAdd.Enabled = listViewSongs.SelectedItems.Count > 0;
-            if (buttonSetListAdd.Enabled && listViewSongs.SelectedItems[0].Tag is string key &&
+            buttonSetListAdd.Enabled = _librarySelection != null;
+            if (_librarySelection is { Key: var key } &&
                 _songManager.SongList.TryGetValue(key, out var item) &&
                 (!ReferenceEquals(_songManager.CurrentSong, item) || _emptySongDetails.Visible))
             {
@@ -494,13 +441,12 @@ namespace Presentador
             if (_songManager.CurrentSong.Song.HasTranslation())
             {
                 toolStripButtonToggleTranslationText.Enabled = true;
-                toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation,
-                    _songManager.CurrentSong.SwitchTextAndTranlation ? WorkspaceStyle.Accent : WorkspaceStyle.Ink);
+                toolStripButtonToggleTranslationText.Checked = _songManager.CurrentSong.SwitchTextAndTranlation;
             }
             else
             {
                 toolStripButtonToggleTranslationText.Enabled = false;
-                toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Ink);
+                toolStripButtonToggleTranslationText.Checked = false;
             }
         }
 
@@ -534,17 +480,15 @@ namespace Presentador
         {
             var s = _songManager.CurrentSong.Song;
 
-            if (listViewSongHistory.Items.Count == 0 || (string)listViewSongHistory.Items[0].Tag != _songManager.CurrentSong.Filename)
+            if (listViewSongHistory.Items.Count == 0 ||
+                ((LibrarySongRow)listViewSongHistory.Items[0]).Key != _songManager.CurrentSong.Filename)
             {
-                var lvi = new ListViewItem(s.Title)
-                {
-                    Tag = _songManager.CurrentSong.Filename
-                };
-                listViewSongHistory.Items.Insert(0, lvi);
-                listViewSongHistory.Columns[0].Width = -2;
+                listViewSongHistory.Items.Insert(0, new LibrarySongRow(_songManager.CurrentSong.Filename, s.Title));
             }
 
             SongSlide cs = s.Parts[e.PartNumber].Slides[e.SlideNumber];
+            _musicianSection = $"{s.Title} · {s.Parts[e.PartNumber].Caption}";
+            _musicianLyrics = ChordLyrics.ForMusicians(cs.Lines);
 
             SlideTextFormatting slideFormatting = new SlideTextFormatting();
 
@@ -555,7 +499,7 @@ namespace Presentador
             AdditionalInformationPosition publisherPosition;
 
             // Formatting based on master styling
-            if (Settings.Default.ProjectionUseMaster|| s.Formatting == null)
+            if (Settings.Default.ProjectionUseMaster || s.Formatting == null)
             {
                 ISlideTextFormattingMapper<Settings> mapper = new SettingsSlideTextFormattingMapper();
                 mapper.Map(Settings.Default, ref slideFormatting);
@@ -585,13 +529,13 @@ namespace Presentador
             // Set text and translation (based on translation switch state)
             if (cs.Translated && _songManager.CurrentSong.SwitchTextAndTranlation)
             {
-                ssl.MainText = cs.Translation.ToArray();
-                ssl.SubText = cs.Lines.ToArray();
+                ssl.MainText = ChordLyrics.WithoutChords(cs.Translation);
+                ssl.SubText = ChordLyrics.WithoutChords(cs.Lines);
             }
             else
             {
-                ssl.MainText = cs.Lines.ToArray();
-                ssl.SubText = cs.Translation.ToArray();
+                ssl.MainText = ChordLyrics.WithoutChords(cs.Lines);
+                ssl.SubText = ChordLyrics.WithoutChords(cs.Translation);
             }
 
             // Set header text (song book, author)
@@ -656,7 +600,7 @@ namespace Presentador
                     IBackground bg = (IBackground)listViewImageQueue.Items[0].Tag;
                     iml.Image = _imgManager.GetImage(bg);
                     ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
-                    ProjectionManager.Instance.DisplayText(ssl);
+                    ProjectionManager.Instance.DisplaySongText(ssl);
                     if (bg != null && bg.GetType() == typeof(ImageBackground))
                     {
                         ImageHistoryAdd(((ImageBackground)bg).ImagePath);
@@ -665,17 +609,17 @@ namespace Presentador
                 }
                 else
                 {
-                    ProjectionManager.Instance.DisplayText(ssl);
+                    ProjectionManager.Instance.DisplaySongText(ssl);
                 }
             }
 
-                // SHIFT pressed, use current slide
+            // SHIFT pressed, use current slide
             else if (!_linkLayers ^ ((ModifierKeys & Keys.Shift) == Keys.Shift))
             {
-                ProjectionManager.Instance.DisplayText(ssl);
+                ProjectionManager.Instance.DisplaySongText(ssl);
             }
 
-                // Current slide + attached image
+            // Current slide + attached image
             else
             {
                 ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
@@ -683,13 +627,42 @@ namespace Presentador
                     Image = _imgManager.GetImage(cs.Background)
                 };
                 ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
-                ProjectionManager.Instance.DisplayText(ssl);
+                ProjectionManager.Instance.DisplaySongText(ssl);
 
                 if (cs.Background != null && cs.Background.GetType() == typeof(ImageBackground))
                 {
                     ImageHistoryAdd(((ImageBackground)cs.Background).ImagePath);
                 }
             }
+            _musicianView?.ShowSlide(_musicianSection, _musicianLyrics);
+        }
+
+        private void ShowMusicianView()
+        {
+            if (_musicianView is { IsDisposed: false })
+            {
+                _musicianView.Activate();
+                return;
+            }
+
+            var projection = ProjectionManager.Instance;
+            var view = new MusicianView();
+            _musicianView = view;
+            void UpdateStage(object sender, EventArgs args)
+            {
+                if (projection.IsShowingSong)
+                    view.ShowSlide(_musicianSection, _musicianLyrics);
+                else
+                    view.ShowSlide(null, null);
+            }
+            projection.ForegroundOwnerChanged += UpdateStage;
+            view.Disposed += (_, _) =>
+            {
+                projection.ForegroundOwnerChanged -= UpdateStage;
+                _musicianView = null;
+            };
+            UpdateStage(null, EventArgs.Empty);
+            view.Show(this);
         }
 
         private void songDetailElement_ImageClicked(object sender, SlideImageClickEventArgs e)
@@ -738,17 +711,17 @@ namespace Presentador
             }
         }
 
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        private void TextLayerPageChanged(object sender, TabPageChangedEventArgs e)
         {
-            if (tabControlTextLayer.SelectedIndex == 0)
+            if (e.Page == tabPage1)
             {
                 songSearchTextBox.Focus();
             }
-            else if (tabControlTextLayer.SelectedIndex == 1)
+            else if (e.Page == tabPage2)
             {
                 textBoxLiveText.Focus();
             }
-            else if (tabControlTextLayer.SelectedIndex == 3)
+            else if (e.Page == tabPageWebVideo)
             {
                 textBoxWebVideoID.Focus();
                 textBoxWebVideoID.SelectAll();
@@ -803,7 +776,10 @@ namespace Presentador
 
             foreach (string relImagePath in Settings.Default.ImageFavorites)
             {
-                listViewFavorites.LargeImageList.Images.Add(_imgManager.GetThumbFromRelPath(relImagePath));
+                var thumbnail = _imgManager.GetThumbFromRelPath(relImagePath);
+                if (thumbnail == null)
+                    continue;
+                listViewFavorites.LargeImageList.Images.Add(thumbnail);
                 var lvi = new ListViewItem("")
                 {
                     Tag = relImagePath,
@@ -1007,7 +983,7 @@ namespace Presentador
                 else
                 {
                     // Linked layers
-                    if (
+                    if (!ProjectionManager.Instance.IsShowingBible &&
                         !(!_linkLayers ^
                            ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
                     {
@@ -1016,7 +992,7 @@ namespace Presentador
 
                     ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
                     {
-                        Image = _imgManager.GetImageFromRelPath((string) listViewDirectoryImages.Items[idx].Tag)
+                        Image = _imgManager.GetImageFromRelPath((string)listViewDirectoryImages.Items[idx].Tag)
                     };
                     ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
 
@@ -1067,7 +1043,7 @@ namespace Presentador
                 listViewFavorites.EnsureVisible(listViewFavorites.Items.Count - 1);
                 Settings.Default.ImageFavorites.Add(relImagePath);
                 Settings.Default.Save();
-                tabPageImageFavorites.Text = StringResources.Favorites +  @" (" + Settings.Default.ImageFavorites.Count + @")";
+                tabPageImageFavorites.Text = StringResources.Favorites + @" (" + Settings.Default.ImageFavorites.Count + @")";
             }
         }
 
@@ -1216,7 +1192,7 @@ namespace Presentador
 
                 _diaTimer = new Timer
                 {
-                    Interval = duration*1000
+                    Interval = duration * 1000
                 };
                 _diaTimer.Tick += diaTimer_Tick;
 
@@ -1254,7 +1230,7 @@ namespace Presentador
             }
             ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
             {
-                Image = Image.FromFile(((Queue<string>) ((Timer) sender).Tag).Dequeue())
+                Image = Image.FromFile(((Queue<string>)((Timer)sender).Tag).Dequeue())
             };
             ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
         }
@@ -1308,7 +1284,7 @@ namespace Presentador
                 }
                 else
                 {
-                    if (
+                    if (!ProjectionManager.Instance.IsShowingBible &&
                         !(!_linkLayers ^
                           ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
                     {
@@ -1317,7 +1293,7 @@ namespace Presentador
 
                     ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
                     {
-                        Image = _imgManager.GetImageFromRelPath((string) listViewImageHistory.Items[idx].Tag)
+                        Image = _imgManager.GetImageFromRelPath((string)listViewImageHistory.Items[idx].Tag)
                     };
                     ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
                 }
@@ -1338,7 +1314,7 @@ namespace Presentador
             {
                 treeViewImageDirectories.SelectedNode = null;
                 _imageSearchResults.Clear();
-                log.Debug("Search: "+ needle);
+                log.Debug("Search: " + needle);
                 foreach (string ims in _imgManager.SearchImages(needle))
                 {
                     log.Debug("Found: " + ims);
@@ -1356,11 +1332,13 @@ namespace Presentador
                 return;
             }
 
+            _folderAnalysis.Cancel();
+            _timedTextPanel.CancelAnalysis();
+
             // Remember last active bible
-            if (comboBoxBible.SelectedItem != null)
+            if (comboBoxBible.EditValue is KeyValuePair<string, BibleManager.BibleItem> bi)
             {
-                var bi = ((KeyValuePair<string, BibleManager.BibleItem>)comboBoxBible.SelectedItem);
-                Settings.Default.LastActiveBible = bi.Value.Bible.Identifier;
+                Settings.Default.LastActiveBible = bi.Key;
             }
 
             Settings.Default.ViewerWindowState = WindowState;
@@ -1373,8 +1351,12 @@ namespace Presentador
             Settings.Default.LayerContentSplitterPosition = splitContainerLayerContent.SplitterDistance;
             Settings.Default.MainWindowForegroundSectionShown = !splitContainerLayerContent.Panel1Collapsed;
             Settings.Default.MainWindowBackgroundSectionShown = !splitContainerLayerContent.Panel2Collapsed;
+            RememberAppearance(Settings.Default);
             Settings.Default.Save();
 
+            _timedTextPanel.StopPlayback();
+            StopCountdown();
+            ReleaseTimedText();
             ProjectionManager.Instance.Dispose();
             var preview = pictureBoxbeamerPreview.Image;
             pictureBoxbeamerPreview.Image = null;
@@ -1410,7 +1392,7 @@ namespace Presentador
 
         private void setlistenToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            WindowsShell.Open(Settings.Default.DataDirectory + Path.DirectorySeparatorChar + Settings.Default.SetListDir);
+            WindowsShell.Open(SettingsUtil.GetSetlistDirPath(Settings.Default));
         }
 
         private void toolStripMenuItem3_Click(object sender, EventArgs e)
@@ -1517,7 +1499,7 @@ namespace Presentador
             {
                 Application.DoEvents();
 
-                if (
+                if (!ProjectionManager.Instance.IsShowingBible &&
                     !((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null))
                 {
                     ProjectionManager.Instance.HideText();
@@ -1526,7 +1508,7 @@ namespace Presentador
                 int idx = listViewImageQueue.SelectedIndices[0];
                 ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
                 {
-                    Image = _imgManager.GetImageFromRelPath((string) listViewImageQueue.Items[idx].Tag)
+                    Image = _imgManager.GetImageFromRelPath((string)listViewImageQueue.Items[idx].Tag)
                 };
                 ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
             }
@@ -1542,7 +1524,7 @@ namespace Presentador
 
         private void SetLinkLayerUi()
         {
-            buttonToggleLayerMode.Image = WorkspaceIcons.Get(_linkLayers ? WorkspaceIcon.Link : WorkspaceIcon.Unlink,
+            buttonToggleLayerMode.ImageOptions.Image = WorkspaceIcons.Get(_linkLayers ? WorkspaceIcon.Link : WorkspaceIcon.Unlink,
                 _linkLayers ? WorkspaceStyle.Accent : WorkspaceStyle.Muted, buttonToggleLayerMode.LogicalToDeviceUnits(16));
             var action = _linkLayers ? "Separar primer plano y fondo" : "Vincular primer plano y fondo";
             buttonToggleLayerMode.AccessibleName = action;
@@ -1577,7 +1559,7 @@ namespace Presentador
                 }
                 else
                 {
-                    if (
+                    if (!ProjectionManager.Instance.IsShowingBible &&
                         !(!_linkLayers ^
                            ((ModifierKeys & Keys.Shift) == Keys.Shift && _songManager.CurrentSong != null)))
                     {
@@ -1585,9 +1567,9 @@ namespace Presentador
                     }
                     ImageLayer iml = new ImageLayer(Settings.Default.ProjectionBackColor)
                     {
-                        Image = _imgManager.GetImageFromRelPath((string) listViewFavorites.Items[idx].Tag)
+                        Image = _imgManager.GetImageFromRelPath((string)listViewFavorites.Items[idx].Tag)
                     };
-                    ProjectionManager.Instance.DisplayImage(iml);
+                    ProjectionManager.Instance.DisplayImage(iml, Settings.Default.ProjectionFadeTimeLayer1);
 
                     // Add image to history
                     ImageHistoryAdd((string)listViewFavorites.Items[idx].Tag);
@@ -1601,26 +1583,30 @@ namespace Presentador
                                  ? textBoxLiveText.SelectedText
                                  : textBoxLiveText.Text;
 
-            // TODO Dedicated formatting for live text
+            ProjectionManager.Instance.DisplayText(CreateLiveTextLayer(text));
+        }
+
+        private static TextLayer CreateLiveTextLayer(string text)
+        {
             SlideTextFormatting slideFormatting = new SlideTextFormatting();
             ISlideTextFormattingMapper<Settings> mapper = new SettingsSlideTextFormattingMapper();
             mapper.Map(Settings.Default, ref slideFormatting);
             slideFormatting.ScaleFontSize = Settings.Default.ProjectionFontScaling;
             slideFormatting.SmoothShadow = Settings.Default.ProjectionSmoothShadow;
-            
+
             slideFormatting.LineWrap = true;
 
             TextLayer lt = new TextLayer(slideFormatting)
             {
-                MainText = text.Split(new[] {Environment.NewLine}, StringSplitOptions.None)
+                MainText = text.ReplaceLineEndings(Environment.NewLine).Split(Environment.NewLine, StringSplitOptions.None)
             };
             lt.DrawBordersForDebugging = Settings.Default.DebugMode;
-
-            ProjectionManager.Instance.DisplayText(lt);
+            return lt;
         }
 
         private void liedSuchenToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            tabControlTextLayer.SelectedTabPage = tabPage1;
             timerElementHighlight.Tag = songSearchTextBox;
             timerElementHighlight.Start();
             songSearchTextBox.Text = "";
@@ -1629,7 +1615,7 @@ namespace Presentador
 
         private void toolStripMenuItem2_Click(object sender, EventArgs e)
         {
-            WindowsShell.Open(Settings.Default.HelpUrl);
+            WindowsShell.OpenUserGuide(this);
         }
 
         private void timerSearchBoxHL_Tick(object sender, EventArgs e)
@@ -1640,7 +1626,7 @@ namespace Presentador
 
         private void bildschirmeSuchenToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (!ProjectionManager.Instance.InitializeWindows())
+            if (!ProjectionManager.Instance.InitializeWindows() && Settings.Default.ProjectionScreenMode == ProjectionScreenMode.Automatic)
             {
                 MessageBox.Show(StringResources.NoSecondScreenFoundUsingMainScreen, StringResources.Projection, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
@@ -1676,10 +1662,9 @@ namespace Presentador
 
         private void listViewSongHistory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (listViewSongHistory.SelectedIndices.Count > 0)
+            if (listViewSongHistory.SelectedItem is LibrarySongRow row && _songManager.SongList.TryGetValue(row.Key, out var song))
             {
-                var key = (string) listViewSongHistory.SelectedItems[0].Tag;
-                _songManager.CurrentSong = _songManager.SongList[key];
+                _songManager.CurrentSong = song;
                 ShowCurrentSongDetails();
             }
         }
@@ -1691,50 +1676,80 @@ namespace Presentador
         private int _chapterJumpIdx = -1, _verseJumpIdx = -1;
         private async void LoadBiblesInBackground()
         {
-            try
+            if (_readingBibles)
             {
-                await Task.Run(_bibleManager.LoadBibleInfo);
-                if (!IsDisposed)
-                    PopulateBibleList(_bibleManager);
+                _reloadBibleAfterReading = true;
+                return;
             }
-            catch (Exception error)
+
+            _readingBibles = true;
+            do
             {
-                log.Error(error, "No se pudo cargar la biblioteca bíblica");
-                if (!IsDisposed)
-                    labelBibleSearchMsg.Text = "No se pudieron cargar las Biblias. Consulta el registro.";
+                _reloadBibleAfterReading = false;
+                _bibleReadStatus = "Buscando ediciones bíblicas…";
+                _bibleReadPercent = null;
+                RefreshSystemStatus();
+                var progress = new Progress<(int Read, int Total)>(update =>
+                {
+                    if (!_readingBibles || _reloadBibleAfterReading || IsDisposed || update.Total == 0)
+                        return;
+                    _bibleReadStatus = $"Leyendo Biblias · {update.Read}/{update.Total}";
+                    _bibleReadPercent = (int)(100L * update.Read / update.Total);
+                    RefreshSystemStatus();
+                });
+                try
+                {
+                    await Task.Run(() => _bibleManager.LoadBibleInfo(progress));
+                    if (!IsDisposed && !_reloadBibleAfterReading)
+                        PopulateBibleList(_bibleManager);
+                    _bibleReadStatus = null;
+                }
+                catch (Exception error)
+                {
+                    log.Error(error, "No se pudo cargar la biblioteca bíblica");
+                    _bibleReadStatus = "Error al leer las Biblias";
+                    if (!IsDisposed)
+                        labelBibleSearchMsg.Text = "No se pudieron cargar las Biblias. Consulta el registro.";
+                }
             }
+            while (!IsDisposed && _reloadBibleAfterReading);
+            _readingBibles = false;
+            _bibleReadPercent = null;
+            RefreshSystemStatus();
         }
 
-        private void reloadBibles()
-        {
-            _bibleManager.LoadBibleInfo();
-            PopulateBibleList(_bibleManager);
-        }
+        private void reloadBibles() => LoadBiblesInBackground();
 
         private void PopulateBibleList(BibleManager bibleManager)
         {
-            comboBoxBible.DataSource = null;
-            comboBoxBible.Items.Clear();
-            comboBoxBible.DisplayMember = "Value";
-            comboBoxBible.ValueMember = "Key";
-            comboBoxBible.DataSource = new BindingSource(bibleManager.BibleList.ToList(), null);
-            var selected = bibleManager.BibleList.Keys.ToList().IndexOf(Settings.Default.LastActiveBible ?? string.Empty);
-            if (comboBoxBible.Items.Count > 0)
-                comboBoxBible.SelectedIndex = Math.Max(0, selected);
-            searchTextBoxBible.Enabled = comboBoxBible.Items.Count > 0 && listBoxBibleBook.Items.Count > 0;
+            var preferred = _pendingBibleEdition ??
+                (comboBoxBible.EditValue is KeyValuePair<string, BibleManager.BibleItem> current
+                    ? current.Key : Settings.Default.LastActiveBible);
+            _pendingBibleEdition = null;
+            comboBoxBible.EditValue = null;
+            comboBoxBible.Properties.Items.Clear();
+            foreach (var edition in bibleManager.BibleList)
+                comboBoxBible.Properties.Items.Add(new ImageComboBoxItem(edition.Value.ToString(), edition));
+            var keys = bibleManager.BibleList.Keys.ToList();
+            var selected = keys.FindIndex(key => string.Equals(key, preferred, StringComparison.OrdinalIgnoreCase));
+            if (selected < 0)
+                selected = keys.IndexOf(ZefaniaBibleFiles.DefaultEditionId);
+            if (comboBoxBible.Properties.Items.Count > 0)
+                comboBoxBible.EditValue = comboBoxBible.Properties.Items[Math.Max(0, selected)].Value;
+            searchTextBoxBible.Enabled = comboBoxBible.Properties.Items.Count > 0 && listBoxBibleBook.Properties.Items.Count > 0;
             log.Information("Ediciones bíblicas disponibles: {Ediciones}", bibleManager.BibleList.Count);
         }
 
         private void comboBoxBible_SelectedIndexChanged(object sender, EventArgs e)
         {
-            listViewBibleVerses.Items.Clear();
-            listBoxBibleChapter.Items.Clear();
+            UpdateBiblePreview(null);
+            listViewBibleVerses.DataSource = null;
+            listBoxBibleChapter.Properties.Items.Clear();
 
-            listBoxBibleBook.Items.Clear();
-            listBoxBibleBook.DisplayMember = "Name";
+            listBoxBibleBook.Properties.Items.Clear();
 
             searchTextBoxBible.Enabled = false;
-            if (comboBoxBible.SelectedItem is KeyValuePair<string, BibleManager.BibleItem> bi)
+            if (comboBoxBible.EditValue is KeyValuePair<string, BibleManager.BibleItem> bi)
             {
                 if (bi.Value.Bible.Books == null && !_bibleManager.LoadBibleData(bi.Key))
                 {
@@ -1747,10 +1762,10 @@ namespace Presentador
 
                 foreach (BibleBook bk in bi.Value.Bible.Books)
                 {
-                    listBoxBibleBook.Items.Add(bk);
+                    listBoxBibleBook.Properties.Items.Add(bk);
                 }
 
-                if (_bookIdx >= 0 && _bookIdx < listBoxBibleBook.Items.Count)
+                if (_bookIdx >= 0 && _bookIdx < listBoxBibleBook.Properties.Items.Count)
                 {
                     listBoxBibleBook.SelectedIndex = _bookIdx;
                 }
@@ -1761,7 +1776,7 @@ namespace Presentador
         private void listBoxBibleBook_SelectedIndexChanged(object sender, EventArgs e)
         {
             buttonBibleTextShow.Enabled = false;
-            labelBibleTextName.Text = string.Empty;
+            UpdateBiblePreview(null);
 
             var bk = ((BibleBook)listBoxBibleBook.SelectedItem);
             if (bk == null)
@@ -1769,22 +1784,21 @@ namespace Presentador
                 return;
             }
 
-            listViewBibleVerses.Items.Clear();
+            listViewBibleVerses.DataSource = null;
 
-            listBoxBibleChapter.Items.Clear();
-            listBoxBibleChapter.DisplayMember = "Number";
+            listBoxBibleChapter.Properties.Items.Clear();
 
             foreach (BibleChapter cp in bk.Chapters)
             {
-                listBoxBibleChapter.Items.Add(cp);
+                listBoxBibleChapter.Properties.Items.Add(cp);
             }
 
-            if (_chapterJumpIdx >= 0 && _chapterJumpIdx < listBoxBibleChapter.Items.Count)
+            if (_chapterJumpIdx >= 0 && _chapterJumpIdx < listBoxBibleChapter.Properties.Items.Count)
             {
                 listBoxBibleChapter.SelectedIndex = _chapterJumpIdx;
                 _chapterJumpIdx = -1;
             }
-            else if (_bookIdx == listBoxBibleBook.SelectedIndex && _chapterIdx >= 0 && listBoxBibleChapter.Items.Count > _chapterIdx)
+            else if (_bookIdx == listBoxBibleBook.SelectedIndex && _chapterIdx >= 0 && listBoxBibleChapter.Properties.Items.Count > _chapterIdx)
             {
                 listBoxBibleChapter.SelectedIndex = _chapterIdx;
             }
@@ -1795,7 +1809,7 @@ namespace Presentador
         private void listBoxBibleChapter_SelectedIndexChanged(object sender, EventArgs e)
         {
             buttonBibleTextShow.Enabled = false;
-            labelBibleTextName.Text = string.Empty;
+            UpdateBiblePreview(null);
 
             // Get number of selected chapter
             var cp = ((BibleChapter)listBoxBibleChapter.SelectedItem);
@@ -1804,79 +1818,59 @@ namespace Presentador
                 return;
             }
 
-            // Populate listview with verses from selected chapter
-            listViewBibleVerses.Items.Clear();
-            foreach (BibleVerse v in cp.Verses)
+            var selectingPassage = _selectingBiblePassage;
+            _selectingBiblePassage = true;
+            try
             {
-                ListViewItem lvi = new ListViewItem(new string[]{v.Number.ToString(), v.Text});
-                lvi.Tag = v;
-                listViewBibleVerses.Items.Add(lvi);
-            }
-
-            if (_verseJumpIdx >= 0 && _verseJumpIdx < listViewBibleVerses.Items.Count)
-            {
-                listViewBibleVerses.SelectedIndices.Clear();
-                listViewBibleVerses.SelectedIndices.Add(_verseJumpIdx);
-                listViewBibleVerses.EnsureVisible(_verseJumpIdx);
+                listViewBibleVerses.DataSource = cp.Verses.ToList();
+                _bibleVerses.ClearSelection();
+                var preferred = _verseJumpIdx >= 0 ? _verseJumpIdx
+                    : _chapterIdx == listBoxBibleChapter.SelectedIndex ? _verseIdx : -1;
+                if (_bibleVerses.IsDataRow(preferred))
+                {
+                    _bibleVerses.FocusedRowHandle = preferred;
+                    _bibleVerses.SelectRow(preferred);
+                    _bibleVerses.MakeRowVisible(preferred);
+                }
                 _verseJumpIdx = -1;
             }
-            else if (_chapterIdx == listBoxBibleChapter.SelectedIndex && _verseIdx >= 0 && listViewBibleVerses.Items.Count > _verseIdx)
+            finally
             {
-                listViewBibleVerses.SelectedIndices.Clear();
-                listViewBibleVerses.SelectedIndices.Add(_verseIdx);
-                listViewBibleVerses.EnsureVisible(_verseIdx);
-                buttonBibleTextShow.Enabled = true;
+                _selectingBiblePassage = selectingPassage;
             }
 
-            // Remember current chapter number
             _chapterIdx = listBoxBibleChapter.SelectedIndex;
+            UpdateSelectedBibleVerses();
         }
 
-        private void listViewBibleVerses_Resize(object sender, EventArgs e)
+        private BibleVerseSelection SelectedBiblePassage()
         {
-            // Resize verse text column so that it spans the width of the listview (minus the width of the verse number column)
-            listViewBibleVerses.Columns[1].Width = listViewBibleVerses.ClientSize.Width - listViewBibleVerses.Columns[0].Width;
+            var verses = _bibleVerses.GetSelectedRows().Select(_bibleVerses.GetRow).OfType<BibleVerse>()
+                .OrderBy(verse => verse.Number).ToArray();
+            return verses.Length == 0 ? null : new BibleVerseSelection(verses[0], verses[^1]);
         }
 
-        private void listViewBibleVerses_SelectedIndexChanged(object sender, EventArgs e)
+        private void UpdateSelectedBibleVerses()
         {
             if (_selectingBiblePassage)
                 return;
-            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
-            buttonBibleTextShow.Enabled = selectedVersesCount > 0;
-            buttonAddToBibleVerseList.Enabled = selectedVersesCount > 0;
-            if (selectedVersesCount > 0)
-            {
-                BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
-                BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
+            var passage = SelectedBiblePassage();
+            buttonBibleTextShow.Enabled = buttonAddToBibleVerseList.Enabled = passage != null;
+            UpdateBiblePreview(passage);
+            if (passage == null)
+                return;
 
-                _verseIdx = listViewBibleVerses.SelectedIndices[0];
-                _verseToIdx = listViewBibleVerses.SelectedIndices[selectedVersesCount - 1];
-
-                BibleVerseSelection vs = new BibleVerseSelection(first, last);
-                labelBibleTextName.Text = vs.ToString();
-
-                if (checkBoxBibleAutoShowVerse.Checked)
-                {
-                    displayBibleVerseSelection(vs);
-                }
-            }
-            else
-            {
-                labelBibleTextName.Text = string.Empty;
-            }
+            var rows = _bibleVerses.GetSelectedRows();
+            _verseIdx = rows.Min();
+            _verseToIdx = rows.Max();
+            if (checkBoxBibleAutoShowVerse.Checked)
+                displayBibleVerseSelection(passage);
         }
 
         private void buttonBibleTextShow_Click(object sender, EventArgs e)
         {
-            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
-            if (selectedVersesCount == 0) return;
-
-            BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
-            BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
-            BibleVerseSelection vs = new BibleVerseSelection(first, last);
-
-            displayBibleVerseSelection(vs);
+            if ((_preparedBiblePreview ?? SelectedBiblePassage()) is { } passage)
+                displayBibleVerseSelection(passage);
         }
 
         private void displayBibleVerseSelection(BibleVerseSelection vs)
@@ -1913,37 +1907,25 @@ namespace Presentador
             };
             lt.DrawBordersForDebugging = Settings.Default.DebugMode;
 
-            ProjectionManager.Instance.DisplayText(lt);
+            ProjectionManager.Instance.DisplayBibleText(lt);
         }
 
         private void buttonAddToBibleVerseList_Click(object sender, EventArgs e)
         {
-            int selectedVersesCount = listViewBibleVerses.SelectedItems.Count;
-            if (selectedVersesCount == 0) return;
-
-            BibleVerse first = (BibleVerse)listViewBibleVerses.SelectedItems[0].Tag;
-            BibleVerse last = (BibleVerse)listViewBibleVerses.SelectedItems[selectedVersesCount - 1].Tag;
-            BibleVerseSelection vs = new BibleVerseSelection(first, last);
-
-            var lvi = new ListViewItem(vs.ToString())
+            if (SelectedBiblePassage() is { } passage)
             {
-                Tag = vs
-            };
-            listViewBibleVerseList.Items.Add(lvi);
-            listViewBibleVerseList.Columns[0].Width = -2;
+                listViewBibleVerseList.Items.Add(new ListViewItem(passage.ToString()) { Tag = passage });
+                _biblePassageTabs.SelectedTabPage = _preparedBiblePage;
+                FitPreparedBibleColumn();
+            }
         }
 
         private void buttonRemoveFromBibleVerseList_Click(object sender, EventArgs e)
         {
-            if (listViewBibleVerseList.SelectedItems.Count > 0)
-            {
+            if (listViewBibleVerseList.SelectedIndices.Count > 0)
                 listViewBibleVerseList.Items.RemoveAt(listViewBibleVerseList.SelectedIndices[0]);
-
-                if (listViewBibleVerseList.Items.Count == 0)
-                    buttonRemoveFromBibleVerseList.Enabled = false;
-
-                listViewBibleVerseList.Columns[0].Width = -2;
-            }
+            buttonRemoveFromBibleVerseList.Enabled = listViewBibleVerseList.SelectedIndices.Count > 0;
+            FitPreparedBibleColumn();
         }
 
         private bool _selectingBiblePassage;
@@ -1952,27 +1934,41 @@ namespace Presentador
         {
             buttonRemoveFromBibleVerseList.Enabled = listViewBibleVerseList.SelectedItems.Count > 0;
             if (!buttonRemoveFromBibleVerseList.Enabled)
-                return;
-
-            var verses = (BibleVerseSelection)listViewBibleVerseList.SelectedItems[0].Tag;
-            for (var editionIndex = 0; editionIndex < comboBoxBible.Items.Count; editionIndex++)
             {
-                var edition = (KeyValuePair<string, BibleManager.BibleItem>)comboBoxBible.Items[editionIndex];
+                if (_preparedBiblePreview != null)
+                    UpdateSelectedBibleVerses();
+                return;
+            }
+            var verses = (BibleVerseSelection)listViewBibleVerseList.SelectedItems[0].Tag;
+            foreach (ImageComboBoxItem item in comboBoxBible.Properties.Items)
+            {
+                var edition = (KeyValuePair<string, BibleManager.BibleItem>)item.Value;
                 if (!ReferenceEquals(edition.Value.Bible, verses.Chapter.Book.Bible))
                     continue;
 
-                comboBoxBible.SelectedIndex = editionIndex;
+                _selectingBiblePassage = true;
+                try
+                {
+                    comboBoxBible.EditValue = edition;
+                }
+                finally
+                {
+                    _selectingBiblePassage = false;
+                }
                 SelectBiblePassage(verses.Chapter.Book, verses.Chapter, verses.StartVerse, verses.EndVerse);
-                break;
+                return;
             }
 
-            if (checkBoxBibleShowVerseFromListDirectly.Checked && !checkBoxBibleAutoShowVerse.Checked)
+            UpdateBiblePreview(verses);
+            _preparedBiblePreview = verses;
+            buttonBibleTextShow.Enabled = true;
+            if (checkBoxBibleAutoShowVerse.Checked)
                 displayBibleVerseSelection(verses);
         }
 
         private void searchTextBoxBible_TextChanged(object sender, EventArgs e)
         {
-            if (comboBoxBible.SelectedItem is not KeyValuePair<string, BibleManager.BibleItem> edition)
+            if (comboBoxBible.EditValue is not KeyValuePair<string, BibleManager.BibleItem> edition)
                 return;
 
             var result = _bibleManager.SearchPassage(edition.Value.Bible, searchTextBoxBible.Text);
@@ -1998,14 +1994,26 @@ namespace Presentador
                 if (start == null)
                     return;
 
-                listViewBibleVerses.SelectedIndices.Clear();
-                foreach (ListViewItem item in listViewBibleVerses.Items)
+                _bibleVerses.BeginSelection();
+                try
                 {
-                    var verse = (BibleVerse)item.Tag;
-                    if (verse.Number >= start.Number && verse.Number <= (end?.Number ?? start.Number))
-                        item.Selected = true;
-                    if (verse == start)
-                        item.EnsureVisible();
+                    _bibleVerses.ClearSelection();
+                    for (var row = 0; row < _bibleVerses.DataRowCount; row++)
+                    {
+                        if (_bibleVerses.GetRow(row) is not BibleVerse verse)
+                            continue;
+                        if (verse == start)
+                        {
+                            _bibleVerses.FocusedRowHandle = row;
+                            _bibleVerses.MakeRowVisible(row);
+                        }
+                        if (verse.Number >= start.Number && verse.Number <= (end?.Number ?? start.Number))
+                            _bibleVerses.SelectRow(row);
+                    }
+                }
+                finally
+                {
+                    _bibleVerses.EndSelection();
                 }
             }
             finally
@@ -2013,7 +2021,7 @@ namespace Presentador
                 _selectingBiblePassage = false;
             }
 
-            listViewBibleVerses_SelectedIndexChanged(this, EventArgs.Empty);
+            UpdateSelectedBibleVerses();
         }
 
         #endregion Bible
@@ -2051,24 +2059,16 @@ namespace Presentador
 
         private void toolStripButtonToggleTranslationText_Click(object sender, EventArgs e)
         {
-            if (_songManager.CurrentSong != null)
-            {
-                if (_songManager.CurrentSong.SwitchTextAndTranlation)
-                {
-                    toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Ink);
-                    _songManager.CurrentSong.SwitchTextAndTranlation = false;
-                }
-                else
-                {
-                    toolStripButtonToggleTranslationText.Image = WorkspaceIcons.Get(WorkspaceIcon.Translation, WorkspaceStyle.Accent);
-                    _songManager.CurrentSong.SwitchTextAndTranlation = true;
-                }
-            }
+            if (_songManager.CurrentSong is not { } song)
+                return;
+
+            song.SwitchTextAndTranlation = !song.SwitchTextAndTranlation;
+            toolStripButtonToggleTranslationText.Checked = song.SwitchTextAndTranlation;
         }
 
         private void openSongEditorToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if ((listViewSongs.SelectedItems.Count > 0 || listViewSetList.SelectedItems.Count > 0) && _songManager.CurrentSong != null)
+            if ((_librarySelection != null || listViewSetList.SelectedItems.Count > 0) && _songManager.CurrentSong != null)
             {
                 String fn = _songManager.CurrentSong.Filename;
                 GetSongEditor().OpenSong(fn);
@@ -2128,14 +2128,10 @@ namespace Presentador
 
         private void UpdateQaButtonState()
         {
-            if (_songManager.CurrentSong.Song.Comment != String.Empty || _songManager.CurrentSong.Song.QualityIssues.Any())
-            {
-                toolStripButtonQA.Image = WorkspaceIcons.Get(WorkspaceIcon.Alert, WorkspaceStyle.Warning);
-            }
-            else
-            {
-                toolStripButtonQA.Image = WorkspaceIcons.Get(WorkspaceIcon.Check, WorkspaceStyle.Ink);
-            }
+            var song = _songManager.CurrentSong.Song;
+            var hasIssues = !string.IsNullOrEmpty(song.Comment) || song.QualityIssues.Any();
+            if (Ribbon?.Items[toolStripButtonQA.Name] is { } item)
+                SetRibbonIcon(item, hasIssues ? WorkspaceIcon.Alert : WorkspaceIcon.Check);
         }
 
         /// <summary>
@@ -2230,11 +2226,6 @@ namespace Presentador
             UpdateSongListItem(e.FileName);
         }
 
-        private void toolStripButtonImportFile_Click(object sender, EventArgs e)
-        {
-            DoImportSong();
-        }
-
         private void DoImportSong()
         {
             try
@@ -2290,9 +2281,9 @@ namespace Presentador
             textBoxWebVideoID.Focus();
         }
 
-        private void toolStripMenuItemChromaKeying_Click(object sender, EventArgs e)
+        private void toolStripButtonChromaKeying_Click(object sender, EventArgs e)
         {
-            ToggleChromaKeying(!toolStripMenuItemChromaKeying.Checked);
+            ToggleChromaKeying(!toolStripButtonChromaKeying.Checked);
         }
 
         private void ToggleChromaKeying(bool enable)
@@ -2300,7 +2291,6 @@ namespace Presentador
             ProjectionManager.Instance.ChromaKeyingEnabled = enable;
             ProjectionManager.Instance.RedrawLayers();
             toolStripButtonChromaKeying.Checked = enable;
-            toolStripMenuItemChromaKeying.Checked = enable;
         }
 
         private void toolStripMenuItemImportText_Click(object sender, EventArgs e)
@@ -2311,11 +2301,6 @@ namespace Presentador
             {
                 OpenSongInSongEditor(dlg.ImportedSong);
             }
-        }
-
-        private void toolStripButtonImportFile_ButtonClick(object sender, EventArgs e)
-        {
-            toolStripMenuItemImportText_Click(sender, e);
         }
 
         private void toolStripMenuItemSongStatistics_Click(object sender, EventArgs e)
@@ -2391,7 +2376,7 @@ namespace Presentador
                 }
             }
         }
-        
+
         private void vordergrundToolStripMenuItem_Click(object sender, EventArgs e)
         {
             splitContainerLayerContent.Panel1Collapsed = !splitContainerLayerContent.Panel1Collapsed;
@@ -2410,11 +2395,6 @@ namespace Presentador
         private void splitContainerLayerContent_Panel2_ClientSizeChanged(object sender, EventArgs e)
         {
             vordergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel1Collapsed;
-        }
-
-        private void tabPage1_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void buttonSongViewModeSequence_Click(object sender, EventArgs e)

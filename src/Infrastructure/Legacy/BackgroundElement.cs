@@ -7,6 +7,6 @@ namespace Pbp
 {
     public abstract class BackgroundElement
     {
-        
+
     }
 }

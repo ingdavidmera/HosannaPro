@@ -1,12 +1,13 @@
-﻿using Presentador.Model.Song;
+﻿using System;
+using System.Windows.Forms;
+using Presentador.Controls;
+using Presentador.Model.Song;
 using Presentador.Properties;
 using Presentador.Util;
-using System;
-using System.Windows.Forms;
 
 namespace Presentador.Forms
 {
-    public partial class TextImportDialog : Form
+    public partial class TextImportDialog : DevExpress.XtraEditors.XtraForm
     {
         public Song ImportedSong { get; private set; }
 
@@ -16,6 +17,10 @@ namespace Presentador.Forms
         {
             _settings = settings;
             InitializeComponent();
+            Padding = new Padding(10);
+            textBoxContent.Dock = DockStyle.Fill;
+            WorkspaceStyle.AddDialogActions(this, buttonCancel, buttonImport);
+            CancelButton = buttonCancel;
         }
 
         private void buttonImport_Click(object sender, EventArgs e)

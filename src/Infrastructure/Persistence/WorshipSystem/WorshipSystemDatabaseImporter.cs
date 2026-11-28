@@ -21,7 +21,7 @@ namespace Presentador.Persistence.WorshipSystem
 
             var text = aReader.GetString(4);
             text = text.Replace("\r\n", Environment.NewLine);
-            var prts = text.Split(new[] {Environment.NewLine + Environment.NewLine},
+            var prts = text.Split(new[] { Environment.NewLine + Environment.NewLine },
                 StringSplitOptions.RemoveEmptyEntries);
 
             var p = 0;
@@ -29,9 +29,9 @@ namespace Presentador.Persistence.WorshipSystem
             {
                 var transl = string.Empty;
                 string txt;
-                var priPrts = pri.Split(new[] {"<S>"}, StringSplitOptions.RemoveEmptyEntries);
+                var priPrts = pri.Split(new[] { "<S>" }, StringSplitOptions.RemoveEmptyEntries);
                 if (priPrts.Count() < 2)
-                    priPrts = pri.Split(new[] {"<s>"}, StringSplitOptions.RemoveEmptyEntries);
+                    priPrts = pri.Split(new[] { "<s>" }, StringSplitOptions.RemoveEmptyEntries);
 
                 if (priPrts.Count() == 1)
                 {

@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -48,7 +46,7 @@ namespace Presentador.Persistence.CCLI
             foreach (var l in lines)
             {
                 var li = l.Trim();
-                var s = li.Split(new[] {"="}, StringSplitOptions.None);
+                var s = li.Split(new[] { "=" }, StringSplitOptions.None);
                 if (s.Length > 1)
                 {
                     var k = s[0];
@@ -75,7 +73,7 @@ namespace Presentador.Persistence.CCLI
                                 break;
 
                             case "Themes":
-                                foreach (var t in v.Split(new[] {"/t"}, StringSplitOptions.RemoveEmptyEntries))
+                                foreach (var t in v.Split(new[] { "/t" }, StringSplitOptions.RemoveEmptyEntries))
                                 {
                                     sng.Themes.Add(t.Trim());
                                 }
@@ -86,11 +84,11 @@ namespace Presentador.Persistence.CCLI
                                 break;
 
                             case "Fields":
-                                fields.AddRange(v.Split(new[] {"/t"}, StringSplitOptions.RemoveEmptyEntries));
+                                fields.AddRange(v.Split(new[] { "/t" }, StringSplitOptions.RemoveEmptyEntries));
                                 break;
 
                             case "Words":
-                                words.AddRange(v.Split(new[] {"/t"}, StringSplitOptions.RemoveEmptyEntries));
+                                words.AddRange(v.Split(new[] { "/t" }, StringSplitOptions.RemoveEmptyEntries));
                                 break;
                         }
                     }
@@ -124,7 +122,7 @@ namespace Presentador.Persistence.CCLI
                 {
                     Caption = fields[fx]
                 };
-                foreach (var l in words[fx].Split(new[] {"/n"}, StringSplitOptions.RemoveEmptyEntries))
+                foreach (var l in words[fx].Split(new[] { "/n" }, StringSplitOptions.RemoveEmptyEntries))
                 {
                     p.Lines.Add(l);
                 }
@@ -158,7 +156,7 @@ namespace Presentador.Persistence.CCLI
                         if (l != null)
                         {
                             var li = l.Trim();
-                            var s = li.Split(new[] {"="}, StringSplitOptions.None);
+                            var s = li.Split(new[] { "=" }, StringSplitOptions.None);
                             if (s.Length > 1)
                             {
                                 var k = s[0];
@@ -215,7 +213,7 @@ namespace Presentador.Persistence.CCLI
                         var l = sr.ReadLine();
                         if (l != null)
                         {
-                            var s = l.Split(new[] {"="}, StringSplitOptions.None);
+                            var s = l.Split(new[] { "=" }, StringSplitOptions.None);
                             if (s.Length > 1)
                             {
                                 var k = s[0];

@@ -605,18 +605,6 @@
   <data name="liedSuchenToolStripMenuItem.Text" xml:space="preserve">
     <value>Search song</value>
   </data>
-  <data name="liededitorToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>216, 26</value>
-  </data>
-  <data name="liededitorToolStripMenuItem.Text" xml:space="preserve">
-    <value>Song &amp;editor</value>
-  </data>
-  <data name="toolStripMenuItem3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>216, 26</value>
-  </data>
-  <data name="toolStripMenuItem3.Text" xml:space="preserve">
-    <value>Song &amp;browser...</value>
-  </data>
   <data name="toolStripMenuItemMetadataEditor.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 26</value>
   </data>
@@ -629,9 +617,6 @@
   <data name="toolStripMenuItemSongStatistics.Text" xml:space="preserve">
     <value>Song statistics</value>
   </data>
-  <data name="toolStripSeparator5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>213, 6</value>
-  </data>
   <data name="beendenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 26</value>
   </data>
@@ -640,33 +625,6 @@
   </data>
   <data name="präsentationToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Presentation</value>
-  </data>
-  <data name="präsentationausToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>316, 26</value>
-  </data>
-  <data name="präsentationausToolStripMenuItem.Text" xml:space="preserve">
-    <value>Presentation &amp;off</value>
-  </data>
-  <data name="blackoutToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>316, 26</value>
-  </data>
-  <data name="präsentationeinToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>316, 26</value>
-  </data>
-  <data name="präsentationeinToolStripMenuItem.Text" xml:space="preserve">
-    <value>Presentation &amp;on</value>
-  </data>
-  <data name="toolStripSeparator16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>313, 6</value>
-  </data>
-  <data name="toolStripMenuItemChromaKeying.Size" type="System.Drawing.Size, System.Drawing">
-    <value>316, 26</value>
-  </data>
-  <data name="toolStripMenuItemChromaKeying.Text" xml:space="preserve">
-    <value>Chroma keying (blue/green screen)</value>
-  </data>
-  <data name="toolStripSeparator11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>313, 6</value>
   </data>
   <data name="bildschirmeSuchenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>316, 26</value>
@@ -731,20 +689,11 @@
   <data name="einstellungenToolStripMenuItem.Text" xml:space="preserve">
     <value>&amp;Tools</value>
   </data>
-  <data name="optionenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 26</value>
-  </data>
-  <data name="optionenToolStripMenuItem.Text" xml:space="preserve">
-    <value>&amp;Settings...</value>
-  </data>
   <data name="spracheToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 26</value>
   </data>
   <data name="spracheToolStripMenuItem.Text" xml:space="preserve">
     <value>Language</value>
-  </data>
-  <data name="toolStripSeparator2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>197, 6</value>
   </data>
   <data name="datenverzeichnisÖffnenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 26</value>
@@ -779,9 +728,6 @@
   <data name="setlistenToolStripMenuItem1.Text" xml:space="preserve">
     <value>&amp;Setlists</value>
   </data>
-  <data name="toolStripSeparator9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>197, 6</value>
-  </data>
   <data name="liederlisteNeuLadenToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>200, 26</value>
   </data>
@@ -815,17 +761,11 @@
   <data name="webToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>167, 26</value>
   </data>
-  <data name="toolStripSeparator7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>164, 6</value>
-  </data>
   <data name="toolStripMenuItemLogFile.Size" type="System.Drawing.Size, System.Drawing">
     <value>167, 26</value>
   </data>
   <data name="toolStripMenuItemLogFile.Text" xml:space="preserve">
     <value>Show logfile</value>
-  </data>
-  <data name="toolStripSeparator3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>164, 6</value>
   </data>
   <data name="infoToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>167, 26</value>
@@ -1576,18 +1516,6 @@
   </data>
   <data name="toolStripButtonChromaKeying.Text" xml:space="preserve">
     <value>Chroma keying (blue/green screen)</value>
-  </data>
-  <data name="toolStripButtonImportFile.ToolTipText" xml:space="preserve">
-    <value>Import song...</value>
-  </data>
-  <data name="textToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>152, 26</value>
-  </data>
-  <data name="lieddateiToolStripMenuItem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>152, 26</value>
-  </data>
-  <data name="lieddateiToolStripMenuItem.Text" xml:space="preserve">
-    <value>Song file...</value>
   </data>
   <data name="toolStripButtonToggleTranslationText.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

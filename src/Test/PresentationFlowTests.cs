@@ -23,6 +23,28 @@ namespace Presentador.Test;
 [DoNotParallelize]
 public class PresentationFlowTests
 {
+    [TestMethod]
+    public void SeMuestranAcordesAlMusicoYElPublicoLeeLaLetra()
+    {
+        string[] lyrics = ["[Am]Canta [Sol7/Si]al Señor", "[Instrumental]", "[C#m7]"];
+        CollectionAssert.AreEqual(new[] { "Canta al Señor", "[Instrumental]", "" }, ChordLyrics.WithoutChords(lyrics));
+        Assert.AreEqual(string.Join(Environment.NewLine, "Am    Sol7/Si", "Canta al Señor", "[Instrumental]", "C#m7"),
+            ChordLyrics.ForMusicians(lyrics));
+    }
+
+    [TestMethod]
+    public void SeleccionDePantallasRespetaModoAutomaticoTodasYSeleccionManual()
+    {
+        var devices = new[] { (Name: "A", IsMain: true), (Name: "B", IsMain: false), (Name: "C", IsMain: false) };
+        string[] Select(ProjectionScreenMode mode, params string[] requested) => ScreenManager.SelectScreens(devices,
+            mode, requested, device => device.Name, device => device.IsMain).Select(device => device.Name).ToArray();
+
+        CollectionAssert.AreEqual(new[] { "B", "C" }, Select(ProjectionScreenMode.Automatic));
+        CollectionAssert.AreEqual(new[] { "A", "B", "C" }, Select(ProjectionScreenMode.All));
+        CollectionAssert.AreEqual(new[] { "A", "C" }, Select(ProjectionScreenMode.Selected, "c", "a"));
+        Assert.IsEmpty(Select(ProjectionScreenMode.Selected, "Desconectada"));
+    }
+
     [STATestMethod]
     public void NuevaCancionSeGuardaReabreEditaYProyectaConSuDiseno()
     {
@@ -38,8 +60,8 @@ public class PresentationFlowTests
             var toolbar = editor.Controls.OfType<ToolStrip>().Single(strip => strip.Items.ContainsKey("newToolStripButton"));
             toolbar.Items["newToolStripButton"].PerformClick();
             var child = editor.MdiChildren.OfType<SongEditorChild>().Single();
-            Find<TextBox>(child, "textBoxSongTitle").Text = "Prueba de proyección";
-            Find<TextBox>(child, "textBoxSongText").Text = "Primera letra de prueba";
+            Find<DevExpress.XtraEditors.TextEdit>(child, "textBoxSongTitle").Text = "Prueba de proyección";
+            Find<DevExpress.XtraEditors.MemoEdit>(child, "textBoxSongText").Text = "Primera letra de prueba";
             Assert.AreEqual("Primera letra de prueba", child.Song.Parts[0].Slides[0].Text);
 
             var font = new FontSpec("Segoe UI", 32.5f, FontTraits.Bold | FontTraits.Underline);
@@ -51,7 +73,7 @@ public class PresentationFlowTests
             Assert.AreEqual(font, reopened.Song.Formatting.MainText.Font);
             Assert.AreEqual(Color.Navy.ToArgb(), ((ColorBackground)reopened.Song.Parts[0].Slides[0].Background).Color.ToArgb());
 
-            Find<TextBox>(reopened, "textBoxSongText").Text = "Letra actualizada para presentar";
+            Find<DevExpress.XtraEditors.MemoEdit>(reopened, "textBoxSongText").Text = "Letra actualizada para presentar";
             Find<MenuStrip>(editor, "menuStrip").Items.Find("saveToolStripMenuItem", true).Single().PerformClick();
             var manager = new SongManager(directory.FullName, files);
             manager.Reload();
@@ -85,6 +107,15 @@ public class PresentationFlowTests
                 Assert.AreEqual(Color.Navy.ToArgb(), bitmap.GetPixel(0, 0).ToArgb());
                 Assert.IsTrue(Enumerable.Range(1, bitmap.Height - 1).Any(y =>
                     Enumerable.Range(1, bitmap.Width - 1).Any(x => bitmap.GetPixel(x, y).ToArgb() != Color.Navy.ToArgb())));
+
+                var timedText = new object();
+                projection.DisplayTimedText(timedText, null);
+                Assert.IsTrue(projection.OwnsTimedText(timedText));
+                Assert.IsTrue(window.TryPresentSongSlide(new SlideClickEventArgs(item.Song, 0, 0)));
+                Assert.IsFalse(projection.OwnsTimedText(timedText));
+                var currentFrame = frame;
+                projection.ReleaseTimedText(timedText);
+                Assert.AreSame(currentFrame, frame);
             }
             finally
             {
@@ -109,8 +140,19 @@ public class PresentationFlowTests
             Assert.IsInstanceOfType<System.Windows.Media.TranslateTransform>(text.RenderTransform);
             surface.SetProjectionText(bitmap, 100, ProjectionTransition.Zoom);
             Assert.IsInstanceOfType<System.Windows.Media.ScaleTransform>(text.RenderTransform);
+            surface.SetProjectionText(bitmap, 100, ProjectionTransition.SlideHorizontal);
+            Assert.IsInstanceOfType<System.Windows.Media.TranslateTransform>(text.RenderTransform);
+            surface.Measure(new System.Windows.Size(160, 90));
+            surface.Arrange(new System.Windows.Rect(0, 0, 160, 90));
+            surface.UpdateLayout();
+            surface.SetProjectionText(bitmap, 100, ProjectionTransition.Wipe);
+            Assert.IsInstanceOfType<System.Windows.Media.RectangleGeometry>(text.Clip);
+            surface.SetProjectionText(bitmap, 100, ProjectionTransition.Focus);
+            Assert.IsNull(text.Clip);
+            Assert.IsInstanceOfType<System.Windows.Media.Effects.BlurEffect>(text.Effect);
             surface.SetProjectionText(bitmap, 100, ProjectionTransition.Cut);
             Assert.IsTrue(text.RenderTransform.Value.IsIdentity);
+            Assert.IsNull(text.Effect);
             Assert.AreEqual(1d, text.Opacity);
             Assert.IsNull(((System.Windows.Controls.Image)surface.FindName("textImageBack")).Source);
         }

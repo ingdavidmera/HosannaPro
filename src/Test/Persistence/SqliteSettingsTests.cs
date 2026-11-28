@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Presentador.Manager;
+using Presentador.Model;
+using Presentador.Projection;
 using Presentador.Properties;
 
 namespace Presentador.Persistence;
@@ -42,12 +44,31 @@ public class SqliteSettingsTests
             Assert.AreEqual("json", settings.PreferredSetlistExtension);
             Assert.AreEqual(Color.MidnightBlue, settings.ProjectionBackColor);
             CollectionAssert.AreEqual(new[] { "Coro" }, settings.SongParts.Cast<string>().ToArray());
+            Assert.AreEqual(CaptionAppearance.Default, CaptionStyle.FromSettings(settings).Appearance);
 
             settings.PreferredSetlistExtension = "pbpl";
             settings.PresenterSongViewMode = SongViewMode.Sequence;
             settings.MetaDataEditorColumnWidths = [135, 210];
             settings.ImageFavorites = new ArrayList { "Fondo con tilde á.jpg" };
             settings.MainWindowSize = new Size(1180, 760);
+            var captionStyle = new CaptionStyle(CaptionAlignment.Right, VerticalOrientation.Middle, 9, 13, CaptionLayout.RightColumn, 33)
+            {
+                Appearance = CaptionAppearance.Default with
+                {
+                    Body = new("Arial", FontTraits.Bold | FontTraits.Italic, Color.Gold.ToArgb()),
+                    Title = new("Alabanzas", 8, new("Georgia", FontTraits.Bold, Color.SkyBlue.ToArgb())),
+                    Subtitle = new("En vivo", 4, new("Tahoma", FontTraits.Italic, Color.WhiteSmoke.ToArgb())),
+                    TitleHorizontal = CaptionAlignment.Left,
+                    TitleVertical = VerticalOrientation.Middle,
+                    UseAudioTitle = true,
+                    LineSpacingPercent = 135,
+                    OutlinePercent = 22,
+                    OutlineColorArgb = Color.MidnightBlue.ToArgb(),
+                    ShadowEnabled = true,
+                    ShadowColorArgb = Color.Navy.ToArgb()
+                }
+            };
+            captionStyle.Apply(settings);
             settings.Save();
 
             var reopened = new Settings();
@@ -55,6 +76,7 @@ public class SqliteSettingsTests
             Assert.AreEqual("pbpl", reopened.PreferredSetlistExtension);
             Assert.AreEqual(SongViewMode.Sequence, reopened.PresenterSongViewMode);
             Assert.AreEqual(new Size(1180, 760), reopened.MainWindowSize);
+            Assert.AreEqual(captionStyle, CaptionStyle.FromSettings(reopened));
             CollectionAssert.AreEqual(new[] { 135, 210 }, reopened.MetaDataEditorColumnWidths);
             CollectionAssert.AreEqual(new[] { "Fondo con tilde á.jpg" }, reopened.ImageFavorites);
             Assert.AreEqual(currentXml, File.ReadAllText(current));

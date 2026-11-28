@@ -29,15 +29,15 @@
 		private void InitializeComponent()
 		{
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SongImporter));
-            this.listViewSongs = new System.Windows.Forms.ListView();
-            this.buttonImport = new System.Windows.Forms.Button();
+            this.listViewSongs = new DevExpress.XtraGrid.GridControl();
+            this.buttonImport = new DevExpress.XtraEditors.SimpleButton();
             this.checkBoxUseEditor = new System.Windows.Forms.CheckBox();
-            this.listViewDetails = new System.Windows.Forms.ListView();
+            this.listViewDetails = new DevExpress.XtraGrid.GridControl();
             this.column1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.column2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.buttonSelAll = new System.Windows.Forms.Button();
-            this.buttonDSelAll = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
+            this.buttonSelAll = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonDSelAll = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonCancel = new DevExpress.XtraEditors.SimpleButton();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.SuspendLayout();
@@ -45,20 +45,12 @@
             // listViewSongs
             // 
             resources.ApplyResources(this.listViewSongs, "listViewSongs");
-            this.listViewSongs.CheckBoxes = true;
-            this.listViewSongs.FullRowSelect = true;
-            this.listViewSongs.HideSelection = false;
-            this.listViewSongs.MultiSelect = false;
             this.listViewSongs.Name = "listViewSongs";
-            this.listViewSongs.UseCompatibleStateImageBehavior = false;
-            this.listViewSongs.View = System.Windows.Forms.View.List;
-            this.listViewSongs.SelectedIndexChanged += new System.EventHandler(this.listViewSongs_SelectedIndexChanged);
             // 
             // buttonImport
             // 
             resources.ApplyResources(this.buttonImport, "buttonImport");
             this.buttonImport.Name = "buttonImport";
-            this.buttonImport.UseVisualStyleBackColor = true;
             this.buttonImport.Click += new System.EventHandler(this.buttonImport_Click);
             // 
             // checkBoxUseEditor
@@ -70,15 +62,7 @@
             // listViewDetails
             // 
             resources.ApplyResources(this.listViewDetails, "listViewDetails");
-            this.listViewDetails.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.column1,
-            this.column2});
-            this.listViewDetails.FullRowSelect = true;
-            this.listViewDetails.HideSelection = false;
-            this.listViewDetails.MultiSelect = false;
             this.listViewDetails.Name = "listViewDetails";
-            this.listViewDetails.UseCompatibleStateImageBehavior = false;
-            this.listViewDetails.View = System.Windows.Forms.View.Details;
             // 
             // column1
             // 
@@ -92,14 +76,12 @@
             // 
             resources.ApplyResources(this.buttonSelAll, "buttonSelAll");
             this.buttonSelAll.Name = "buttonSelAll";
-            this.buttonSelAll.UseVisualStyleBackColor = true;
             this.buttonSelAll.Click += new System.EventHandler(this.buttonSelAll_Click);
             // 
             // buttonDSelAll
             // 
             resources.ApplyResources(this.buttonDSelAll, "buttonDSelAll");
             this.buttonDSelAll.Name = "buttonDSelAll";
-            this.buttonDSelAll.UseVisualStyleBackColor = true;
             this.buttonDSelAll.Click += new System.EventHandler(this.buttonDSelAll_Click);
             // 
             // buttonCancel
@@ -107,7 +89,6 @@
             resources.ApplyResources(this.buttonCancel, "buttonCancel");
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // label1
@@ -147,15 +128,15 @@
 
 		#endregion
 
-		private System.Windows.Forms.ListView listViewSongs;
-		private System.Windows.Forms.Button buttonImport;
+		private DevExpress.XtraGrid.GridControl listViewSongs;
+		private DevExpress.XtraEditors.SimpleButton buttonImport;
 		private System.Windows.Forms.CheckBox checkBoxUseEditor;
-		private System.Windows.Forms.ListView listViewDetails;
+		private DevExpress.XtraGrid.GridControl listViewDetails;
 		private System.Windows.Forms.ColumnHeader column1;
 		private System.Windows.Forms.ColumnHeader column2;
-		private System.Windows.Forms.Button buttonSelAll;
-		private System.Windows.Forms.Button buttonDSelAll;
-		private System.Windows.Forms.Button buttonCancel;
+		private DevExpress.XtraEditors.SimpleButton buttonSelAll;
+		private DevExpress.XtraEditors.SimpleButton buttonDSelAll;
+		private DevExpress.XtraEditors.SimpleButton buttonCancel;
 		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.Label label2;
 	}

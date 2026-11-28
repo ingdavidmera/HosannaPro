@@ -4,7 +4,7 @@ using System.Globalization;
 namespace Presentador
 {
     public static class Constants
-    {        
+    {
         static public List<CultureInfo> AvailableLanguages = new List<CultureInfo>();
 
         static Constants()

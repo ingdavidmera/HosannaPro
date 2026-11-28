@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -33,7 +31,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
         /// <returns></returns>
         public Song Map(ExtendedPowerPraiseSong ppl)
         {
-            var song = Map((PowerPraiseSong) ppl);
+            var song = Map((PowerPraiseSong)ppl);
 
             song.Comment = ppl.Comment;
             foreach (var e in ppl.QualityIssues)
@@ -56,7 +54,7 @@ namespace Presentador.Persistence.PowerPraise.Extended
         /// <param name="ppl"></param>
         public void Map(Song song, ExtendedPowerPraiseSong ppl)
         {
-            Map(song, (PowerPraiseSong) ppl);
+            Map(song, (PowerPraiseSong)ppl);
 
             ppl.Comment = song.Comment;
             foreach (var e in song.QualityIssues)

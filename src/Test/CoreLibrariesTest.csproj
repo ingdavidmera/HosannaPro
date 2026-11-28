@@ -2,12 +2,14 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>Test</AssemblyName>
-    <RootNamespace>PraiseBase.Presenter</RootNamespace>
+    <RootNamespace>Presentador.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
+
+  <Import Project="..\Presenter\DevExpress.WinForms.props" />
 
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure\Presentador.Infrastructure.csproj" />

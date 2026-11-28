@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -264,7 +262,9 @@ public class XmlBibleReader
                 ? new GZipStream(read, CompressionMode.Decompress) : read;
             return XmlReader.Create(content, new XmlReaderSettings
             {
-                DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, CloseInput = true,
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                CloseInput = true,
                 MaxCharactersInDocument = 40_000_000
             });
         }
@@ -289,5 +289,5 @@ public class XmlBibleReader
     private static string ReadText(XElement element) => Normalize(string.Concat(element.DescendantNodes().OfType<XText>()
         .Where(text => !text.Ancestors().TakeWhile(parent => parent != element).Any(IsAnnotation)).Select(text => text.Value)));
 
-    private static string Normalize(string value) => Regex.Replace(value, @"s+", " ").Trim();
+    private static string Normalize(string value) => Regex.Replace(value, @"\s+", " ").Trim();
 }

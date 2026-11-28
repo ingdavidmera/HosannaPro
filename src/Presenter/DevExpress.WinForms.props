@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <DevExpressWinFormsPath Condition="'$(DevExpressWinFormsPath)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\DevExpress 26.1\Components\Bin\NetCore</DevExpressWinFormsPath>
+    <DevExpressWinFormsPath Condition="'$(DevExpressWinFormsPath)' == ''">$(ProgramFiles)\DevExpress 26.1\Components\Bin\NetCore</DevExpressWinFormsPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <DevExpressWinFormsAssembly Include="DevExpress.Data.v26.1;DevExpress.Data.Desktop.v26.1;DevExpress.Drawing.v26.1;DevExpress.Utils.v26.1;DevExpress.Printing.v26.1.Core;DevExpress.XtraEditors.v26.1;DevExpress.XtraDialogs.v26.1;DevExpress.XtraGrid.v26.1;DevExpress.XtraBars.v26.1;DevExpress.BonusSkins.v26.1" />
+    <Reference Include="@(DevExpressWinFormsAssembly)">
+      <HintPath>$(DevExpressWinFormsPath)\%(Identity).dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateDevExpressWinFormsInstallation" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DevExpressWinFormsPath)\%(DevExpressWinFormsAssembly.Identity).dll')"
+           Text="No se encontró %(DevExpressWinFormsAssembly.Identity).dll en '$(DevExpressWinFormsPath)'. Instala DevExpress WinForms 26.1 o indica la carpeta Components\Bin\NetCore con -p:DevExpressWinFormsPath=&quot;RUTA&quot;." />
+  </Target>
+</Project>

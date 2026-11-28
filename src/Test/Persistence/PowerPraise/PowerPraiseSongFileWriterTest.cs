@@ -4,8 +4,8 @@ using Presentador.Util;
 
 namespace Presentador.Persistence.PowerPraise
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for PowerPraiseSongFileWriterTest and is intended
     ///to contain all PowerPraiseSongFileWriterTest Unit Tests
@@ -64,7 +64,8 @@ namespace Presentador.Persistence.PowerPraise
 
             target.Save(filename, sng);
 
-            try {
+            try
+            {
                 FileUtils.FileEquals(filename, referenceFilename, true);
             }
             catch (Exception e)

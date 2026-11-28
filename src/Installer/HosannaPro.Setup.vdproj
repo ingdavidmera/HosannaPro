@@ -1,0 +1,230 @@
+"DeployProject"
+{
+    "VSVersion" = "3:800"
+    "ProjectType" = "8:{978C614F-708E-4E1A-B201-565925725DBA}"
+    "IsWebType" = "8:FALSE"
+    "ProjectName" = "8:HosannaPro.Setup"
+    "LanguageId" = "3:3082"
+    "CodePage" = "3:1252"
+    "UILanguageId" = "3:3082"
+    "Hierarchy"
+    {
+        "Entry"
+        {
+            "MsmKey" = "8:_AB40EB30D59847E388EB53F840C3E5B2"
+            "OwnerKey" = "8:_UNDEFINED"
+            "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+            "MsmKey" = "8:_D8E925E740D44F9F81696B629258747C"
+            "OwnerKey" = "8:_UNDEFINED"
+            "MsmSig" = "8:_UNDEFINED"
+        }
+    }
+    "Configurations"
+    {
+        "Release"
+        {
+            "DisplayName" = "8:Release"
+            "IsDebugOnly" = "11:FALSE"
+            "IsReleaseOnly" = "11:TRUE"
+            "OutputFilename" = "8:bin\\Release\\HosannaPro-x64.msi"
+            "PackageFilesAs" = "3:2"
+            "PackageFileSize" = "3:-2147483648"
+            "CabType" = "3:1"
+            "Compression" = "3:2"
+            "SignOutput" = "11:FALSE"
+            "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+                "Enabled" = "11:FALSE"
+                "PromptEnabled" = "11:FALSE"
+                "PrerequisitesLocation" = "2:1"
+                "Items"
+                {
+                }
+            }
+        }
+    }
+    "Deployable"
+    {
+        "DefaultFeature"
+        {
+            "Name" = "8:DefaultFeature"
+            "Title" = "8:HosannaPro"
+            "Description" = "8:"
+        }
+        "File"
+        {
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_D8E925E740D44F9F81696B629258747C"
+            {
+                "SourcePath" = "8:..\\Presenter\\Resources\\HosannaPro.ico"
+                "TargetName" = "8:HosannaPro.ico"
+                "Folder" = "8:_517DEC81F2D543F8AF85B67F64410F57"
+                "Vital" = "11:TRUE"
+                "PackageAs" = "3:1"
+                "Register" = "3:1"
+                "Exclude" = "11:FALSE"
+                "IsDependency" = "11:FALSE"
+            }
+        }
+        "Folder"
+        {
+            "{3C67513D-01DD-4637-8A68-80971EB9504F}:_517DEC81F2D543F8AF85B67F64410F57"
+            {
+                "DefaultLocation" = "8:[ProgramFiles64Folder][Manufacturer]\\[ProductName]"
+                "Name" = "8:#1925"
+                "AlwaysCreate" = "11:TRUE"
+                "Property" = "8:TARGETDIR"
+                "Folders"
+                {
+                }
+            }
+            "{1525181F-901A-416C-8A58-119130FE478E}:_A4A8BBED40444355BF479D03FC18F42D"
+            {
+                "Name" = "8:#1919"
+                "AlwaysCreate" = "11:FALSE"
+                "Property" = "8:ProgramMenuFolder"
+                "Folders"
+                {
+                }
+            }
+        }
+        "MsiBootstrapper"
+        {
+            "LangId" = "3:3082"
+            "RequiresElevation" = "11:TRUE"
+        }
+        "Product"
+        {
+            "Name" = "8:Microsoft Visual Studio"
+            "ProductName" = "8:HosannaPro"
+            "ProductCode" = "8:{2C9F4571-D230-445F-B889-C31DF018A73C}"
+            "PackageCode" = "8:{B500FAA7-6699-479D-A2B5-55F54EA20E0C}"
+            "UpgradeCode" = "8:{26401593-1310-4108-8C89-CA6041E42240}"
+            "RemovePreviousVersions" = "11:TRUE"
+            "DetectNewerInstalledVersion" = "11:TRUE"
+            "InstallAllUsers" = "11:TRUE"
+            "ProductVersion" = "8:1.5.0"
+            "Manufacturer" = "8:iNextsoft"
+            "Title" = "8:HosannaPro"
+            "ARPURLINFOABOUT" = "8:https://github.com/ingdavidmera/HosannaPresenter"
+            "ARPPRODUCTICON" = "8:_D8E925E740D44F9F81696B629258747C"
+            "ARPIconIndex" = "3:0"
+            "UseSystemSearchPath" = "11:TRUE"
+            "TargetPlatform" = "3:1"
+        }
+        "Shortcut"
+        {
+            "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_0686559E71E84739A13A086889BD933E"
+            {
+                "Name" = "8:HosannaPro"
+                "Arguments" = "8:"
+                "Description" = "8:HosannaPro"
+                "ShowCmd" = "3:1"
+                "IconIndex" = "3:0"
+                "Transitive" = "11:FALSE"
+                "Target" = "8:_AB40EB30D59847E388EB53F840C3E5B2"
+                "Folder" = "8:_A4A8BBED40444355BF479D03FC18F42D"
+                "WorkingFolder" = "8:_517DEC81F2D543F8AF85B67F64410F57"
+                "Icon" = "8:_D8E925E740D44F9F81696B629258747C"
+                "Feature" = "8:"
+            }
+        }
+        "UserInterface"
+        {
+            "{2479F3F5-0309-486D-8047-8187E2CE5BA0}:_C742D083631D4DADA5AC3E6DCB22288B"
+            {
+                "UseDynamicProperties" = "11:FALSE"
+                "IsDependency" = "11:FALSE"
+                "SourcePath" = "8:<VsdDialogDir>\\VsdBasicDialogs.wim"
+            }
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_C659750EC927467C86886ABC458EB214"
+            {
+                "Name" = "8:#1900"
+                "Sequence" = "3:1"
+                "Attributes" = "3:1"
+                "Dialogs"
+                {
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_0FB8BBB74DA541ECBBC0696D61F69222"
+                    {
+                        "Sequence" = "3:100"
+                        "DisplayName" = "8:Welcome"
+                        "UseDynamicProperties" = "11:TRUE"
+                        "SourcePath" = "8:<VsdDialogDir>\\VsdWelcomeDlg.wid"
+                    }
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_B4BFDB8C00224407B2BD38FF02F8285E"
+                    {
+                        "Sequence" = "3:200"
+                        "DisplayName" = "8:Installation Folder"
+                        "UseDynamicProperties" = "11:TRUE"
+                        "SourcePath" = "8:<VsdDialogDir>\\VsdFolderDlg.wid"
+                    }
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_DFBDCE481B7546B085DCD0F1E50DB534"
+                    {
+                        "Sequence" = "3:300"
+                        "DisplayName" = "8:Confirm Installation"
+                        "UseDynamicProperties" = "11:TRUE"
+                        "SourcePath" = "8:<VsdDialogDir>\\VsdConfirmDlg.wid"
+                    }
+                }
+            }
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_711A3D194E114584BCB2D31760781C17"
+            {
+                "Name" = "8:#1901"
+                "Sequence" = "3:1"
+                "Attributes" = "3:2"
+                "Dialogs"
+                {
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_C5A5EDCF04BF45F89D23B7AA5220BA82"
+                    {
+                        "Sequence" = "3:100"
+                        "DisplayName" = "8:Progress"
+                        "UseDynamicProperties" = "11:TRUE"
+                        "SourcePath" = "8:<VsdDialogDir>\\VsdProgressDlg.wid"
+                    }
+                }
+            }
+            "{DF760B10-853B-4699-99F2-AFF7185B4A62}:_4DE3B02689AA442F985ECAC1A5FC560E"
+            {
+                "Name" = "8:#1902"
+                "Sequence" = "3:1"
+                "Attributes" = "3:3"
+                "Dialogs"
+                {
+                    "{688940B3-5CA9-4162-8DEE-2993FA9D8CBC}:_C3FE9C5895134F4CA8B678FEDEA0366A"
+                    {
+                        "Sequence" = "3:100"
+                        "DisplayName" = "8:Finished"
+                        "UseDynamicProperties" = "11:TRUE"
+                        "SourcePath" = "8:<VsdDialogDir>\\VsdFinishedDlg.wid"
+                    }
+                }
+            }
+        }
+        "ProjectOutput"
+        {
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_AB40EB30D59847E388EB53F840C3E5B2"
+            {
+                "SourcePath" = "8:..\\Presenter\\obj\\Release\\net10.0-windows\\apphost.exe"
+                "TargetName" = "8:"
+                "Folder" = "8:_517DEC81F2D543F8AF85B67F64410F57"
+                "Vital" = "11:TRUE"
+                "PackageAs" = "3:1"
+                "Register" = "3:1"
+                "Exclude" = "11:FALSE"
+                "IsDependency" = "11:FALSE"
+                "ProjectOutputGroupRegister" = "3:1"
+                "OutputConfiguration" = "8:"
+                "OutputGroupCanonicalName" = "8:PublishItems"
+                "OutputProjectGuid" = "8:{33D2BC6A-0AD1-4E2E-AF35-FFFB744F22C6}"
+                "PublishProfilePath" = "8:Properties\\PublishProfiles\\InstallerWinX64.pubxml"
+                "ShowKeyOutput" = "11:TRUE"
+                "ExcludeFilters"
+                {
+                }
+            }
+        }
+    }
+}

@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid.Views.Grid;
+using Presentador.Controls;
 using Presentador.Model.Song;
 using Presentador.Persistence;
 using Presentador.Persistence.PraiseBox;
@@ -13,11 +17,13 @@ using Presentador.Util;
 
 namespace Presentador.Importer
 {
-    public partial class SongImporter : Form
+    public partial class SongImporter : DevExpress.XtraEditors.XtraForm
     {
         private readonly ImportFormat _format;
 
         private readonly Settings _settings;
+        private readonly BindingList<ImportRow> _songs = [];
+        private readonly GridView _songView;
 
         /// <summary>
         /// List of songs to be opened in the editor
@@ -38,6 +44,40 @@ namespace Presentador.Importer
             _format = importFormat;
             OpenInEditor = new List<string>();
             InitializeComponent();
+            _songView = WorkspaceStyle.CreateReadOnlyGrid(listViewSongs);
+            _songView.OptionsBehavior.Editable = true;
+            var include = _songView.Columns.AddVisible(nameof(ImportRow.Include), "Importar");
+            include.Width = 62;
+            include.OptionsColumn.FixedWidth = true;
+            _songView.Columns.AddVisible(nameof(ImportRow.Title), "Canción").OptionsColumn.AllowEdit = false;
+            _songView.FocusedRowChanged += (_, _) => UpdateSongDetails();
+            var details = WorkspaceStyle.CreateReadOnlyGrid(listViewDetails);
+            details.Columns.AddVisible(nameof(SlideRow.Part), "Parte").Width = 100;
+            details.Columns.AddVisible(nameof(SlideRow.Text), "Texto").Width = 265;
+            listViewSongs.DataSource = _songs;
+            Padding = new Padding(10);
+            MinimumSize = SizeFromClientSize(new System.Drawing.Size(600, 330));
+            listViewSongs.Dock = listViewDetails.Dock = DockStyle.Fill;
+            label1.Dock = label2.Dock = DockStyle.Top;
+            label1.AutoSize = label2.AutoSize = true;
+            var selection = WorkspaceStyle.CreateCommandBar("songImportSelection", DockStyle.Top);
+            WorkspaceStyle.SizeCommandButton(buttonSelAll);
+            WorkspaceStyle.SizeCommandButton(buttonDSelAll);
+            selection.Controls.AddRange([buttonSelAll, buttonDSelAll]);
+            var songs = new Panel { Dock = DockStyle.Fill };
+            songs.Controls.AddRange([listViewSongs, selection, label1]);
+            var preview = new Panel { Dock = DockStyle.Fill };
+            preview.Controls.AddRange([listViewDetails, label2]);
+            var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1 };
+            body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42));
+            body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58));
+            body.Controls.Add(songs, 0, 0);
+            body.Controls.Add(preview, 1, 0);
+            checkBoxUseEditor.Dock = DockStyle.Bottom;
+            checkBoxUseEditor.AutoSize = true;
+            Controls.Add(body);
+            body.BringToFront();
+            WorkspaceStyle.AddDialogActions(this, buttonCancel, buttonImport);
         }
 
         private void PraiseBoxImporter_Load(object sender, EventArgs e)
@@ -51,7 +91,7 @@ namespace Presentador.Importer
                     LoadWorshipSystemFile();
                     break;
                 default:
-                    MessageBox.Show(StringResources.Sorry + "! " + StringResources.NoSongImporterAvailable, 
+                    MessageBox.Show(StringResources.Sorry + "! " + StringResources.NoSongImporterAvailable,
                         StringResources.SongImporter, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     DialogResult = DialogResult.Cancel;
                     Close();
@@ -59,40 +99,29 @@ namespace Presentador.Importer
             }
         }
 
-        private void listViewSongs_SelectedIndexChanged(object sender, EventArgs e)
+        private void UpdateSongDetails()
         {
-            if (listViewSongs.SelectedItems.Count > 0)
-            {
-                Song sng = ((Song)(listViewSongs.SelectedItems[0].Tag));
-
-                listViewDetails.Items.Clear();
-                foreach (SongPart prt in sng.Parts)
-                {
-                    foreach (SongSlide sld in prt.Slides)
-                    {
-                        ListViewItem lvi = new ListViewItem(new[] { prt.Caption, sld.GetOneLineText() });
-                        listViewDetails.Items.Add(lvi);
-                    }
-                }
-                listViewDetails.Columns[0].Width = -2;
-                listViewDetails.Columns[1].Width = -2;
-            }
+            listViewDetails.DataSource = _songView.GetFocusedRow() is ImportRow row
+                ? row.Song.Parts.SelectMany(part => part.Slides.Select(slide => new SlideRow(part.Caption, slide.GetOneLineText()))).ToArray()
+                : null;
         }
 
         private void buttonSelAll_Click(object sender, EventArgs e)
         {
-            for (int x = 0; x < listViewSongs.Items.Count; x++)
-            {
-                listViewSongs.Items[x].Checked = true;
-            }
+            SetAll(true);
         }
 
         private void buttonDSelAll_Click(object sender, EventArgs e)
         {
-            for (int x = 0; x < listViewSongs.Items.Count; x++)
-            {
-                listViewSongs.Items[x].Checked = false;
-            }
+            SetAll(false);
+        }
+
+        private void SetAll(bool include)
+        {
+            _songView.CloseEditor();
+            foreach (var row in _songs)
+                row.Include = include;
+            _songView.RefreshData();
         }
 
         private void buttonImport_Click(object sender, EventArgs e)
@@ -102,52 +131,40 @@ namespace Presentador.Importer
             List<String> filesToOpen = new List<string>();
             var destination = SettingsUtil.GetSongDirPath(_settings);
             int cnt = 0;
-            for (int x = 0; x < listViewSongs.Items.Count; x++)
+            _songView.CloseEditor();
+            _songView.UpdateCurrentRow();
+            foreach (var row in _songs.Where(row => row.Include))
             {
-                var item = listViewSongs.Items[x];
-                if (item.Checked)
+                Song sng = row.Song;
+                stm.ApplyFormattingFromSettings(sng);
+                foreach (var part in sng.Parts)
+                    foreach (var slide in part.Slides)
+                    {
+                        slide.Background ??= stm.GetDefaultBackground();
+                    }
+
+                ISongFilePlugin filePlugin = _songFiles.Writers.First();
+                var fileName = Path.Combine(destination, FileUtils.SongFileName(sng.Title) + filePlugin.GetFileExtension());
+                if (File.Exists(fileName) && XtraMessageBox.Show(this,
+                    string.Format(StringResources.SongExistsAlready, sng.Title) + " " + StringResources.Overwrite + "?",
+                    StringResources.SongImporter, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    continue;
+
+                try
                 {
-                    Song sng = ((Song)listViewSongs.Items[x].Tag);
-
-                    // Apply formatting
-                    stm.ApplyFormattingFromSettings(sng);
-                    // Apply default background
-                    foreach (var p in sng.Parts)
-                    {
-                        foreach (var s in p.Slides)
-                        {
-                            if (s.Background == null)
-                            {
-                                s.Background = stm.GetDefaultBackground();
-                            }
-                        }
-                    }
-
-                    // TODO: Allow selection of plugin
-                    ISongFilePlugin filePlugin = _songFiles.Writers.First();
-                    var fileName = Path.Combine(destination, FileUtils.SongFileName(sng.Title) + filePlugin.GetFileExtension());
-                    if ((File.Exists(fileName) && (MessageBox.Show(
-                        string.Format(StringResources.SongExistsAlready, 
-                        ((Song)listViewSongs.Items[x].Tag).Title) + @" " + StringResources.Overwrite + @"?", StringResources.SongImporter, 
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)) || !File.Exists(fileName))
-                    {
-                        try
-                        {
-                            _songFiles.Save(sng, fileName, filePlugin);
-                            filesToOpen.Add(fileName);
-                            cnt++;
-                        }
-                        catch (Exception error)
-                        {
-                            MessageBox.Show(this, $"No se pudo guardar «{sng.Title}»." + Environment.NewLine + error.Message,
-                                StringResources.SongImporter, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        }
-                    }
+                    _songFiles.Save(sng, fileName, filePlugin);
+                    filesToOpen.Add(fileName);
+                    cnt++;
+                }
+                catch (Exception error)
+                {
+                    XtraMessageBox.Show(this, $"No se pudo guardar «{sng.Title}»." + Environment.NewLine + error.Message,
+                        StringResources.SongImporter, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             if (cnt > 0)
             {
-                MessageBox.Show(string.Format(StringResources.SongsImported, cnt), StringResources.SongImporter, 
+                MessageBox.Show(string.Format(StringResources.SongsImported, cnt), StringResources.SongImporter,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 if (checkBoxUseEditor.Checked)
@@ -170,7 +187,7 @@ namespace Presentador.Importer
 
         private void LoadPraiseBoxFile()
         {
-            OpenFileDialog dlg = new OpenFileDialog
+            using var dlg = new XtraOpenFileDialog
             {
                 Title = StringResources.OpenPraiseBoxDatabase,
                 Filter = StringResources.OpenPraiseBoxDatabase + @" (*.pbd)|*.pbd|" + StringResources.AllFiles + @" (*.*)|*.*"
@@ -184,13 +201,9 @@ namespace Presentador.Importer
                 {
                     foreach (Song sng in importer.ImportFromFile(filename))
                     {
-                        ListViewItem lvi = new ListViewItem(sng.Title)
-                        {
-                            Checked = true,
-                            Tag = sng
-                        };
-                        listViewSongs.Items.Add(lvi);
+                        _songs.Add(new ImportRow(sng));
                     }
+                    UpdateSongDetails();
                 }
                 catch (Exception ex)
                 {
@@ -205,10 +218,10 @@ namespace Presentador.Importer
                 Close();
             }
         }
-            
+
         private void LoadWorshipSystemFile()
         {
-            OpenFileDialog dlg = new OpenFileDialog
+            using var dlg = new XtraOpenFileDialog
             {
                 Title = StringResources.OpenWorshipSystemDatabase,
                 Filter = StringResources.OpenWorshipSystemDatabase + @" (*.mdb)|*.mdb|" + StringResources.AllFiles + @" (*.*)|*.*"
@@ -222,13 +235,9 @@ namespace Presentador.Importer
                 {
                     foreach (Song sng in importer.ImportFromFile(filename))
                     {
-                        ListViewItem lvi = new ListViewItem(sng.Title)
-                        {
-                            Checked = true,
-                            Tag = sng
-                        };
-                        listViewSongs.Items.Add(lvi);
+                        _songs.Add(new ImportRow(sng));
                     }
+                    UpdateSongDetails();
                 }
                 catch (Exception ex)
                 {
@@ -244,5 +253,14 @@ namespace Presentador.Importer
             }
 
         }
+
+        private sealed class ImportRow(Song song)
+        {
+            public Song Song { get; } = song;
+            public string Title => Song.Title;
+            public bool Include { get; set; } = true;
+        }
+
+        private sealed record SlideRow(string Part, string Text);
     }
 }

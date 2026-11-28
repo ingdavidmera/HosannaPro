@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -44,7 +42,10 @@ namespace Presentador.Util
                 width, height);
         }
 
-        public static void DrawResampled(Graphics graphics, Image source, Rectangle destination)
+        public static void DrawResampled(Graphics graphics, Image source, Rectangle destination) =>
+            DrawResampled(graphics, source, destination, null);
+
+        public static void DrawResampled(Graphics graphics, Image source, Rectangle destination, ColorMatrix colorMatrix)
         {
             var state = graphics.Save();
             try
@@ -54,6 +55,8 @@ namespace Presentador.Util
                 using (var attributes = new ImageAttributes())
                 {
                     attributes.SetWrapMode(WrapMode.TileFlipXY);
+                    if (colorMatrix != null)
+                        attributes.SetColorMatrix(colorMatrix);
                     graphics.DrawImage(source, destination, 0, 0, source.Width, source.Height,
                         GraphicsUnit.Pixel, attributes);
                 }

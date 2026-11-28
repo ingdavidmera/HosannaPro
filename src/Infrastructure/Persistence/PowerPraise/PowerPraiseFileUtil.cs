@@ -23,13 +23,13 @@ namespace Presentador.Persistence.PowerPraise
         {
             if (bg != null)
             {
-                if (bg.GetType() == typeof (ImageBackground))
+                if (bg.GetType() == typeof(ImageBackground))
                 {
-                    return ((ImageBackground) bg).ImagePath;
+                    return ((ImageBackground)bg).ImagePath;
                 }
-                if (bg.GetType() == typeof (ColorBackground))
+                if (bg.GetType() == typeof(ColorBackground))
                 {
-                    return ConvertColor(((ColorBackground) bg).Color).ToString();
+                    return ConvertColor(((ColorBackground)bg).Color).ToString();
                 }
             }
             return null;

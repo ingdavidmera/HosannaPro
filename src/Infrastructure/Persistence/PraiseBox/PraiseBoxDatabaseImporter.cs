@@ -26,7 +26,7 @@ namespace Presentador.Persistence.PraiseBox
             };
             var text = rtf.Text.Trim();
             text = text.Replace("\n", Environment.NewLine);
-            var prts = text.Split(new[] {Environment.NewLine + Environment.NewLine},
+            var prts = text.Split(new[] { Environment.NewLine + Environment.NewLine },
                 StringSplitOptions.RemoveEmptyEntries);
 
             var rex = new Regex(".+:");

@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -20,8 +18,8 @@
  *
  */
 
-using System.ComponentModel;
 using System;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -37,7 +35,7 @@ using Presentador.Template;
 
 namespace Presentador.Editor
 {
-    public partial class SongEditorChild : Form
+    public partial class SongEditorChild : DevExpress.XtraEditors.XtraForm
     {
         #region Public fields
 
@@ -102,7 +100,14 @@ namespace Presentador.Editor
             Song = sng;
 
             InitializeComponent();
+            Icon = Resources.AppIcon;
             ConfigureEditorIcons();
+            labelSongText.Text = "Letra · [Am] para acordes";
+            toolTip1.SetToolTip(labelSongText, "Escribe el acorde junto a la letra. Ejemplo: [Am]Canta al Señor.");
+            ArrangeEditor();
+            WorkspaceStyle.StyleTabs(tabControlMeta);
+            WorkspaceStyle.StyleTabPage(tabPageInformation, WorkspaceIcon.Info);
+            WorkspaceStyle.StyleTabPage(tabPageQA, WorkspaceIcon.Check);
             textBoxSongText.TextChanged += (_, _) => PreviewSlide();
             textBoxSongTranslation.TextChanged += (_, _) => PreviewSlide();
 
@@ -111,7 +116,7 @@ namespace Presentador.Editor
 
         private void ConfigureEditorIcons()
         {
-            (Button Button, WorkspaceIcon Icon, string Label)[] actions =
+            (DevExpress.XtraEditors.SimpleButton Button, WorkspaceIcon Icon, string Label)[] actions =
             [
                 (buttonAddItem, WorkspaceIcon.Add, "Añadir sección"),
                 (buttonAddSlide, WorkspaceIcon.AddSlide, "Añadir diapositiva"),
@@ -134,8 +139,6 @@ namespace Presentador.Editor
         private void EditorChild_Load(object sender, EventArgs e)
         {
             WindowState = FormWindowState.Maximized;
-            AlignInformationFields();
-            tabPageInformation.DpiChangedAfterParent += (_, _) => AlignInformationFields();
 
             UpdateTranslationUi();
 
@@ -167,23 +170,111 @@ namespace Presentador.Editor
             PreviewSlide();
         }
 
-        private void AlignInformationFields()
+        private void ArrangeEditor()
         {
-            var fieldLeft = tabPageInformation.Controls.OfType<Label>().Max(label => label.Right)
-                + tabPageInformation.LogicalToDeviceUnits(8);
-            Control[] fields =
-            [
-                textBoxSongTitle, comboBoxLanguage, textBoxCCLISongID, textBoxCopyright, textBoxSongbooks,
-                textBoxAuthors, textBoxPublisher, textBoxRightsManagement, checkedListBoxThemes
-            ];
-
-            tabPageInformation.SuspendLayout();
-            foreach (var field in fields)
+            SuspendLayout();
+            var editor = new TableLayoutPanel
             {
-                var width = (field.Anchor & AnchorStyles.Right) != 0 ? field.Right - fieldLeft : field.Width;
-                field.SetBounds(fieldLeft, field.Top, Math.Max(0, width), field.Height);
+                Name = "songEditorWorkspace", Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, Padding = new Padding(8)
+            };
+            editor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 23));
+            editor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45));
+            editor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32));
+            editor.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            splitContainerStrctureSequence.Dock = DockStyle.Fill;
+            splitContainer1.Dock = DockStyle.Fill;
+            ArrangeEditorList(splitContainerStrctureSequence.Panel1, treeViewContents, labelStructure,
+                buttonAddItem, buttonAddSlide, buttonDuplicateSlide, buttonMoveUp, buttonMoveDown, buttonDelItem);
+            ArrangeEditorList(splitContainerStrctureSequence.Panel2, listBoxSequence, labelSequence,
+                buttonSequencePartAdd, buttonSequencePartUp, buttonSequencePartDown, buttonSequencePartRemove);
+            ArrangeEditorList(splitContainer1.Panel1, textBoxSongText, labelSongText);
+            ArrangeEditorList(splitContainer1.Panel2, textBoxSongTranslation, labelTranslation);
+            editor.Controls.Add(splitContainerStrctureSequence, 0, 0);
+            editor.Controls.Add(splitContainer1, 1, 0);
+
+            var inspector = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+            inspector.RowStyles.Add(new RowStyle(SizeType.Percent, 69));
+            inspector.RowStyles.Add(new RowStyle(SizeType.Percent, 31));
+            tabControlMeta.Dock = DockStyle.Fill;
+            pictureBoxPreview.Dock = DockStyle.Fill;
+            pictureBoxPreview.AccessibleName = "Vista previa de la proyección";
+            inspector.Controls.Add(tabControlMeta, 0, 0);
+            inspector.Controls.Add(pictureBoxPreview, 0, 1);
+            editor.Controls.Add(inspector, 2, 0);
+            Controls.Add(editor);
+            ArrangeEditorInformation();
+            ArrangeEditorQuality();
+            ResumeLayout(performLayout: true);
+        }
+
+        private static void ArrangeEditorList(Control panel, Control list, Label title,
+            params DevExpress.XtraEditors.SimpleButton[] buttons)
+        {
+            title.AutoSize = false;
+            title.Height = 25;
+            title.Dock = DockStyle.Top;
+            title.Font = WorkspaceStyle.HeadingFont;
+            title.TextAlign = ContentAlignment.MiddleLeft;
+            list.Dock = DockStyle.Fill;
+            list.BringToFront();
+            if (buttons.Length > 0)
+            {
+                var actions = WorkspaceStyle.CreateCommandBar(list.Name + "Actions", DockStyle.Top);
+                foreach (var button in buttons)
+                {
+                    button.AutoSize = false;
+                    button.Size = new Size(27, 27);
+                    button.Margin = new Padding(1);
+                    actions.Controls.Add(button);
+                }
+                panel.Controls.Add(actions);
             }
-            tabPageInformation.ResumeLayout();
+            title.SendToBack();
+        }
+
+        private void ArrangeEditorInformation()
+        {
+            (Label Label, Control Field)[] fields =
+            [
+                (labelTitle, textBoxSongTitle), (labelLanguage, comboBoxLanguage), (labelAuthor, textBoxAuthors),
+                (labelSongbook, textBoxSongbooks), (labelCcliIdentifier, textBoxCCLISongID),
+                (labelCopyright, textBoxCopyright), (labelPublisher, textBoxPublisher),
+                (labelRightsManagement, textBoxRightsManagement), (labelThemes, checkedListBoxThemes)
+            ];
+            var layout = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill, ColumnCount = 2, RowCount = fields.Length, Padding = new Padding(5)
+            };
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 57));
+            for (var row = 0; row < fields.Length; row++)
+            {
+                var (label, field) = fields[row];
+                label.AutoSize = false;
+                label.AutoEllipsis = true;
+                label.Dock = DockStyle.Fill;
+                label.TextAlign = row == fields.Length - 1 ? ContentAlignment.TopLeft : ContentAlignment.MiddleLeft;
+                field.Dock = DockStyle.Fill;
+                field.AccessibleName = label.Text;
+                layout.RowStyles.Add(new RowStyle(row == fields.Length - 1 ? SizeType.Percent : SizeType.AutoSize, 100));
+                layout.Controls.Add(label, 0, row);
+                layout.Controls.Add(field, 1, row);
+            }
+            tabPageInformation.Controls.Add(layout);
+        }
+
+        private void ArrangeEditorQuality()
+        {
+            var markers = WorkspaceStyle.CreateCommandBar("songQualityMarkers", DockStyle.Top);
+            markers.Controls.AddRange([checkBoxQASpelling, checkBoxQATranslation, checkBoxQAImages, checkBoxQASegmentation]);
+            textBoxComment.Dock = DockStyle.Fill;
+            labelComment.Dock = DockStyle.Top;
+            labelMarkers.Dock = DockStyle.Top;
+            tabPageQA.Padding = new Padding(5);
+            tabPageQA.Controls.Add(markers);
+            labelComment.BringToFront();
+            textBoxComment.BringToFront();
+            labelMarkers.SendToBack();
         }
 
         public void SetWindowTitle(string title)
@@ -204,8 +295,8 @@ namespace Presentador.Editor
             {
                 if (Song.HasTranslation())
                 {
-                    if (MessageBox.Show(StringResources.SongEditorChild_EnableTranslation_Should_Translation_be_removed, 
-                        StringResources.SongEditorChild_EnableTranslation_Disable_translation, 
+                    if (MessageBox.Show(StringResources.SongEditorChild_EnableTranslation_Should_Translation_be_removed,
+                        StringResources.SongEditorChild_EnableTranslation_Disable_translation,
                         MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
                     {
                         return;
@@ -239,13 +330,11 @@ namespace Presentador.Editor
 
         private void PopulateLanguageBox()
         {
-            comboBoxLanguage.Items.Clear();
+            comboBoxLanguage.Properties.Items.Clear();
             comboBoxLanguage.Text = Song.Language;
-            comboBoxLanguage.AutoCompleteMode = AutoCompleteMode.Suggest;
-            comboBoxLanguage.AutoCompleteSource = AutoCompleteSource.ListItems;
             foreach (string str in Settings.Languages)
             {
-                comboBoxLanguage.Items.Add(str);
+                comboBoxLanguage.Properties.Items.Add(str);
             }
         }
 
@@ -376,7 +465,7 @@ namespace Presentador.Editor
             if (partId >= Song.Parts.Count)
                 partId = Song.Parts.Count - 1;
             if (slideId >= Song.Parts[partId].Slides.Count)
-                slideId = Song.Parts[partId].Slides.Count-1;
+                slideId = Song.Parts[partId].Slides.Count - 1;
 
             SongSlide sld = Song.Parts[partId].Slides[slideId];
             textBoxSongText.DataBindings.Clear();
@@ -390,7 +479,7 @@ namespace Presentador.Editor
 
             PreviewSlide();
         }
-        
+
         private void treeViewContents_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
             if (e.Button == MouseButtons.Right)
@@ -521,7 +610,7 @@ namespace Presentador.Editor
         {
             if (Song.Parts[CurrentPartId].Slides.Count > 1)
             {
-                if (MessageBox.Show(StringResources.ReallyDeleteSlide, StringResources.SongEditor, 
+                if (MessageBox.Show(StringResources.ReallyDeleteSlide, StringResources.SongEditor,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     int slideId = treeViewContents.SelectedNode.Index;
@@ -533,7 +622,7 @@ namespace Presentador.Editor
             }
             else
             {
-                MessageBox.Show(StringResources.SongPartsNeedsAtLeastOneSlide, StringResources.SongEditor, 
+                MessageBox.Show(StringResources.SongPartsNeedsAtLeastOneSlide, StringResources.SongEditor,
                     MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
@@ -543,7 +632,7 @@ namespace Presentador.Editor
         {
             if (Song.Parts.Count > 1)
             {
-                if (MessageBox.Show(StringResources.ReallyDeleteSongPart, StringResources.SongEditor, 
+                if (MessageBox.Show(StringResources.ReallyDeleteSongPart, StringResources.SongEditor,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     int partId = treeViewContents.SelectedNode.Index;
@@ -562,7 +651,7 @@ namespace Presentador.Editor
             }
             else
             {
-                MessageBox.Show(StringResources.SongNeedsAtLeastOneSongPart, StringResources.SongEditor, 
+                MessageBox.Show(StringResources.SongNeedsAtLeastOneSongPart, StringResources.SongEditor,
                     MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
@@ -584,7 +673,7 @@ namespace Presentador.Editor
 
         private void comboBoxLanguage_Enter(object sender, EventArgs e)
         {
-            comboBoxLanguage.DroppedDown = true;
+            comboBoxLanguage.ShowPopup();
         }
 
         private void checkedListBoxTags_ItemCheck(object sender, ItemCheckEventArgs e)
@@ -642,7 +731,7 @@ namespace Presentador.Editor
                     }
                     else
                     {
-                        Song.Parts[CurrentPartId].Slides[CurrentSlideId].Background = TemplateMapper.GetDefaultBackground(); 
+                        Song.Parts[CurrentPartId].Slides[CurrentSlideId].Background = TemplateMapper.GetDefaultBackground();
                     }
                 }
                 PreviewSlide();
@@ -683,7 +772,7 @@ namespace Presentador.Editor
 
         protected Image PreviewSlide(Song sng, string currentText, string currentTranslationText)
         {
-            SongSlide slide = (SongSlide) sng.Parts[CurrentPartId].Slides[CurrentSlideId].Clone();
+            SongSlide slide = (SongSlide)sng.Parts[CurrentPartId].Slides[CurrentSlideId].Clone();
             slide.Text = currentText;
             slide.TranslationText = currentTranslationText;
             SlideTextFormatting slideFormatting = new SlideTextFormatting();
@@ -698,8 +787,8 @@ namespace Presentador.Editor
 
             TextLayer sl = new TextLayer(slideFormatting)
             {
-                MainText = slide.Lines.ToArray(),
-                SubText = slide.Translation.ToArray()
+                MainText = ChordLyrics.WithoutChords(slide.Lines),
+                SubText = ChordLyrics.WithoutChords(slide.Translation)
             };
             sl.DrawBordersForDebugging = Settings.DebugMode;
 
@@ -846,12 +935,12 @@ namespace Presentador.Editor
 
         private void textBoxAuthors_TextChanged(object sender, EventArgs e)
         {
-            Song.Authors.FromString(((TextBox)sender).Text);
+            Song.Authors.FromString(textBoxAuthors.Text);
         }
 
         private void textBoxSongbooks_TextChanged(object sender, EventArgs e)
         {
-            Song.SongBooks.FromString(((TextBox)sender).Text);
+            Song.SongBooks.FromString(textBoxSongbooks.Text);
         }
 
         public enum SongStructureDisplayMode
@@ -873,7 +962,7 @@ namespace Presentador.Editor
                 {
                     if (value == SongStructureDisplayMode.Structured)
                     {
-                        splitContainerStrctureSequence.Panel1.Show();
+                        splitContainerStrctureSequence.Panel1Collapsed = false;
                         PopulateTree();
                         if (CurrentPartId >= 0 && CurrentSlideId >= 0)
                         {
@@ -886,7 +975,7 @@ namespace Presentador.Editor
                     }
                     else if (value == SongStructureDisplayMode.Textual)
                     {
-                        splitContainerStrctureSequence.Panel1.Hide();
+                        splitContainerStrctureSequence.Panel1Collapsed = true;
                         textBoxSongText.DataBindings.Clear();
                         textBoxSongTranslation.DataBindings.Clear();
 
@@ -964,7 +1053,7 @@ namespace Presentador.Editor
         private void buttonSequencePartDown_Click(object sender, EventArgs e)
         {
             int idx = listBoxSequence.SelectedIndex;
-            if (idx >= 0 && idx < Song.PartSequence.Count -1)
+            if (idx >= 0 && idx < Song.PartSequence.Count - 1)
             {
                 Song.PartSequence.SwapWithLower(idx);
                 PopulateSequence();

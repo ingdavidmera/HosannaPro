@@ -1,7 +1,7 @@
 ﻿using Presentador.Model;
 using Presentador.Model.Song;
-using Presentador.Properties;
 using Presentador.Projection;
+using Presentador.Properties;
 
 namespace Presentador.Template
 {

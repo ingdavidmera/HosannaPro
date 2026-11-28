@@ -5,13 +5,12 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 
-[assembly: AssemblyTitle("PraiseBase Presenter Core Libraries")]
+[assembly: AssemblyTitle("HosannaPro Infrastructure")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("PraiseBase Langenthal")]
-[assembly: AssemblyProduct("PraiseBase Presenter")]
-[assembly: AssemblyCopyright("Copyright © PraiseBase.org 2008")]
-[assembly: AssemblyTrademark("PraiseBase")]
+[assembly: AssemblyCompany("iNextsoft")]
+[assembly: AssemblyProduct("HosannaPro")]
+[assembly: AssemblyCopyright("Avisos de autoría en NOTICE")]
 [assembly: AssemblyCulture("")]
 
 // Setting ComVisible to false makes the types in this assembly not visible 

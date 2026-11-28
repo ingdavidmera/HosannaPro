@@ -14,7 +14,7 @@ public partial class MainWindow
 {
     private void buttonSetListAdd_Click(object sender, EventArgs e)
     {
-        if (listViewSongs.SelectedItems.Count > 0 && listViewSongs.SelectedItems[0].Tag is string key)
+        if (_librarySelection is { Key: var key })
             AddSongToSetList(key);
     }
 
@@ -25,7 +25,7 @@ public partial class MainWindow
 
         var row = listViewSetList.Items.Add(song.Song.Title);
         SetSetlistRowAvailability(row, key);
-        tabControl1.SelectedTab = tabPage3;
+        tabControl1.SelectedTabPage = tabPage3;
         row.EnsureVisible();
         RefreshSetlist();
     }
@@ -44,8 +44,8 @@ public partial class MainWindow
         if (index < 0 || index >= listViewSetList.Items.Count)
             return;
 
-        if (tabControlTextLayer.SelectedTab != tabPage1)
-            tabControlTextLayer.SelectedTab = tabPage1;
+        if (tabControlTextLayer.SelectedTabPage != tabPage1)
+            tabControlTextLayer.SelectedTabPage = tabPage1;
         _songManager.CurrentSong = SongAtSetlistIndex(index);
         if (_songManager.CurrentSong == null)
         {
@@ -165,7 +165,7 @@ public partial class MainWindow
             listViewSetList.EndUpdate();
         }
 
-        tabControl1.SelectedTab = tabPage3;
+        tabControl1.SelectedTabPage = tabPage3;
         RefreshSetlist();
         log.Information("Lista abierta: {Archivo}, {Canciones} canciones", path, titles.Count);
     }
@@ -215,7 +215,7 @@ public partial class MainWindow
         if (Directory.Exists(currentDirectory))
             return currentDirectory;
 
-        return Directory.CreateDirectory(Path.Combine(Settings.Default.DataDirectory, Settings.Default.SetListDir)).FullName;
+        return SettingsUtil.GetSetlistDirPath(Settings.Default);
     }
 
     private bool ConfirmSetlistReplacement()

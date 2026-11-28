@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -98,7 +96,7 @@ namespace Presentador.Persistence.PowerPraise
                     var tn2 = xmlDoc.CreateElement("slide");
 
                     // Slide-specific text size
-                    var mainsize = sld.MainSize > 0 ? sld.MainSize : (int) sng.Formatting.MainText.Font.Size;
+                    var mainsize = sld.MainSize > 0 ? sld.MainSize : (int)sng.Formatting.MainText.Font.Size;
                     tn2.SetAttribute("mainsize", mainsize.ToString());
 
                     // Backgound number
@@ -328,7 +326,7 @@ namespace Presentador.Persistence.PowerPraise
             elem[key].AppendChild(xmlDoc.CreateElement("name"));
             elem[key]["name"].InnerText = f.Font.Name;
             elem[key].AppendChild(xmlDoc.CreateElement("size"));
-            elem[key]["size"].InnerText = ((int) f.Font.Size).ToString(CultureInfo.InvariantCulture);
+            elem[key]["size"].InnerText = ((int)f.Font.Size).ToString(CultureInfo.InvariantCulture);
             if (PreservePreciseFonts && f.Font.Size != (int)f.Font.Size)
                 elem[key].SetAttribute("presentador-points", f.Font.Size.ToString("R", CultureInfo.InvariantCulture));
             if (PreservePreciseFonts && (f.Font.Traits & (FontTraits.Underline | FontTraits.Strikeout)) != 0)

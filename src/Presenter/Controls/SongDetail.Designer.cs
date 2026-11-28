@@ -13,9 +13,11 @@
         /// <param name="disposing">True, wenn verwaltete Ressourcen gelöscht werden sollen; andernfalls False.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
+            if (disposing)
             {
-                components.Dispose();
+                DisposeThumbnails(_rows);
+                _rows.Clear();
+                components?.Dispose();
             }
             base.Dispose(disposing);
         }
@@ -34,8 +36,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.AutoScroll = true;
-            this.BackColor = System.Drawing.Color.White;
             this.Name = "SongDetail";
             this.Size = new System.Drawing.Size(392, 266);
             this.ResumeLayout(false);

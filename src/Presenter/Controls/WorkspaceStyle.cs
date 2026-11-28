@@ -1,25 +1,20 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using DevExpress.Utils;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraTab;
 
 namespace Presentador.Controls
 {
-    internal static class WorkspaceStyle
+    internal static partial class WorkspaceStyle
     {
-        public static readonly Color Canvas = Color.FromArgb(239, 244, 251);
-        public static readonly Color Surface = Color.White;
-        public static readonly Color Ink = Color.FromArgb(29, 42, 65);
-        public static readonly Color Muted = Color.FromArgb(79, 99, 126);
-        public static readonly Color Border = Color.FromArgb(211, 222, 237);
-        public static readonly Color Tinted = Color.FromArgb(231, 239, 255);
-        public static readonly Color Accent = Color.FromArgb(44, 84, 193);
-        public static readonly Color AccentPressed = Color.FromArgb(35, 67, 151);
         public static readonly Color Header = Color.FromArgb(20, 33, 57);
-        public static readonly Color Warning = Color.FromArgb(153, 86, 18);
 
         public static readonly Font BodyFont = new("Segoe UI", 9);
         public static readonly Font HeadingFont = new("Segoe UI Semibold", 10);
-        public static readonly Font BrandFont = new("Segoe UI Semibold", 17);
 
         public static void StyleMenu(MenuStrip menu)
         {
@@ -68,52 +63,49 @@ namespace Presentador.Controls
                 item.DisplayStyle = ToolStripItemDisplayStyle.ImageAndText;
             }
 
-            item.Image = WorkspaceIcons.Get(icon, primary ? Color.White : Ink);
+            ActionAppearance.Remove(item);
+            ActionAppearance.Add(item, new(icon, primary));
+            item.Image = WorkspaceIcons.Get(icon, primary ? AccentText : Ink);
             item.ImageAlign = ContentAlignment.MiddleCenter;
             item.TextAlign = ContentAlignment.MiddleCenter;
             item.TextImageRelation = TextImageRelation.ImageBeforeText;
             item.ImageScaling = ToolStripItemImageScaling.SizeToFit;
             item.AutoSize = true;
             item.Overflow = ToolStripItemOverflow.AsNeeded;
-            item.ForeColor = primary ? Color.White : Ink;
+            item.ForeColor = primary ? AccentText : Ink;
             item.BackColor = primary ? Accent : Surface;
         }
 
-        public static void StyleTabs(TabControl tabs)
+        public static void StyleTabs(XtraTabControl tabs)
         {
-            tabs.Font = BodyFont;
-            tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
-            tabs.Padding = new Point(12, 5);
-            foreach (TabPage page in tabs.TabPages)
-            {
-                page.UseVisualStyleBackColor = false;
-                page.BackColor = Surface;
-                page.ForeColor = Ink;
-            }
-            tabs.DrawItem += DrawTab;
+            tabs.AppearancePage.Header.Font = BodyFont;
+            tabs.AppearancePage.HeaderActive.Font = HeadingFont;
+            tabs.AppearancePage.HeaderHotTracked.Font = BodyFont;
+            tabs.MultiLine = DefaultBoolean.True;
+            tabs.HeaderAutoFill = DefaultBoolean.False;
         }
 
-        private static void DrawTab(object sender, DrawItemEventArgs e)
+        public static void StyleTabPage(XtraTabPage page, WorkspaceIcon icon)
         {
-            var tabs = (TabControl)sender;
-            var bounds = e.Bounds;
-            bool selected = e.Index == tabs.SelectedIndex;
-            using var background = new SolidBrush(selected ? Tinted : Surface);
-            e.Graphics.FillRectangle(background, bounds);
+            void UpdateIcon() => page.ImageOptions.Image = WorkspaceIcons.Get(icon, Color.FromArgb(40, 62, 90),
+                page.LogicalToDeviceUnits(16));
+            UpdateIcon();
+            page.ImageOptions.AllowGlyphSkinning = DefaultBoolean.True;
+            page.DpiChangedAfterParent += (_, _) => UpdateIcon();
+        }
 
-            if (selected)
-            {
-                using var indicator = new SolidBrush(Accent);
-                e.Graphics.FillRectangle(indicator, bounds.Left + 2, bounds.Bottom - 3, bounds.Width - 4, 3);
-            }
-
-            bounds.Inflate(-5, -2);
-            TextRenderer.DrawText(e.Graphics, tabs.TabPages[e.Index].Text, tabs.Font, bounds, selected ? AccentPressed : Ink,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-            if (tabs.Focused && selected)
-            {
-                ControlPaint.DrawFocusRectangle(e.Graphics, bounds);
-            }
+        public static GridView CreateReadOnlyGrid(GridControl grid, bool multiSelect = false)
+        {
+            var view = new GridView(grid);
+            grid.MainView = view;
+            view.OptionsBehavior.Editable = false;
+            view.OptionsBehavior.AutoPopulateColumns = false;
+            view.OptionsView.ShowGroupPanel = false;
+            view.OptionsView.ShowIndicator = false;
+            view.OptionsView.EnableAppearanceEvenRow = true;
+            view.OptionsCustomization.AllowGroup = false;
+            view.OptionsSelection.MultiSelect = multiSelect;
+            return view;
         }
 
         public static void StyleButtons(Control parent)
@@ -133,54 +125,70 @@ namespace Presentador.Controls
             button.FlatStyle = FlatStyle.Flat;
             button.UseVisualStyleBackColor = false;
             button.BackColor = primary ? Accent : Surface;
-            button.ForeColor = primary ? Color.White : Ink;
+            button.ForeColor = primary ? AccentText : Ink;
             button.FlatAppearance.BorderColor = primary ? Accent : Border;
             button.FlatAppearance.MouseOverBackColor = primary ? AccentPressed : Tinted;
             button.FlatAppearance.MouseDownBackColor = primary ? AccentPressed : Canvas;
         }
 
-        public static void StyleIconButton(Button button, WorkspaceIcon icon, string name, bool primary = false)
+        public static void StyleButton(SimpleButton button, bool primary)
         {
-            StyleButton(button, primary);
-            button.ImageAlign = ContentAlignment.MiddleCenter;
-            button.TextAlign = ContentAlignment.MiddleCenter;
-            button.TextImageRelation = TextImageRelation.ImageBeforeText;
-            var color = primary ? Color.White : Ink;
-            void RefreshIcon() => button.Image = WorkspaceIcons.Get(icon, color, button.LogicalToDeviceUnits(16));
+            ButtonAppearance.Remove(button);
+            ButtonAppearance.Add(button, new(primary));
+            ApplyButtonAppearance(button, primary);
+        }
+
+        public static void StyleIconButton(SimpleButton button, WorkspaceIcon icon, string name)
+        {
+            void RefreshIcon() => button.ImageOptions.Image = WorkspaceIcons.Get(icon, Ink, button.LogicalToDeviceUnits(16));
             RefreshIcon();
             button.DpiChangedAfterParent += (_, _) => RefreshIcon();
+            button.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+            button.AllowGlyphSkinning = DefaultBoolean.True;
             button.AccessibleName = name;
         }
 
-        public static void StyleCommandButton(Button button, WorkspaceIcon icon, string name, bool primary = false)
+        public static void StyleCommandButton(SimpleButton button, WorkspaceIcon icon, string name)
         {
-            StyleIconButton(button, icon, name, primary);
+            StyleIconButton(button, icon, name);
             SizeCommandButton(button);
         }
 
-        public static void SizeCommandButton(Button button)
+        public static void SizeCommandButton(SimpleButton button)
         {
             button.AutoSize = true;
-            button.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button.Font = BodyFont;
-            button.TextAlign = ContentAlignment.MiddleCenter;
 
-            void ResizeForContent()
-            {
-                button.Padding = new Padding(button.LogicalToDeviceUnits(6), button.LogicalToDeviceUnits(3),
-                    button.LogicalToDeviceUnits(6), button.LogicalToDeviceUnits(3));
-                button.MinimumSize = new Size(0, button.LogicalToDeviceUnits(30));
-            }
-
+            void ResizeForContent() => button.MinimumSize = new Size(0, button.LogicalToDeviceUnits(30));
             ResizeForContent();
             button.DpiChangedAfterParent += (_, _) => ResizeForContent();
         }
 
         public static FlowLayoutPanel CreateCommandBar(string name, DockStyle dock) => new()
         {
-            Name = name, Dock = dock, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = true, Margin = Padding.Empty, Padding = new Padding(2), BackColor = Surface
+            Name = name,
+            Dock = dock,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            WrapContents = true,
+            Margin = Padding.Empty,
+            Padding = new Padding(2),
+            BackColor = Surface
         };
+
+        public static void AddDialogActions(Form form, params SimpleButton[] buttons)
+        {
+            var actions = CreateCommandBar("dialogActions", DockStyle.Bottom);
+            actions.FlowDirection = FlowDirection.RightToLeft;
+            foreach (var button in buttons)
+            {
+                SizeCommandButton(button);
+                button.Anchor = AnchorStyles.None;
+                actions.Controls.Add(button);
+            }
+            form.Controls.Add(actions);
+            actions.SendToBack();
+        }
 
         private sealed class WorkspaceRenderer : ToolStripProfessionalRenderer
         {

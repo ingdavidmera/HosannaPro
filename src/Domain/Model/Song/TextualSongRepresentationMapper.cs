@@ -34,7 +34,7 @@ namespace Presentador.Model.Song
         {
             s.Parts.Clear();
             s.PartSequence.Clear();
-            var lines = text.Split(new[] {Environment.NewLine}, StringSplitOptions.None);
+            var lines = text.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
             SongPart p = null;
             SongSlide sl = null;
             foreach (var l in lines)

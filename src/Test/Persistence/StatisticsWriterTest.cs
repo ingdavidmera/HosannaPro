@@ -4,8 +4,8 @@ using Presentador.Util;
 
 namespace Presentador.Persistence
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for StatisticsWriterTest and is intended
     ///to contain all StatisticsWriterTest Unit Tests

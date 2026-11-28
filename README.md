@@ -1,102 +1,152 @@
-# Presentador
+![HosannaPro, presentador de alabanzas y pasajes bíblicos](src/Presenter/Ayuda/imagenes/portada-hosannapro.png)
 
-Presentador es una aplicación de escritorio para Windows que ayuda a preparar y proyectar alabanzas, pasajes bíblicos, anuncios e imágenes durante cultos y otros eventos. El operador organiza el contenido en el equipo de control y decide qué aparece en la pantalla del público.
+# HosannaPro
 
-## Qué puedes hacer
+Aplicación de escritorio para Windows que ayuda a preparar y proyectar alabanzas, pasajes bíblicos, avisos, imágenes y subtítulos durante cultos y otros eventos. El operador controla la salida desde la cabina. La vista de músicos puede mostrar los acordes de la diapositiva activa en una pantalla aparte.
 
-- **Preparar canciones.** Crea, importa y edita letras por estrofas y coros. Ajusta el orden, el fondo y el formato de cada canción. Guarda los cambios, una copia o todos los documentos abiertos.
-- **Organizar una reunión.** Busca canciones en la biblioteca y ordénalas en una lista reutilizable. Puedes elegir JSON (`.json`) o XML (`.pbpl`) como formato preferido para las listas. JSON facilita la lectura y edición manual. XML conserva la compatibilidad con listas existentes.
-- **Proyectar en vivo.** Muestra letras, versículos, imágenes y texto libre con vista previa, transiciones y oscurecimiento. Presentador detecta los monitores y adapta la salida a la resolución del monitor de proyección. Si solo hay una pantalla, puede usar la principal.
-- **Consultar Biblias.** Busca un pasaje por libro, capítulo y versículo. La aplicación incluye la Reina-Valera 1909 de dominio público y admite la importación de archivos XML compatibles con Zefania, OSIS y USFX. También ofrece acceso a la edición moderna en el sitio de la Sociedad Bíblica Trinitaria. [Procedencia de la Reina-Valera 1909](src/Presenter/Biblias/Origen-Reina-Valera-1909.txt) · [Reina-Valera SBT](https://www.reinavalera.online/app/)
-- **Mantener la biblioteca.** Revisa títulos duplicados y archivos que no pudieron cargarse. Abre las canciones desde el diagnóstico para corregirlas en el editor.
+[Guía de uso ilustrada](src/Presenter/Ayuda/Guia-de-uso.html) · [Instalar desde una distribución](#instalar-desde-una-distribución) · [Preparar el entorno de desarrollo](#preparar-el-entorno-de-desarrollo) · [Manual rápido](#manual-rápido)
+
+## Instalar desde una distribución
+
+### Instalador de Windows (MSI)
+
+En Windows x64, abre **HosannaPro-x64.msi** y sigue el asistente. El instalador incluye .NET Desktop Runtime y crea un acceso en el menú Inicio. Al abrir **HosannaPro** por primera vez se prepara la carpeta de datos con las Biblias y los himnos incluidos.
+
+### Distribución portable
+
+1. Usa un equipo Windows **x64**. Si la distribución depende del runtime de Windows, instala **.NET Desktop Runtime 10 x64**. [Descarga de .NET 10](https://dotnet.microsoft.com/es-es/download/dotnet/10.0)
+2. Extrae la carpeta publicada completa en una ubicación estable. Conserva junto al ejecutable los archivos DLL y las carpetas `Ayuda`, `Biblias`, `Himnos` y, si viene incluida, `Transcripcion`.
+3. Abre `Presentador.exe`. En el primer inicio se preparan la carpeta de datos, el himnario inicial y las Biblias incluidas.
+4. En **Configuración → Carpeta de datos**, comprueba dónde se guardará el contenido. Abre **Ayuda → Guía de uso** para consultar el manual sin conexión.
+5. Si tienes un proyector, elige **Extender estas pantallas** en Windows y selecciona la salida en **Configuración → Elegir pantallas** antes de iniciar la reunión.
+
+Una publicación autocontenida lleva su propio runtime. Puedes comprobar si un equipo tiene el runtime de escritorio instalado con `dotnet --list-runtimes`. Busca `Microsoft.WindowsDesktop.App 10.0.x`. [Instalación de .NET en Windows](https://learn.microsoft.com/dotnet/core/install/windows)
+
+## Preparar el entorno de desarrollo
+
+| Componente | Para qué se usa |
+| --- | --- |
+| Windows x64 y PowerShell | Compilar, ejecutar y probar la aplicación WinForms y WPF. |
+| SDK de .NET 10 x64 | Restauración de paquetes, compilación, pruebas y publicación. |
+| DevExpress WinForms 26.1 | Controles de escritorio. El proyecto referencia los ensamblados del instalador de DevExpress. |
+| Visual Studio con **Desarrollo de escritorio de .NET** | Opcional. Permite abrir la solución y usar el diseñador de formularios. |
+| `curl.exe` y `tar.exe` | El script de preparación del motor local de subtítulos los utiliza. |
+
+Instala el SDK y, con el instalador unificado de DevExpress, los componentes de **Windows Forms 26.1**. Comprueba que existan los ensamblados `DevExpress.*.v26.1.dll` en `C:\Program Files\DevExpress 26.1\Components\Bin\NetCore`. [Requisitos de WinForms](https://docs.devexpress.com/WindowsForms/8092/prerequisites) · [Instalación de DevExpress](https://docs.devexpress.com/GeneralInformation/116042/installation/install-products)
+
+Abre PowerShell en la raíz del repositorio para restaurar, compilar y ejecutar la aplicación.
+
+```powershell
+Set-Location .\src
+dotnet --info
+dotnet restore .\Presentador.sln
+dotnet build .\Presenter\Presentador.csproj -c Release --no-restore
+dotnet run --project .\Presenter\Presentador.csproj -c Release --no-build
+```
+
+La solución para Visual Studio se abre desde [src/Presentador.sln](src/Presentador.sln). Configura **Presentador** como proyecto de inicio. `src/NuGet.Config` apunta a NuGet.org para las dependencias públicas. Las referencias locales de DevExpress se configuran en [DevExpress.WinForms.props](src/Presenter/DevExpress.WinForms.props).
+
+Si los ensamblados están en otra ubicación, indica la misma ruta en las operaciones de compilación, pruebas y publicación.
+
+```powershell
+$devExpressPath = 'D:\DevExpress\Components\Bin\NetCore'
+dotnet build .\Presenter\Presentador.csproj -c Release "-p:DevExpressWinFormsPath=$devExpressPath"
+dotnet test .\Test\CoreLibrariesTest.csproj -c Release "-p:DevExpressWinFormsPath=$devExpressPath"
+```
+
+### Preparar la transcripción local
+
+La carga de subtítulos SRT, VTT y LRC funciona con la aplicación. Para el reconocimiento automático, prepara Whisper.cpp, FFmpeg y los modelos de voz antes de compilar o publicar.
+
+```powershell
+# Desde src
+Get-Command curl.exe, tar.exe
+& .\support\Install-Transcription.ps1
+dotnet build .\Presenter\Presentador.csproj -c Release
+```
+
+El script descarga y verifica los archivos. También prepara las licencias y deja el motor en `src/Presenter/Transcripcion`. La compilación y la publicación incluyen esa carpeta cuando está presente. Después de preparar el motor, el reconocimiento se ejecuta en el equipo local. [Script de preparación](src/support/Install-Transcription.ps1)
+
+### Ejecutar pruebas y preparar una distribución
+
+Ejecuta las pruebas de escritorio en Windows desde `src`.
+
+```powershell
+dotnet test .\Test\CoreLibrariesTest.csproj -c Release
+```
+
+Este comando publica una carpeta x64 que usa el runtime del equipo.
+
+```powershell
+dotnet publish .\Presenter\Presentador.csproj -c Release -r win-x64 --self-contained false -o .\Presenter\bin\Distribucion\win-x64
+```
+
+Para incluir el runtime en la distribución, publica en otra carpeta con `--self-contained true`. Copia o comprime la carpeta de salida completa. Antes de entregarla, abre `Presentador.exe`, verifica una canción y un pasaje, y comprueba que **Ayuda → Guía de uso** abra el documento local. [Modalidades de publicación de .NET](https://learn.microsoft.com/dotnet/core/deploying/)
+
+### Generar el instalador MSI
+
+Desde la raíz del repositorio, ejecuta `.\src\Instalador\Compilar.ps1` para publicar HosannaPro y generar el MSI x64 con Advanced Installer. El archivo queda en **inst/HosannaPro-x64.msi**. [Proyecto, requisitos y opciones de compilación](src/Instalador/README.md)
+
+## Manual rápido
+
+| Tarea | Pasos |
+| --- | --- |
+| Elegir el monitor del público | Abre **Configuración → Elegir pantallas**. Revisa el cuadro **Vista previa** y usa **F8** para probar la salida. |
+| Armar una lista de la reunión | En **Letras de alabanzas** busca una canción y pulsa **Añadir a la lista**. Ordénala y guarda con **Ctrl+S**. Las listas admiten JSON y XML `.pbpl`. |
+| Presentar una canción | Selecciona una diapositiva desde **Estructura** o **Secuencia**. Usa **F7** para poner la salida en negro y **F6** para ocultarla. |
+| Editar letras y acordes | Pulsa **F3** para abrir el editor. Escribe acordes como `[Lam]Canta al [Fa]Señor`. Abre **Inicio → Vista de músicos** para mostrarlos en una ventana independiente. |
+| Presentar un pasaje | En **Biblia** elige una edición, escribe una referencia como `Juan 3:16-18` y pulsa **Proyectar**. **Preparar** conserva el pasaje en la cola de la sesión. |
+| Añadir una edición bíblica | Usa **Biblia → Descargar** para elegir una edición en línea. También puedes importar archivos compatibles con Zefania, OSIS o USFX. |
+| Cambiar un fondo | Usa el panel **Fondos e imágenes** o el botón **Fondo** en Biblia. Los controles de la vista previa ajustan la duración de las transiciones. |
+| Proyectar avisos o una cuenta regresiva | En **Comunicación** escribe un aviso y elige **Presentar**. En **Multimedia → Cuenta regresiva** configura la duración. |
+| Sincronizar audio y subtítulos | En **Multimedia**, abre un audio o usa **Analizar carpeta**. HosannaPro reutiliza los subtítulos asociados o ya generados para ese audio. Si hace falta, analiza los archivos pendientes. |
+
+La [guía de uso ilustrada](src/Presenter/Ayuda/Guia-de-uso.html) incluye ejemplos, atajos y un apartado de diagnóstico. Si consultas el código desde GitHub, abre la guía desde una copia local del repositorio para que el navegador encuentre las imágenes.
 
 ## Capturas
 
-Las imágenes se renderizaron con la aplicación y datos de demostración.
+**Ventana principal**  
+![Biblioteca, lista de canciones, paneles de proyección y barra de estado](src/Presenter/Ayuda/imagenes/ventana-principal.png)
 
-**Ventana principal.** Biblioteca de canciones, lista de la reunión y controles de proyección con datos de ejemplo.
+**Editor con acordes**  
+![Editor con estructura de la canción y una letra escrita con acordes](src/Presenter/Ayuda/imagenes/editor-canciones.png)
 
-![Ventana principal de Presentador con la biblioteca y la lista de una reunión de ejemplo](src/Imgenes/vista-principal.png)
+**Biblia**  
+![Selector de ediciones, búsqueda por referencia y vista previa de un pasaje](src/Presenter/Ayuda/imagenes/biblia.png)
 
-**Editor de canciones.** Edición de la letra y su distribución en estrofas, coros y diapositivas.
+**Multimedia**  
+![Ribbon Multimedia y líneas de un archivo de subtítulos de demostración](src/Presenter/Ayuda/imagenes/multimedia.png)
 
-![Editor de Presentador con las partes y la letra de una canción de ejemplo](src/Imgenes/editor-canciones.png)
+**Identidad del producto**  
+[Pantalla de carga](src/Presenter/Ayuda/imagenes/inicio.png) · [Acerca de HosannaPro](src/Presenter/Ayuda/imagenes/acerca-de.png)
 
-## Cómo iniciar
+## Datos, respaldo y diagnóstico
 
-Para compilar desde el código, instala el **SDK de .NET 10** en Windows. Si vas a ejecutar una compilación que requiere el entorno de ejecución de Windows, instala el **.NET Desktop Runtime 10**. [Descarga oficial de .NET 10](https://dotnet.microsoft.com/es-es/download/dotnet/10.0)
+Desde **Configuración → Directorios** puedes llegar a la biblioteca y a las carpetas de trabajo. La ruta predeterminada es `Documentos\HosannaPro`. En el primer inicio se crean las carpetas de la tabla. Las rutas personalizadas se conservan.
 
-Ejecuta estos comandos en PowerShell desde la raíz del repositorio.
+| Ubicación | Contenido |
+| --- | --- |
+| `Songs` | Canciones y datos de sus diapositivas. |
+| `Backgrounds` | Fondos e imágenes de la biblioteca. |
+| `Setlists` | Ubicación de trabajo para listas nuevas. El diálogo de guardado permite elegir otras. |
+| `Bibles` | Ediciones que se descargan o importan. |
+| `Sermons` | Carpeta de trabajo para audios que se reproducen o analizan. |
+| `Subtitles` | Archivos SRT generados o guardados desde el programa. |
+| `%LOCALAPPDATA%\Presentador\configuracion.sqlite3` | Preferencias del usuario. |
+| `%LOCALAPPDATA%\Presentador\Registros` | Registros de actividad y errores. Abre el registro desde **Ayuda**. |
 
-```powershell
-cd src
-dotnet restore Presentador.sln --packages packages/.nuget
-dotnet run --project Presenter/Presentador.csproj --no-restore
-```
+Para respaldar el contenido, copia la carpeta de datos. Para respaldar la configuración, usa **Configuración → Guardar copia de configuración**. En **Biblioteca → Mantenimiento de la biblioteca** puedes localizar canciones con títulos duplicados o archivos que no pudieron leerse.
 
-Ejecuta las pruebas de la solución desde `src`.
-
-```powershell
-dotnet test Presentador.sln -c Release --no-restore
-```
-
-### Configuración y registros
-
-- **Preferencias.** SQLite almacena la configuración en `%LOCALAPPDATA%\Presentador\configuracion.sqlite3`. Desde **Configuración** puedes elegir el formato de las listas y exportar una copia de los ajustes.
-- **Diagnóstico.** Serilog registra actividad y excepciones en `%LOCALAPPDATA%\Presentador\Registros\presentador-*.log`. El menú **Ayuda** permite acceder a los registros desde el programa.
-
-## Arquitectura
-
-La solución usa .NET 10 y separa las responsabilidades en cuatro proyectos. [Tablero editable en FigJam](https://www.figma.com/board/WnN71vHglkjDIFzhCWHQQG)
-
-```mermaid
-flowchart LR
-    subgraph presentador["Presentador para Windows"]
-        desktop["Presentación · WinForms y WPF"]
-        app["Aplicación · casos de uso y contratos"]
-        domain["Dominio · canciones, listas y Biblias"]
-        adapters["Infraestructura · persistencia"]
-    end
-    screen["Monitor de proyección"]
-    files[("Canciones, listas y Biblias")]
-    sqlite[("Configuración SQLite")]
-    logs[("Registros de Serilog")]
-    desktop -->|"Usa casos de uso"| app
-    desktop -->|"Configura adaptadores"| adapters
-    app -->|"Usa modelos"| domain
-    adapters -->|"Implementa contratos"| app
-    adapters -->|"Usa modelos"| domain
-    adapters -->|"Lee y guarda"| files
-    adapters -->|"Lee y guarda"| sqlite
-    desktop -->|"Proyecta"| screen
-    desktop -->|"Registra actividad"| logs
-```
+## Estructura del código
 
 | Proyecto | Responsabilidad |
 | --- | --- |
-| [Dominio](src/Domain) | Modelos de canciones, listas de presentación y Biblias. |
-| [Aplicación](src/Application) | Casos de uso y contratos de persistencia y formato de diapositivas. |
-| [Infraestructura](src/Infrastructure) | Adaptadores para leer y escribir archivos y almacenar las preferencias en SQLite. |
-| [Presentación](src/Presenter) | Interfaz WinForms, proyección WPF, detección de pantallas y configuración de Serilog. |
+| [Presenter](src/Presenter) | Aplicación WinForms, proyección WPF, integración de escritorio, recursos visuales y guía. |
+| [Application](src/Application) | Casos de uso y contratos para bibliotecas, persistencia y formato. |
+| [Domain](src/Domain) | Modelos de canciones, listas, Biblias y formato de presentación. |
+| [Infrastructure](src/Infrastructure) | Lectura y escritura de formatos, SQLite y descargas bíblicas. |
+| [Test](src/Test) | Pruebas de persistencia, proyección y flujos del escritorio. |
 
-Las interfaces de servicio documentan sus capacidades mediante comentarios XML en español. [Contratos de persistencia](src/Application/Persistence) · [Contratos de proyección](src/Application/Projection)
+## Créditos y licencia
 
-## Línea de tiempo
-
-Los hitos describen la evolución del proyecto desde el código original hasta las capacidades de la edición actual. [Línea de tiempo editable en FigJam](https://www.figma.com/board/WnN71vHglkjDIFzhCWHQQG)
-
-```mermaid
-flowchart LR
-    upstream["PraiseBase Presenter · origen del código"]
-    local["Adaptación iNextsoft · interfaz en español"]
-    architecture[".NET 10 · arquitectura limpia"]
-    persistence["SQLite, JSON y XML · persistencia local"]
-    current["Edición actual · proyección adaptable y biblioteca bíblica"]
-    upstream --> local --> architecture --> persistence --> current
-```
-
-## Créditos y derechos
-
-**iNextsoft** identifica la edición en español que se muestra en la ventana principal. La atribución a iNextsoft en este README corresponde a esa edición y a sus aportes propios. [Nombre de la edición en la interfaz](src/Presenter/Presenter/MainWindow.resx)
-
-El código base procede de **PraiseBase Presenter**. Los avisos heredados acreditan a PraiseBase.org y conservan los términos de la GNU General Public License en los archivos que los incluyen. Las traducciones bíblicas y otros contenidos conservan los avisos y condiciones de sus respectivas fuentes. [Proyecto original](https://github.com/PraiseBase-Presenter/PraiseBase-Presenter) · [Aviso de autoría heredado](src/Presenter/Properties/AssemblyInfo.cs) · [Ejemplo de cabecera de licencia](src/Domain/Model/Song/Song.cs)
+**HosannaPro** es la edición de **iNextsoft**, desarrollada por **Ing. Rogger David Mera Obaco**. El código se distribuye bajo la GNU GPL v2 o posterior. Las ediciones bíblicas conservan los avisos de sus fuentes. [Avisos de autoría](src/Presenter/NOTICE) · [Licencia](src/Presenter/COPYING) · [Procedencia de la Reina-Valera 1909](src/Presenter/Biblias/Origen-Reina-Valera-1909.txt) · [Procedencia de la Reina-Valera Gómez 2023](src/Presenter/Biblias/Origen-Reina-Valera-Gomez-2023.txt)

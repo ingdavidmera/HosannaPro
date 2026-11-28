@@ -35,23 +35,23 @@ namespace Presentador.Editor
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SongEditorChild));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.labelSongText = new System.Windows.Forms.Label();
-            this.textBoxSongText = new System.Windows.Forms.TextBox();
+            this.textBoxSongText = new DevExpress.XtraEditors.MemoEdit();
             this.labelTranslation = new System.Windows.Forms.Label();
-            this.textBoxSongTranslation = new System.Windows.Forms.TextBox();
+            this.textBoxSongTranslation = new DevExpress.XtraEditors.MemoEdit();
             this.splitContainerStrctureSequence = new System.Windows.Forms.SplitContainer();
-            this.buttonAddItem = new System.Windows.Forms.Button();
-            this.buttonAddSlide = new System.Windows.Forms.Button();
+            this.buttonAddItem = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonAddSlide = new DevExpress.XtraEditors.SimpleButton();
             this.labelStructure = new System.Windows.Forms.Label();
-            this.buttonDuplicateSlide = new System.Windows.Forms.Button();
+            this.buttonDuplicateSlide = new DevExpress.XtraEditors.SimpleButton();
             this.treeViewContents = new System.Windows.Forms.TreeView();
-            this.buttonMoveUp = new System.Windows.Forms.Button();
-            this.buttonMoveDown = new System.Windows.Forms.Button();
-            this.buttonDelItem = new System.Windows.Forms.Button();
-            this.buttonSequencePartRemove = new System.Windows.Forms.Button();
-            this.buttonSequencePartDown = new System.Windows.Forms.Button();
-            this.buttonSequencePartUp = new System.Windows.Forms.Button();
-            this.buttonSequencePartAdd = new System.Windows.Forms.Button();
-            this.listBoxSequence = new System.Windows.Forms.ListBox();
+            this.buttonMoveUp = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonMoveDown = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonDelItem = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSequencePartRemove = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSequencePartDown = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSequencePartUp = new DevExpress.XtraEditors.SimpleButton();
+            this.buttonSequencePartAdd = new DevExpress.XtraEditors.SimpleButton();
+            this.listBoxSequence = new DevExpress.XtraEditors.ListBoxControl();
             this.labelSequence = new System.Windows.Forms.Label();
             this.addContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.slideContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -64,30 +64,30 @@ namespace Presentador.Editor
             this.partContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.umbenennenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.löschenToolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
-            this.pictureBoxPreview = new System.Windows.Forms.PictureBox();
-            this.textBoxSongTitle = new System.Windows.Forms.TextBox();
+            this.pictureBoxPreview = new DevExpress.XtraEditors.PictureEdit();
+            this.textBoxSongTitle = new DevExpress.XtraEditors.TextEdit();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.tabControlMeta = new System.Windows.Forms.TabControl();
-            this.tabPageInformation = new System.Windows.Forms.TabPage();
+            this.tabControlMeta = new DevExpress.XtraTab.XtraTabControl();
+            this.tabPageInformation = new DevExpress.XtraTab.XtraTabPage();
             this.labelTitle = new System.Windows.Forms.Label();
             this.labelLanguage = new System.Windows.Forms.Label();
             this.labelRightsManagement = new System.Windows.Forms.Label();
-            this.textBoxSongbooks = new System.Windows.Forms.TextBox();
-            this.textBoxRightsManagement = new System.Windows.Forms.TextBox();
+            this.textBoxSongbooks = new DevExpress.XtraEditors.TextEdit();
+            this.textBoxRightsManagement = new DevExpress.XtraEditors.TextEdit();
             this.labelSongbook = new System.Windows.Forms.Label();
-            this.textBoxPublisher = new System.Windows.Forms.TextBox();
-            this.comboBoxLanguage = new System.Windows.Forms.ComboBox();
+            this.textBoxPublisher = new DevExpress.XtraEditors.TextEdit();
+            this.comboBoxLanguage = new DevExpress.XtraEditors.ComboBoxEdit();
             this.labelPublisher = new System.Windows.Forms.Label();
             this.labelCopyright = new System.Windows.Forms.Label();
-            this.textBoxAuthors = new System.Windows.Forms.TextBox();
+            this.textBoxAuthors = new DevExpress.XtraEditors.TextEdit();
             this.labelCcliIdentifier = new System.Windows.Forms.Label();
             this.labelAuthor = new System.Windows.Forms.Label();
             this.labelThemes = new System.Windows.Forms.Label();
-            this.textBoxCopyright = new System.Windows.Forms.TextBox();
-            this.textBoxCCLISongID = new System.Windows.Forms.TextBox();
+            this.textBoxCopyright = new DevExpress.XtraEditors.TextEdit();
+            this.textBoxCCLISongID = new DevExpress.XtraEditors.TextEdit();
             this.checkedListBoxThemes = new System.Windows.Forms.CheckedListBox();
-            this.tabPageQA = new System.Windows.Forms.TabPage();
-            this.textBoxComment = new System.Windows.Forms.TextBox();
+            this.tabPageQA = new DevExpress.XtraTab.XtraTabPage();
+            this.textBoxComment = new DevExpress.XtraEditors.MemoEdit();
             this.labelMarkers = new System.Windows.Forms.Label();
             this.checkBoxQAImages = new System.Windows.Forms.CheckBox();
             this.checkBoxQASegmentation = new System.Windows.Forms.CheckBox();
@@ -105,7 +105,7 @@ namespace Presentador.Editor
             this.splitContainerStrctureSequence.SuspendLayout();
             this.slideContextMenu.SuspendLayout();
             this.partContextMenu.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxPreview)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxPreview.Properties)).BeginInit();
             this.tabControlMeta.SuspendLayout();
             this.tabPageInformation.SuspendLayout();
             this.tabPageQA.SuspendLayout();
@@ -133,8 +133,8 @@ namespace Presentador.Editor
             // 
             // textBoxSongText
             // 
-            this.textBoxSongText.AcceptsReturn = true;
-            this.textBoxSongText.AcceptsTab = true;
+            this.textBoxSongText.Properties.AcceptsReturn = true;
+            this.textBoxSongText.Properties.AcceptsTab = true;
             this.textBoxSongText.AllowDrop = true;
             resources.ApplyResources(this.textBoxSongText, "textBoxSongText");
             this.textBoxSongText.Name = "textBoxSongText";
@@ -147,8 +147,8 @@ namespace Presentador.Editor
             // 
             // textBoxSongTranslation
             // 
-            this.textBoxSongTranslation.AcceptsReturn = true;
-            this.textBoxSongTranslation.AcceptsTab = true;
+            this.textBoxSongTranslation.Properties.AcceptsReturn = true;
+            this.textBoxSongTranslation.Properties.AcceptsTab = true;
             this.textBoxSongTranslation.AllowDrop = true;
             resources.ApplyResources(this.textBoxSongTranslation, "textBoxSongTranslation");
             this.textBoxSongTranslation.Name = "textBoxSongTranslation";
@@ -182,19 +182,17 @@ namespace Presentador.Editor
             // buttonAddItem
             // 
             resources.ApplyResources(this.buttonAddItem, "buttonAddItem");
-            this.buttonAddItem.Image = global::Presentador.Properties.Resources.Add_16x16;
+            this.buttonAddItem.ImageOptions.Image = global::Presentador.Properties.Resources.Add_16x16;
             this.buttonAddItem.Name = "buttonAddItem";
             this.toolTip1.SetToolTip(this.buttonAddItem, resources.GetString("buttonAddItem.ToolTip"));
-            this.buttonAddItem.UseVisualStyleBackColor = true;
             this.buttonAddItem.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonAddItem_MouseDown);
             // 
             // buttonAddSlide
             // 
             resources.ApplyResources(this.buttonAddSlide, "buttonAddSlide");
-            this.buttonAddSlide.Image = global::Presentador.Properties.Resources.Action_LinkUnlink_Link;
+            this.buttonAddSlide.ImageOptions.Image = global::Presentador.Properties.Resources.Action_LinkUnlink_Link;
             this.buttonAddSlide.Name = "buttonAddSlide";
             this.toolTip1.SetToolTip(this.buttonAddSlide, resources.GetString("buttonAddSlide.ToolTip"));
-            this.buttonAddSlide.UseVisualStyleBackColor = true;
             this.buttonAddSlide.Click += new System.EventHandler(this.buttonAddSlide_Click);
             // 
             // labelStructure
@@ -205,10 +203,9 @@ namespace Presentador.Editor
             // buttonDuplicateSlide
             // 
             resources.ApplyResources(this.buttonDuplicateSlide, "buttonDuplicateSlide");
-            this.buttonDuplicateSlide.Image = global::Presentador.Properties.Resources.Action_Copy;
+            this.buttonDuplicateSlide.ImageOptions.Image = global::Presentador.Properties.Resources.Action_Copy;
             this.buttonDuplicateSlide.Name = "buttonDuplicateSlide";
             this.toolTip1.SetToolTip(this.buttonDuplicateSlide, resources.GetString("buttonDuplicateSlide.ToolTip"));
-            this.buttonDuplicateSlide.UseVisualStyleBackColor = true;
             this.buttonDuplicateSlide.Click += new System.EventHandler(this.buttonSlideDuplicate_Click);
             // 
             // treeViewContents
@@ -223,70 +220,62 @@ namespace Presentador.Editor
             // buttonMoveUp
             // 
             resources.ApplyResources(this.buttonMoveUp, "buttonMoveUp");
-            this.buttonMoveUp.Image = global::Presentador.Properties.Resources.Previous_16x16;
+            this.buttonMoveUp.ImageOptions.Image = global::Presentador.Properties.Resources.Previous_16x16;
             this.buttonMoveUp.Name = "buttonMoveUp";
             this.toolTip1.SetToolTip(this.buttonMoveUp, resources.GetString("buttonMoveUp.ToolTip"));
-            this.buttonMoveUp.UseVisualStyleBackColor = true;
             this.buttonMoveUp.Click += new System.EventHandler(this.buttonMoveUp_Click);
             // 
             // buttonMoveDown
             // 
             resources.ApplyResources(this.buttonMoveDown, "buttonMoveDown");
-            this.buttonMoveDown.Image = global::Presentador.Properties.Resources.Next_16x16;
+            this.buttonMoveDown.ImageOptions.Image = global::Presentador.Properties.Resources.Next_16x16;
             this.buttonMoveDown.Name = "buttonMoveDown";
             this.toolTip1.SetToolTip(this.buttonMoveDown, resources.GetString("buttonMoveDown.ToolTip"));
-            this.buttonMoveDown.UseVisualStyleBackColor = true;
             this.buttonMoveDown.Click += new System.EventHandler(this.buttonMoveDown_Click);
             // 
             // buttonDelItem
             // 
             resources.ApplyResources(this.buttonDelItem, "buttonDelItem");
-            this.buttonDelItem.Image = global::Presentador.Properties.Resources.Remove_16x16;
+            this.buttonDelItem.ImageOptions.Image = global::Presentador.Properties.Resources.Remove_16x16;
             this.buttonDelItem.Name = "buttonDelItem";
             this.toolTip1.SetToolTip(this.buttonDelItem, resources.GetString("buttonDelItem.ToolTip"));
-            this.buttonDelItem.UseVisualStyleBackColor = true;
             this.buttonDelItem.Click += new System.EventHandler(this.buttonDelItem_Click);
             // 
             // buttonSequencePartRemove
             // 
             resources.ApplyResources(this.buttonSequencePartRemove, "buttonSequencePartRemove");
-            this.buttonSequencePartRemove.Image = global::Presentador.Properties.Resources.Remove_16x16;
+            this.buttonSequencePartRemove.ImageOptions.Image = global::Presentador.Properties.Resources.Remove_16x16;
             this.buttonSequencePartRemove.Name = "buttonSequencePartRemove";
             this.toolTip1.SetToolTip(this.buttonSequencePartRemove, resources.GetString("buttonSequencePartRemove.ToolTip"));
-            this.buttonSequencePartRemove.UseVisualStyleBackColor = true;
             this.buttonSequencePartRemove.Click += new System.EventHandler(this.buttonSequencePartRemove_Click);
             // 
             // buttonSequencePartDown
             // 
             resources.ApplyResources(this.buttonSequencePartDown, "buttonSequencePartDown");
-            this.buttonSequencePartDown.Image = global::Presentador.Properties.Resources.Next_16x16;
+            this.buttonSequencePartDown.ImageOptions.Image = global::Presentador.Properties.Resources.Next_16x16;
             this.buttonSequencePartDown.Name = "buttonSequencePartDown";
             this.toolTip1.SetToolTip(this.buttonSequencePartDown, resources.GetString("buttonSequencePartDown.ToolTip"));
-            this.buttonSequencePartDown.UseVisualStyleBackColor = true;
             this.buttonSequencePartDown.Click += new System.EventHandler(this.buttonSequencePartDown_Click);
             // 
             // buttonSequencePartUp
             // 
             resources.ApplyResources(this.buttonSequencePartUp, "buttonSequencePartUp");
-            this.buttonSequencePartUp.Image = global::Presentador.Properties.Resources.Previous_16x16;
+            this.buttonSequencePartUp.ImageOptions.Image = global::Presentador.Properties.Resources.Previous_16x16;
             this.buttonSequencePartUp.Name = "buttonSequencePartUp";
             this.toolTip1.SetToolTip(this.buttonSequencePartUp, resources.GetString("buttonSequencePartUp.ToolTip"));
-            this.buttonSequencePartUp.UseVisualStyleBackColor = true;
             this.buttonSequencePartUp.Click += new System.EventHandler(this.buttonSequencePartUp_Click);
             // 
             // buttonSequencePartAdd
             // 
             resources.ApplyResources(this.buttonSequencePartAdd, "buttonSequencePartAdd");
-            this.buttonSequencePartAdd.Image = global::Presentador.Properties.Resources.Add_16x16;
+            this.buttonSequencePartAdd.ImageOptions.Image = global::Presentador.Properties.Resources.Add_16x16;
             this.buttonSequencePartAdd.Name = "buttonSequencePartAdd";
             this.toolTip1.SetToolTip(this.buttonSequencePartAdd, resources.GetString("buttonSequencePartAdd.ToolTip"));
-            this.buttonSequencePartAdd.UseVisualStyleBackColor = true;
             this.buttonSequencePartAdd.MouseDown += new System.Windows.Forms.MouseEventHandler(this.buttonSequencePartAdd_MouseDown);
             // 
             // listBoxSequence
             // 
             resources.ApplyResources(this.listBoxSequence, "listBoxSequence");
-            this.listBoxSequence.FormattingEnabled = true;
             this.listBoxSequence.Name = "listBoxSequence";
             this.listBoxSequence.SelectedIndexChanged += new System.EventHandler(this.listBoxSequence_SelectedIndexChanged);
             // 
@@ -376,8 +365,10 @@ namespace Presentador.Editor
             // 
             resources.ApplyResources(this.pictureBoxPreview, "pictureBoxPreview");
             this.pictureBoxPreview.BackColor = System.Drawing.Color.Black;
-            this.pictureBoxPreview.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pictureBoxPreview.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBoxPreview.Properties.SizeMode = DevExpress.XtraEditors.Controls.PictureSizeMode.Zoom;
+            this.pictureBoxPreview.Properties.ReadOnly = true;
+            this.pictureBoxPreview.Properties.ShowMenu = false;
             this.pictureBoxPreview.Name = "pictureBoxPreview";
             this.pictureBoxPreview.TabStop = false;
             this.pictureBoxPreview.Click += new System.EventHandler(this.buttonSlideBackground_Click);
@@ -392,10 +383,10 @@ namespace Presentador.Editor
             // tabControlMeta
             // 
             resources.ApplyResources(this.tabControlMeta, "tabControlMeta");
-            this.tabControlMeta.Controls.Add(this.tabPageInformation);
-            this.tabControlMeta.Controls.Add(this.tabPageQA);
+            this.tabControlMeta.TabPages.Add(this.tabPageInformation);
+            this.tabControlMeta.TabPages.Add(this.tabPageQA);
             this.tabControlMeta.Name = "tabControlMeta";
-            this.tabControlMeta.SelectedIndex = 0;
+            this.tabControlMeta.SelectedTabPageIndex = 0;
             // 
             // tabPageInformation
             // 
@@ -419,7 +410,6 @@ namespace Presentador.Editor
             this.tabPageInformation.Controls.Add(this.checkedListBoxThemes);
             resources.ApplyResources(this.tabPageInformation, "tabPageInformation");
             this.tabPageInformation.Name = "tabPageInformation";
-            this.tabPageInformation.UseVisualStyleBackColor = true;
             // 
             // labelTitle
             // 
@@ -460,7 +450,6 @@ namespace Presentador.Editor
             // comboBoxLanguage
             // 
             resources.ApplyResources(this.comboBoxLanguage, "comboBoxLanguage");
-            this.comboBoxLanguage.FormattingEnabled = true;
             this.comboBoxLanguage.Name = "comboBoxLanguage";
             this.comboBoxLanguage.SelectedIndexChanged += new System.EventHandler(this.comboBoxLanguage_SelectedIndexChanged);
             this.comboBoxLanguage.Enter += new System.EventHandler(this.comboBoxLanguage_Enter);
@@ -526,7 +515,6 @@ namespace Presentador.Editor
             this.tabPageQA.Controls.Add(this.checkBoxQASpelling);
             resources.ApplyResources(this.tabPageQA, "tabPageQA");
             this.tabPageQA.Name = "tabPageQA";
-            this.tabPageQA.UseVisualStyleBackColor = true;
             // 
             // textBoxComment
             // 
@@ -604,7 +592,7 @@ namespace Presentador.Editor
             this.splitContainerStrctureSequence.ResumeLayout(false);
             this.slideContextMenu.ResumeLayout(false);
             this.partContextMenu.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxPreview)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxPreview.Properties)).EndInit();
             this.tabControlMeta.ResumeLayout(false);
             this.tabPageInformation.ResumeLayout(false);
             this.tabPageInformation.PerformLayout();
@@ -627,41 +615,41 @@ namespace Presentador.Editor
 		private System.Windows.Forms.ContextMenuStrip partContextMenu;
 		private System.Windows.Forms.ToolStripMenuItem umbenennenToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem löschenToolStripMenuItem2;
-        private System.Windows.Forms.Button buttonDuplicateSlide;
-        private System.Windows.Forms.TextBox textBoxSongTitle;
-        private System.Windows.Forms.Button buttonAddSlide;
+        private DevExpress.XtraEditors.SimpleButton buttonDuplicateSlide;
+        private DevExpress.XtraEditors.TextEdit textBoxSongTitle;
+        private DevExpress.XtraEditors.SimpleButton buttonAddSlide;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.Label labelSongText;
-        private System.Windows.Forms.TextBox textBoxSongText;
+        private DevExpress.XtraEditors.MemoEdit textBoxSongText;
         private System.Windows.Forms.Label labelTranslation;
-        private System.Windows.Forms.TextBox textBoxSongTranslation;
-        private System.Windows.Forms.PictureBox pictureBoxPreview;
+        private DevExpress.XtraEditors.MemoEdit textBoxSongTranslation;
+        private DevExpress.XtraEditors.PictureEdit pictureBoxPreview;
         private System.Windows.Forms.TreeView treeViewContents;
-        private System.Windows.Forms.Button buttonAddItem;
-        private System.Windows.Forms.Button buttonMoveUp;
-        private System.Windows.Forms.Button buttonDelItem;
-        private System.Windows.Forms.Button buttonMoveDown;
+        private DevExpress.XtraEditors.SimpleButton buttonAddItem;
+        private DevExpress.XtraEditors.SimpleButton buttonMoveUp;
+        private DevExpress.XtraEditors.SimpleButton buttonDelItem;
+        private DevExpress.XtraEditors.SimpleButton buttonMoveDown;
         private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.TabControl tabControlMeta;
-        private System.Windows.Forms.TabPage tabPageInformation;
+        private DevExpress.XtraTab.XtraTabControl tabControlMeta;
+        private DevExpress.XtraTab.XtraTabPage tabPageInformation;
         private System.Windows.Forms.Label labelLanguage;
         private System.Windows.Forms.Label labelRightsManagement;
-        private System.Windows.Forms.TextBox textBoxSongbooks;
-        private System.Windows.Forms.TextBox textBoxRightsManagement;
+        private DevExpress.XtraEditors.TextEdit textBoxSongbooks;
+        private DevExpress.XtraEditors.TextEdit textBoxRightsManagement;
         private System.Windows.Forms.Label labelSongbook;
-        private System.Windows.Forms.TextBox textBoxPublisher;
-        private System.Windows.Forms.ComboBox comboBoxLanguage;
+        private DevExpress.XtraEditors.TextEdit textBoxPublisher;
+        private DevExpress.XtraEditors.ComboBoxEdit comboBoxLanguage;
         private System.Windows.Forms.Label labelPublisher;
         private System.Windows.Forms.Label labelCopyright;
-        private System.Windows.Forms.TextBox textBoxAuthors;
+        private DevExpress.XtraEditors.TextEdit textBoxAuthors;
         private System.Windows.Forms.Label labelCcliIdentifier;
         private System.Windows.Forms.Label labelAuthor;
         private System.Windows.Forms.Label labelThemes;
-        private System.Windows.Forms.TextBox textBoxCopyright;
-        private System.Windows.Forms.TextBox textBoxCCLISongID;
+        private DevExpress.XtraEditors.TextEdit textBoxCopyright;
+        private DevExpress.XtraEditors.TextEdit textBoxCCLISongID;
         private System.Windows.Forms.CheckedListBox checkedListBoxThemes;
-        private System.Windows.Forms.TabPage tabPageQA;
-        private System.Windows.Forms.TextBox textBoxComment;
+        private DevExpress.XtraTab.XtraTabPage tabPageQA;
+        private DevExpress.XtraEditors.MemoEdit textBoxComment;
         private System.Windows.Forms.Label labelMarkers;
         private System.Windows.Forms.CheckBox checkBoxQAImages;
         private System.Windows.Forms.CheckBox checkBoxQASegmentation;
@@ -672,11 +660,11 @@ namespace Presentador.Editor
         private System.Windows.Forms.Label labelStructure;
         private System.Windows.Forms.SplitContainer splitContainerStrctureSequence;
         private System.Windows.Forms.Label labelSequence;
-        private System.Windows.Forms.ListBox listBoxSequence;
-        private System.Windows.Forms.Button buttonSequencePartRemove;
-        private System.Windows.Forms.Button buttonSequencePartDown;
-        private System.Windows.Forms.Button buttonSequencePartUp;
-        private System.Windows.Forms.Button buttonSequencePartAdd;
+        private DevExpress.XtraEditors.ListBoxControl listBoxSequence;
+        private DevExpress.XtraEditors.SimpleButton buttonSequencePartRemove;
+        private DevExpress.XtraEditors.SimpleButton buttonSequencePartDown;
+        private DevExpress.XtraEditors.SimpleButton buttonSequencePartUp;
+        private DevExpress.XtraEditors.SimpleButton buttonSequencePartAdd;
         private System.Windows.Forms.ContextMenuStrip addSequencePartContextMenu;
     }
 }

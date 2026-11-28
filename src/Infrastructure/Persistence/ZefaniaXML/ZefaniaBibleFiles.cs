@@ -8,17 +8,44 @@ namespace Presentador.Persistence.ZefaniaXML;
 
 public sealed class ZefaniaBibleFiles(string bundledDirectory = null) : IBibleFiles
 {
+    public const string DefaultEditionId = "sparvg";
+    private const string DefaultEditionFileName = "Reina-Valera Gómez 2023.xml.gz";
     public List<string> List(string directory)
     {
         var files = Directory.CreateDirectory(directory).EnumerateFiles()
             .Where(file => IsBibleExtension(file.Extension)).Select(file => file.FullName)
-            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase).ToList();
+        var installedOnline = OnlineBibleCatalog.Editions.Where(edition => File.Exists(Path.Combine(directory, edition.FileName)))
+            .Select(edition => edition.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return Directory.Exists(bundledDirectory)
-            ? files.Concat(Directory.EnumerateFiles(bundledDirectory, "*.xml.gz")).ToList()
-            : files.ToList();
+            ? files.Concat(Directory.EnumerateFiles(bundledDirectory, "*.xml.gz").Where(path =>
+                !installedOnline.Contains(Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(path))))).ToList()
+            : files;
     }
 
-    public Bible ReadMetadata(string path) => new XmlBibleReader().LoadMeta(path);
+    public Bible ReadMetadata(string path)
+    {
+        var bible = new XmlBibleReader().LoadMeta(path);
+        if (OnlineBibleCatalog.Editions.FirstOrDefault(edition =>
+            string.Equals(edition.FileName, Path.GetFileName(path), StringComparison.OrdinalIgnoreCase)) is { } online)
+        {
+            bible.Title = online.Name;
+            bible.Identifier = online.Id;
+            bible.Language = "spa";
+            bible.Source = online.Source.ToString();
+            bible.Publisher = online.Rights;
+        }
+        if (bundledDirectory != null && string.Equals(Path.GetFullPath(path),
+            Path.GetFullPath(Path.Combine(bundledDirectory, DefaultEditionFileName)), StringComparison.OrdinalIgnoreCase))
+        {
+            bible.Identifier = DefaultEditionId;
+            bible.Language = "spa";
+            bible.Source = "https://www.ebible.org/find/details.php?id=sparvg";
+            bible.Publisher = "© Dr. Humberto Gómez Caballero";
+        }
+
+        return bible;
+    }
 
     public void LoadContent(string path, Bible bible) => new XmlBibleReader().LoadContent(path, bible);
 

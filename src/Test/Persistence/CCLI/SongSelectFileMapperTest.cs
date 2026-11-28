@@ -3,8 +3,8 @@ using Presentador.Model.Song;
 
 namespace Presentador.Persistence.CCLI
 {
-    
-    
+
+
     /// <summary>
     ///This is a test class for CcliUsrSongFileReaderTest and is intended
     ///to contain all CcliUsrSongFileReaderTest Unit Tests
@@ -179,7 +179,7 @@ namespace Presentador.Persistence.CCLI
             Assert.AreEqual(expected.Copyright, actual.Copyright, "Wrong copyright");
             Assert.AreEqual(expected.RightsManagement, actual.RightsManagement, "Wrong RightsManagement");
             Assert.AreEqual(expected.Key, actual.Key, "Wrong key");
-            for (int i = 0; i < expected.Themes.Count; i++) 
+            for (int i = 0; i < expected.Themes.Count; i++)
             {
                 Assert.AreEqual(expected.Themes[i], actual.Themes[i], "Wrong theme");
             }

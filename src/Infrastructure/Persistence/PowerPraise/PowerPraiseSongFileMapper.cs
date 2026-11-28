@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -68,7 +66,7 @@ namespace Presentador.Persistence.PowerPraise
                     var slide = new SongSlide();
                     if (sld.Background != null)
                     {
-                        slide.Background = (IBackground) sld.Background.Clone();
+                        slide.Background = (IBackground)sld.Background.Clone();
                     }
                     slide.TextSize = sld.MainSize > 0
                         ? sld.MainSize
@@ -129,7 +127,7 @@ namespace Presentador.Persistence.PowerPraise
                 {
                     var pplSlide = new PowerPraiseSong.Slide
                     {
-                        Background = songSlide.Background != null ? (IBackground) songSlide.Background.Clone() : null,
+                        Background = songSlide.Background != null ? (IBackground)songSlide.Background.Clone() : null,
                         MainSize = (int)
                             (songSlide.TextSize > 0
                                 ? songSlide.TextSize
@@ -170,7 +168,7 @@ namespace Presentador.Persistence.PowerPraise
             // Copyright text
             if (song.Copyright != null)
             {
-                foreach (var s in song.Copyright.Split(new[] {Environment.NewLine}, StringSplitOptions.None))
+                foreach (var s in song.Copyright.Split(new[] { Environment.NewLine }, StringSplitOptions.None))
                 {
                     ppl.CopyrightText.Add(s);
                 }

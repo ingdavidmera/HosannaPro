@@ -14,14 +14,14 @@ namespace Presentador.Projection
                     settings.ProjectionMasterFontColor,
                     new TextOutline(settings.ProjectionMasterOutlineSize, settings.ProjectionMasterOutlineColor),
                     new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize,
-                        settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)                    
+                        settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)
                 ),
                 SubText = new TextFormatting(
                     settings.ProjectionMasterFontTranslation.ToFontSpec(),
                     settings.ProjectionMasterTranslationColor,
                     new TextOutline(settings.ProjectionMasterOutlineSize, settings.ProjectionMasterOutlineColor),
-                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize, 
-                        settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)                    
+                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize,
+                        settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)
                 ),
                 MainTextLineSpacing = settings.ProjectionMasterLineSpacing,
                 SubTextLineSpacing = settings.ProjectionMasterTranslationLineSpacing,
@@ -36,7 +36,7 @@ namespace Presentador.Projection
                     settings.ProjectionMasterSourceFont.ToFontSpec(),
                     settings.ProjectionMasterSourceColor,
                     new TextOutline(settings.ProjectionMasterOutlineSize, settings.ProjectionMasterOutlineColor),
-                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize, 
+                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize,
                         settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)
                 ),
                 HorizontalOrientation = settings.ProjectionMasterHorizontalHeaderOrientation,
@@ -49,7 +49,7 @@ namespace Presentador.Projection
                     settings.ProjectionMasterCopyrightFont.ToFontSpec(),
                     settings.ProjectionMasterCopyrightColor,
                     new TextOutline(settings.ProjectionMasterOutlineSize, settings.ProjectionMasterOutlineColor),
-                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize, 
+                    new TextShadow(settings.ProjectionMasterShadowDistance, settings.ProjectionMasterShadowSize,
                         settings.ProjectionMasterShadowDirection, settings.ProjectionMasterShadowColor)
                 ),
                 HorizontalOrientation = settings.ProjectionMasterHorizontalFooterOrientation,

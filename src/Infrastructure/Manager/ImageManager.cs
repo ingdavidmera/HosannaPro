@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -124,7 +122,8 @@ namespace Presentador.Manager
             FileUtils.RemoveEmptySubdirectories(ThumbDirPath);
         }
 
-        private void CheckThumbnailFiles(string[] paths) {
+        private void CheckThumbnailFiles(string[] paths)
+        {
             var missingThumbsSrc = new List<string>();
             var missingThumbsTrg = new List<string>();
             foreach (var file in paths)
@@ -146,7 +145,7 @@ namespace Presentador.Manager
                 for (var i = 0; i < cnt; i++)
                 {
                     ImageUtils.CreateThumb(missingThumbsSrc[i], missingThumbsTrg[i], DefaultThumbSize);
-                    if (i%10 == 0)
+                    if (i % 10 == 0)
                     {
                         var e = new ThumbnailCreateEventArgs(i, cnt);
                         OnThumbnailCreated(e);
@@ -205,13 +204,13 @@ namespace Presentador.Manager
         {
             if (bg != null)
             {
-                if (bg.GetType() == typeof (ImageBackground))
+                if (bg.GetType() == typeof(ImageBackground))
                 {
-                    return GetImage(((ImageBackground) bg).ImagePath);
+                    return GetImage(((ImageBackground)bg).ImagePath);
                 }
-                if (bg.GetType() == typeof (ColorBackground))
+                if (bg.GetType() == typeof(ColorBackground))
                 {
-                    return ImageUtils.GetEmptyImage(DefaultImageSize, ((ColorBackground) bg).Color);
+                    return ImageUtils.GetEmptyImage(DefaultImageSize, ((ColorBackground)bg).Color);
                 }
             }
             return null;
@@ -221,17 +220,17 @@ namespace Presentador.Manager
         {
             if (bg != null)
             {
-                if (bg.GetType() == typeof (ImageBackground))
+                if (bg.GetType() == typeof(ImageBackground))
                 {
-                    var img = GetThumbFromRelPath(((ImageBackground) bg).ImagePath);
+                    var img = GetThumbFromRelPath(((ImageBackground)bg).ImagePath);
                     if (img != null)
                     {
                         return img;
                     }
                 }
-                else if (bg.GetType() == typeof (ColorBackground))
+                else if (bg.GetType() == typeof(ColorBackground))
                 {
-                    return ImageUtils.GetEmptyImage(DefaultThumbSize, ((ColorBackground) bg).Color);
+                    return ImageUtils.GetEmptyImage(DefaultThumbSize, ((ColorBackground)bg).Color);
                 }
             }
             return ImageUtils.GetEmptyImage(DefaultThumbSize, DefaultEmptyColor);

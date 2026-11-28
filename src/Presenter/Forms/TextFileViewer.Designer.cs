@@ -29,22 +29,21 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TextFileViewer));
-            this.textBoxContent = new System.Windows.Forms.TextBox();
-            this.buttonClose = new System.Windows.Forms.Button();
+            this.textBoxContent = new DevExpress.XtraEditors.MemoEdit();
+            this.buttonClose = new DevExpress.XtraEditors.SimpleButton();
             this.SuspendLayout();
             // 
             // textBoxContent
             // 
             resources.ApplyResources(this.textBoxContent, "textBoxContent");
             this.textBoxContent.Name = "textBoxContent";
-            this.textBoxContent.ReadOnly = true;
+            this.textBoxContent.Properties.ReadOnly = true;
             // 
             // buttonClose
             // 
             this.buttonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             resources.ApplyResources(this.buttonClose, "buttonClose");
             this.buttonClose.Name = "buttonClose";
-            this.buttonClose.UseVisualStyleBackColor = true;
             // 
             // TextFileViewer
             // 
@@ -58,7 +57,6 @@
             this.MinimizeBox = false;
             this.Name = "TextFileViewer";
             this.ShowIcon = false;
-            this.Load += new System.EventHandler(this.TextFileViewer_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -66,7 +64,7 @@
 
         #endregion
 
-        private System.Windows.Forms.TextBox textBoxContent;
-        private System.Windows.Forms.Button buttonClose;
+        private DevExpress.XtraEditors.MemoEdit textBoxContent;
+        private DevExpress.XtraEditors.SimpleButton buttonClose;
     }
 }

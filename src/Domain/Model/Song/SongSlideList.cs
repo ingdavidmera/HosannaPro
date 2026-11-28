@@ -1,8 +1,6 @@
 ﻿/*
- *   PraiseBase Presenter
+ *   HosannaPro
  *   The open source lyrics and image projection software for churches
- *
- *   http://praisebase.org
  *
  *   This program is free software; you can redistribute it and/or
  *   modify it under the terms of the GNU General Public License
@@ -69,7 +67,7 @@ namespace Presentador.Model.Song
         /// <param name="slideId">The slide index</param>
         public void Duplicate(int slideId)
         {
-            Insert(slideId, (SongSlide) this[slideId].Clone());
+            Insert(slideId, (SongSlide)this[slideId].Clone());
         }
 
         /// <summary>
@@ -80,15 +78,15 @@ namespace Presentador.Model.Song
         /// <param name="slideId">The slide index</param>
         public void Split(int slideId)
         {
-            var sld = (SongSlide) this[slideId].Clone();
+            var sld = (SongSlide)this[slideId].Clone();
 
             var totl = sld.Lines.Count;
-            var rem = totl/2;
+            var rem = totl / 2;
             this[slideId].Lines.RemoveRange(0, rem);
             sld.Lines.RemoveRange(rem, totl - rem);
 
             totl = sld.Translation.Count;
-            rem = totl/2;
+            rem = totl / 2;
             this[slideId].Translation.RemoveRange(0, rem);
             sld.Translation.RemoveRange(rem, totl - rem);
 
@@ -106,7 +104,7 @@ namespace Presentador.Model.Song
                 var hash = 19;
                 for (var i = 0; i < Count; i++)
                 {
-                    hash = hash*31 + this[i].GetHashCode();
+                    hash = hash * 31 + this[i].GetHashCode();
                 }
                 return hash;
             }
@@ -127,7 +125,7 @@ namespace Presentador.Model.Song
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != GetType()) return false;
-            return Equals((SongSlideList) obj);
+            return Equals((SongSlideList)obj);
         }
     }
 }
