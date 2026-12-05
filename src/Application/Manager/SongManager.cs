@@ -187,9 +187,17 @@ namespace Presentador.Manager
         /// <returns>Returns a list of matches songs</returns>
         public Dictionary<string, SongItem> GetSearchResults(string needle, SongSearchMode searchMode)
         {
-            needle = SongSearchUtil.PrepareSearchText(needle);
+            var query = SongSearchUtil.PrepareSearchText(needle);
+            if (query.Length == 0)
+                return new Dictionary<string, SongItem>(SongList);
 
-            return SongList.Where(kvp => SongSearchUtil.PrepareSearchText(kvp.Value.Song.Title).Contains(needle) || (searchMode == SongSearchMode.TitleAndText && kvp.Value.SearchText.Contains(needle))).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+            var terms = query.Split(' ');
+            return SongList.Where(entry =>
+            {
+                var title = SongSearchUtil.PrepareSearchText(entry.Value.Song.Title);
+                return terms.All(term => SongSearchUtil.ContainsSearchText(title, term)) ||
+                       (searchMode == SongSearchMode.TitleAndText && SongSearchUtil.ContainsSearchText(entry.Value.SearchText, query));
+            }).ToDictionary(entry => entry.Key, entry => entry.Value);
         }
 
         /// <summary>

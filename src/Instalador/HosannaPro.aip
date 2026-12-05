@@ -10,10 +10,10 @@
     <ROW Property="ARPCOMMENTS" Value="Esta base de datos del instalador contiene la lógica y los datos necesarios para instalar [|ProductName]." ValueLocId="*"/>
     <ROW Property="ARPPRODUCTICON" Value="HosannaPro.exe" Type="8"/>
     <ROW Property="Manufacturer" Value="iNextsoft"/>
-    <ROW Property="ProductCode" Value="3082:{C4EB63E8-B7F8-438E-901C-502A06714ECD} " Type="16"/>
+    <ROW Property="ProductCode" Value="3082:{40DAD12F-1106-42D2-8B38-878C7E8F708F} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="HosannaPro"/>
-    <ROW Property="ProductVersion" Value="1.5.1" Options="32"/>
+    <ROW Property="ProductVersion" Value="1.6.1" Options="32"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND"/>
     <ROW Property="UpgradeCode" Value="{26401593-1310-4108-8C89-CA6041E42240}"/>
     <ROW Property="WindowsType9X" MultiBuildValue="DefaultBuild:Windows 9x/ME" ValueLocId="-"/>

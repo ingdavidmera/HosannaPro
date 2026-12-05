@@ -170,6 +170,17 @@ public partial class SongDetail : XtraUserControl
         button.Visible = song != null;
     }
 
+    internal void FocusFirstSlide()
+    {
+        var index = _rows.FindIndex(row => row.PartIndex >= 0);
+        if (index < 0)
+            return;
+
+        _view.FocusedRowHandle = index;
+        _view.MakeRowVisible(index);
+        _grid.Focus();
+    }
+
     internal void Activate(int index, bool backgroundOnly = false)
     {
         if (index < 0 || index >= _rows.Count)

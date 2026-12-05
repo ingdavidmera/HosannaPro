@@ -6,6 +6,13 @@ Aplicación de escritorio para Windows que ayuda a preparar y proyectar alabanza
 
 [Guía de uso ilustrada](src/Presenter/Ayuda/Guia-de-uso.html) · [Instalar desde una distribución](#instalar-desde-una-distribución) · [Preparar el entorno de desarrollo](#preparar-el-entorno-de-desarrollo) · [Manual rápido](#manual-rápido)
 
+## Novedades de HosannaPro 1.6.0
+
+- **Alabanzas favoritas.** Selecciona una alabanza y pulsa la estrella. Activa **Solo favoritas** para mostrar únicamente las canciones marcadas y buscar entre ellas. Las marcas se guardan en tu perfil por archivo, de modo que dos alabanzas con el mismo título se pueden marcar por separado.
+- **Buscar y preparar con el teclado.** Pulsa **F2**, escribe la búsqueda y usa **↓** o **Enter** para ir a los resultados. Usa **↑** y **↓** para elegir una canción y **Enter** para enfocar su primera estrofa. Pulsa **Enter** o **Espacio** sobre una estrofa para presentarla.
+- **Búsqueda más flexible.** Las palabras del título pueden escribirse en cualquier orden. `pena cristo` encuentra **CRISTO ES LA PEÑA**. En el modo **Título y texto** también puedes buscar una frase de la letra.
+- **Espacio para la letra.** Pulsa **Minimizar fondo** en **Fondos e imágenes** para ampliar **Primer plano**. Pulsa **Mostrar fondo** para recuperar el panel y su cola de imágenes.
+
 ## Instalar desde una distribución
 
 ### Instalador de Windows (MSI)
@@ -39,12 +46,12 @@ Abre PowerShell en la raíz del repositorio para restaurar, compilar y ejecutar 
 ```powershell
 Set-Location .\src
 dotnet --info
-dotnet restore .\Presentador.sln
+dotnet restore .\HosannaPro.sln
 dotnet build .\Presenter\Presentador.csproj -c Release --no-restore
 dotnet run --project .\Presenter\Presentador.csproj -c Release --no-build
 ```
 
-La solución para Visual Studio se abre desde [src/Presentador.sln](src/Presentador.sln). Configura **Presentador** como proyecto de inicio. `src/NuGet.Config` apunta a NuGet.org para las dependencias públicas. Las referencias locales de DevExpress se configuran en [DevExpress.WinForms.props](src/Presenter/DevExpress.WinForms.props).
+La solución para Visual Studio se abre desde [src/HosannaPro.sln](src/HosannaPro.sln). Configura **Presentador** como proyecto de inicio. `src/NuGet.Config` apunta a NuGet.org para las dependencias públicas. Las referencias locales de DevExpress se configuran en [DevExpress.WinForms.props](src/Presenter/DevExpress.WinForms.props).
 
 Si los ensamblados están en otra ubicación, indica la misma ruta en las operaciones de compilación, pruebas y publicación.
 
@@ -92,6 +99,7 @@ Desde la raíz del repositorio, ejecuta `.\src\Instalador\Compilar.ps1` para pub
 | Tarea | Pasos |
 | --- | --- |
 | Elegir el monitor del público | Abre **Configuración → Elegir pantallas**. Revisa el cuadro **Vista previa** y usa **F8** para probar la salida. |
+| Encontrar una alabanza habitual | Activa **Solo favoritas** y escribe parte del título o de la letra según el modo de búsqueda elegido. |
 | Armar una lista de la reunión | En **Letras de alabanzas** busca una canción y pulsa **Añadir a la lista**. Ordénala y guarda con **Ctrl+S**. Las listas admiten JSON y XML `.pbpl`. |
 | Presentar una canción | Selecciona una diapositiva desde **Estructura** o **Secuencia**. Usa **F7** para poner la salida en negro y **F6** para ocultarla. |
 | Editar letras y acordes | Pulsa **F3** para abrir el editor. Escribe acordes como `[Lam]Canta al [Fa]Señor`. Abre **Inicio → Vista de músicos** para mostrarlos en una ventana independiente. |
@@ -132,7 +140,7 @@ Desde **Configuración → Directorios** puedes llegar a la biblioteca y a las c
 | `Bibles` | Ediciones que se descargan o importan. |
 | `Sermons` | Carpeta de trabajo para audios que se reproducen o analizan. |
 | `Subtitles` | Archivos SRT generados o guardados desde el programa. |
-| `%LOCALAPPDATA%\Presentador\configuracion.sqlite3` | Preferencias del usuario. |
+| `%LOCALAPPDATA%\Presentador\configuracion.sqlite3` | Preferencias y alabanzas favoritas del usuario. |
 | `%LOCALAPPDATA%\Presentador\Registros` | Registros de actividad y errores. Abre el registro desde **Ayuda**. |
 
 Para respaldar el contenido, copia la carpeta de datos. Para respaldar la configuración, usa **Configuración → Guardar copia de configuración**. En **Biblioteca → Mantenimiento de la biblioteca** puedes localizar canciones con títulos duplicados o archivos que no pudieron leerse.

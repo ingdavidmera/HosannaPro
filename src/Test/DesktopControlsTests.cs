@@ -1,9 +1,11 @@
 using System;
+using System.Configuration;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Forms;
 using System.Windows.Forms.Integration;
 using DevExpress.XtraBars;
@@ -23,6 +25,8 @@ using Presentador.Persistence.ZefaniaXML;
 using Presentador.Projection;
 using Presentador.Properties;
 using ComboBoxEdit = DevExpress.XtraEditors.ComboBoxEdit;
+using CheckButton = DevExpress.XtraEditors.CheckButton;
+using CheckEdit = DevExpress.XtraEditors.CheckEdit;
 using ImageComboBoxEdit = DevExpress.XtraEditors.ImageComboBoxEdit;
 using LabelControl = DevExpress.XtraEditors.LabelControl;
 using ListBoxControl = DevExpress.XtraEditors.ListBoxControl;
@@ -155,6 +159,116 @@ namespace Presentador.Test
             dialog.Size = dialog.MinimumSize;
             dialog.PerformLayout();
             AssertCommandBarFits(actions);
+        }
+
+        [STATestMethod]
+        [DataRow("es-ES")]
+        [DataRow("en-US")]
+        public void FormatoMaestroAjustaLosCamposAlReducirLaVentana(string cultureName)
+        {
+            var previousCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(cultureName);
+                var settings = new Settings { ProjectionUseMaster = true, SettingsLastTabIndex = 2 };
+                using var dialog = new SettingsDialogTestHost(settings) { Opacity = 0 };
+                dialog.Show();
+                var tabs = FindControl<XtraTabControl>(dialog, "masterFormatTabs");
+                var actions = FindControl<FlowLayoutPanel>(dialog, "settingsActions");
+                var master = FindControl<CheckEdit>(dialog, "checkBoxUseMasterFormat");
+                var preview = FindControl<SimpleButton>(dialog, "previewMasterFormat");
+                var font = FindControl<Label>(dialog, "labelMainTextString");
+                font.Text = "Nombre de familia tipográfica particularmente extenso, 72.5, Bold Italic";
+                Assert.AreEqual(4, tabs.TabPages.Count);
+                Assert.IsTrue(preview.Enabled);
+
+                foreach (var size in new[] { dialog.MinimumSize, new Size(850, 680) })
+                {
+                    dialog.Size = size;
+                    foreach (XtraTabPage page in tabs.TabPages)
+                    {
+                        tabs.SelectedTabPage = page;
+                        dialog.PerformLayout();
+                        var sectionRows = page.Controls.OfType<TableLayoutPanel>().Single();
+                        Assert.IsTrue(sectionRows.Width <= page.ClientSize.Width, page.Name);
+                        Assert.IsFalse(page.HorizontalScroll.Visible, page.Name);
+                        if (size == dialog.MinimumSize && page.Name == "masterLayout")
+                        {
+                            Assert.IsTrue(page.VerticalScroll.Visible);
+                            var last = FindControl<Control>(page, "numericUpDownVerticalFooterPadding");
+                            page.ScrollControlIntoView(last);
+                            Assert.IsTrue(page.VerticalScroll.Value > 0);
+                        }
+                        foreach (var group in sectionRows.Controls.OfType<GroupBox>())
+                        {
+                            var fields = group.Controls.OfType<TableLayoutPanel>().Single();
+                            Assert.IsTrue(group.ClientRectangle.Contains(fields.Bounds), $"{group.Name} {group.ClientRectangle} {fields.Bounds}");
+                            var cells = fields.Controls.Cast<Control>().ToArray();
+                            foreach (var cell in cells)
+                                Assert.IsTrue(fields.ClientRectangle.Contains(cell.Bounds), $"{group.Name}/{cell.Name}");
+                            for (var i = 0; i < cells.Length; i++)
+                            for (var j = i + 1; j < cells.Length; j++)
+                                Assert.IsFalse(cells[i].Bounds.IntersectsWith(cells[j].Bounds), $"{cells[i].Name}/{cells[j].Name}");
+                        }
+                    }
+                    AssertCommandBarFits(actions);
+                    Assert.IsTrue(dialog.ClientRectangle.Contains(actions.Bounds));
+                }
+
+                master.Checked = false;
+                Assert.IsFalse(preview.Enabled);
+                Assert.IsFalse(font.Enabled);
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previousCulture;
+            }
+        }
+
+        [STATestMethod]
+        public void VistaPreviaDeFormatoMaestroUsaLosMargenesYElFondoConfigurados()
+        {
+            var settings = new Settings
+            {
+                ProjectionMasterHorizontalTextPadding = 65, ProjectionMasterVerticalTextPadding = 12,
+                ProjectionBackColor = Color.Navy, ProjectionMasterFontColor = Color.White
+            };
+            using var dialog = new SettingsDialogTestHost(settings);
+            var format = new SlideTextFormatting();
+            new SettingsSlideTextFormattingMapper().Map(settings, ref format);
+            Assert.AreEqual(65, format.Text.HorizontalPadding);
+            Assert.AreEqual(12, format.Text.VerticalPadding);
+
+            using var preview = dialog.CreateMasterFormatPreview();
+            Assert.AreEqual(new Size(1280, 720), preview.Size);
+            Assert.AreEqual(Color.Navy.ToArgb(), preview.GetPixel(0, 0).ToArgb());
+            Assert.IsTrue(Enumerable.Range(0, preview.Height / 8).Any(y => Enumerable.Range(0, preview.Width / 8)
+                .Any(x => preview.GetPixel(x * 8, y * 8).ToArgb() != Color.Navy.ToArgb())));
+        }
+
+        [STATestMethod]
+        public void CerrarAjustesConLaXDescartaLaEdicion()
+        {
+            var directory = Directory.CreateTempSubdirectory("Presentador-ajustes-cerrar-");
+            try
+            {
+                var settings = new Settings();
+                var store = new SqliteUserSettingsStore(Path.Combine(directory.FullName, "configuracion.sqlite3"));
+                SettingsUtil.UseSettingsStore(settings, store, directory.FullName, Path.Combine(directory.FullName, "user.config"));
+                settings.ProjectionUseMaster = true;
+                settings.Save();
+
+                using var dialog = new SettingsDialogTestHost(settings) { Opacity = 0 };
+                dialog.Show();
+                FindControl<CheckEdit>(dialog, "checkBoxUseMasterFormat").Checked = false;
+                Assert.IsFalse(settings.ProjectionUseMaster);
+                dialog.Close();
+                Assert.IsTrue(settings.ProjectionUseMaster);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
         }
 
         [STATestMethod]
@@ -327,6 +441,171 @@ namespace Presentador.Test
                 Assert.IsNotNull(ribbon.Items["analyzeAudioFolder"]);
                 Assert.IsNotNull(ribbon.Items["subtitleStyle"]);
                 Assert.IsEmpty(textTabs.Controls.Find("captionHorizontal", true));
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
+        [STATestMethod]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void MinimizarFondosAmpliaElPrimerPlanoYPermiteRestaurarlos(bool showBackgroundOnLoad)
+        {
+            var settings = Settings.Default;
+            var previousForeground = settings.MainWindowForegroundSectionShown;
+            var previousBackground = settings.MainWindowBackgroundSectionShown;
+            var directory = Directory.CreateTempSubdirectory("Presentador-paneles-");
+            try
+            {
+                settings.MainWindowForegroundSectionShown = true;
+                settings.MainWindowBackgroundSectionShown = showBackgroundOnLoad;
+                var files = new SongFiles();
+                using var window = new MainWindow(new SongManager(directory.FullName, files),
+                    new ImageManager(directory.FullName, directory.FullName),
+                    new BibleManager(directory.FullName, new ZefaniaBibleFiles()), files, new FileSetlistStore(), null)
+                { Opacity = 0, ShowInTaskbar = false };
+                window.Show();
+
+                var workspace = FindControl<SplitContainer>(window, "splitContainerLayerContent");
+                var foreground = FindControl<CustomGroupBox>(window, "customGroupBox2");
+                var minimize = FindControl<SimpleButton>(window, "minimizeBackgroundPanel");
+                var restore = FindControl<SimpleButton>(window, "restoreBackgroundPanel");
+                var imageQueue = FindControl<ListView>(window, "listViewImageQueue");
+                var backgroundCommand = (BarCheckItem)window.Ribbon.Items["hintergrundToolStripMenuItem"];
+                var queuedImage = imageQueue.Items.Add("Fondo en espera");
+
+                Assert.AreEqual(!showBackgroundOnLoad, workspace.Panel2Collapsed);
+                Assert.AreEqual(showBackgroundOnLoad, backgroundCommand.Checked);
+                Assert.AreEqual(!showBackgroundOnLoad, restore.Visible);
+                if (!showBackgroundOnLoad)
+                    restore.PerformClick();
+
+                var splitPosition = workspace.SplitterDistance;
+                var foregroundHeight = foreground.Height;
+                Assert.IsTrue(minimize.Visible);
+                Assert.IsTrue(minimize.Parent.ClientRectangle.Contains(minimize.Bounds));
+                minimize.PerformClick();
+
+                Assert.IsTrue(workspace.Panel2Collapsed);
+                Assert.AreEqual(workspace.ClientSize.Height, foreground.Height);
+                Assert.IsGreaterThan(foregroundHeight, foreground.Height);
+                Assert.IsFalse(backgroundCommand.Checked);
+                Assert.IsTrue(restore.Visible);
+                Assert.IsTrue(restore.Parent.ClientRectangle.Contains(restore.Bounds));
+                restore.PerformClick();
+
+                Assert.IsFalse(workspace.Panel2Collapsed);
+                Assert.AreEqual(splitPosition, workspace.SplitterDistance);
+                Assert.AreEqual(foregroundHeight, foreground.Height);
+                Assert.IsTrue(backgroundCommand.Checked);
+                Assert.IsFalse(restore.Visible);
+                Assert.AreSame(queuedImage, imageQueue.Items[0]);
+
+                backgroundCommand.PerformClick();
+                Assert.IsTrue(workspace.Panel2Collapsed);
+                Assert.IsTrue(restore.Visible);
+            }
+            finally
+            {
+                settings.MainWindowForegroundSectionShown = previousForeground;
+                settings.MainWindowBackgroundSectionShown = previousBackground;
+                directory.Delete(recursive: true);
+            }
+        }
+
+        [STATestMethod]
+        public void FavoritasFiltraPorArchivoAunqueDosCancionesSeLlamenIgual()
+        {
+            var directory = Directory.CreateTempSubdirectory("Presentador-favoritas-");
+            var previous = Settings.Default.SongFavorites;
+            SettingsSavingEventHandler skipWritingTestProfile = (_, args) => args.Cancel = true;
+            Settings.Default.SettingsSaving += skipWritingTestProfile;
+            try
+            {
+                var path = Path.Combine(directory.FullName, "Principal.ppl");
+                File.Copy(SampleSong, path);
+                File.Copy(SampleSong, Path.Combine(directory.FullName, "Alternativa.ppl"));
+                Settings.Default.SongFavorites = [];
+
+                var files = new SongFiles();
+                var manager = new SongManager(directory.FullName, files);
+                manager.Reload();
+                using var window = new MainWindow(manager, new ImageManager(directory.FullName, directory.FullName),
+                    new BibleManager(directory.FullName, new ZefaniaBibleFiles()), files, new FileSetlistStore(), null)
+                { Opacity = 0, ShowInTaskbar = false };
+                window.Show();
+
+                var grid = (GridView)FindControl<GridControl>(window, "listViewSongs").MainView;
+                var favorite = FindControl<CheckButton>(window, "toggleSongFavorite");
+                var filter = FindControl<CheckEdit>(window, "onlyFavoriteSongs");
+                Assert.AreEqual(2, grid.DataRowCount);
+                grid.FocusedRowHandle = Array.IndexOf(manager.SongList.Keys.ToArray(), path);
+                Assert.AreEqual(path, manager.CurrentSong.Filename);
+                favorite.PerformClick();
+                Assert.IsTrue(favorite.Checked);
+                CollectionAssert.AreEqual(new[] { path }, Settings.Default.SongFavorites);
+
+                filter.Checked = true;
+                Assert.AreEqual(1, grid.DataRowCount);
+                Assert.AreEqual(path, manager.CurrentSong.Filename);
+                favorite.PerformClick();
+                Assert.IsEmpty(Settings.Default.SongFavorites);
+                Assert.AreEqual(0, grid.DataRowCount);
+                Assert.IsFalse(favorite.Enabled);
+
+                filter.Checked = false;
+                Assert.AreEqual(2, grid.DataRowCount);
+            }
+            finally
+            {
+                Settings.Default.SettingsSaving -= skipWritingTestProfile;
+                Settings.Default.SongFavorites = previous;
+                directory.Delete(recursive: true);
+            }
+        }
+
+        [STATestMethod]
+        public void TecladoAplicaLaBusquedaPendienteYPreparaLaPrimeraEstrofa()
+        {
+            var directory = Directory.CreateTempSubdirectory("Presentador-teclado-");
+            try
+            {
+                foreach (var filename in new[] { "Firmes y adelante.xml", "Santo, santo, santo.xml" })
+                    File.Copy(Path.Combine(AppContext.BaseDirectory, "Himnos", filename), Path.Combine(directory.FullName, filename));
+                var files = new SongFiles();
+                var manager = new SongManager(directory.FullName, files);
+                manager.Reload();
+                using var projection = ProjectionManager.Instance;
+                using var window = new MainWindow(manager, new ImageManager(directory.FullName, directory.FullName),
+                    new BibleManager(directory.FullName, new ZefaniaBibleFiles()), files, new FileSetlistStore(), null)
+                { Opacity = 0, ShowInTaskbar = false };
+                window.Show();
+
+                var search = FindControl<SearchTextBox>(window, "songSearchTextBox");
+                var results = FindControl<GridControl>(window, "listViewSongs");
+                var slides = (GridView)FindControl<GridControl>(window, "songPartsGrid").MainView;
+                search.KeyStrokeDelay = 5000;
+                search.Text = "adelánte firmes";
+                var searchView = (GridView)results.MainView;
+                Assert.AreEqual(2, searchView.DataRowCount);
+
+                var keyDown = typeof(Control).GetMethod("OnKeyDown", BindingFlags.Instance | BindingFlags.NonPublic);
+                var down = new KeyEventArgs(Keys.Down);
+                keyDown.Invoke(search, [down]);
+                Assert.IsTrue(down.Handled);
+                Assert.AreEqual(1, searchView.DataRowCount);
+                Assert.AreEqual("Firmes y adelante", manager.CurrentSong.Song.Title);
+
+                var enter = new KeyEventArgs(Keys.Enter);
+                keyDown.Invoke(results, [enter]);
+                Assert.IsTrue(enter.Handled);
+                Assert.AreEqual(0, slides.FocusedRowHandle);
+                Assert.IsFalse(projection.IsShowingSong);
+
+                keyDown.Invoke(slides.GridControl, [new KeyEventArgs(Keys.Enter)]);
+                Assert.IsTrue(projection.IsShowingSong);
             }
             finally
             {

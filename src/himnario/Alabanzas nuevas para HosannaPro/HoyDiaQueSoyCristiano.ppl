@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Hoy Dia Que Soy Cristiano</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 211, PDF página 61.
+Tonalidad indicada en el himnario: DO.</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>HOY DIA QUE SOY CRISTIANO</line>
+        <line>SE GOZA MI CORAZÓN</line>
+        <line>POR LA OBRA TAN GLORIOSA</line>
+        <line>QUE HIZO MI SALVADOR</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>ESE CUERPO TAN PERFECTO</line>
+        <line>A LA CRUZ TUVO QUE IR</line>
+        <line>//MI PECADO FUE LA CAUSA</line>
+        <line>QUE TUVIESE QUE MORIR//</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>HOY ME SIENTO TAN CONTENTO</line>
+        <line>SE LO DEBO AL SALVADOR</line>
+        <line>ESA ALEGRIA TAN INMENSA</line>
+        <line>QUE ME INUNDA EL CORAZON</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>PORQUE HOY DIA SOY SALVADO</line>
+        <line>POR LA MUERTE DE JESUS</line>
+        <line>//REDIMIDO POR LA SANGRE</line>
+        <line>DERRAMADA EN LA CRUZ//</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 3">
+      <slide mainsize="50" backgroundnr="0">
+        <line>MUCHOS FUERON LOS AZOTES</line>
+        <line>QUE EL VERDUGO DESCARGÓ</line>
+        <line>SOBRE EL CUERPO QUE LLEVABA</line>
+        <line>EL MADERO DE LA CRUZ</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>ESE PRECIO TAN INMENSO</line>
+        <line>QUE PAGO MI SALVADOR</line>
+        <line>//FUE UN RESCATE TAN BENDITO</line>
+        <line>QUE LIBERTO AL PECADOR//</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 4">
+      <slide mainsize="50" backgroundnr="0">
+        <line>DE ESE CUERPO SACROSANTO</line>
+        <line>EL VERDUGO SE ENSAÑO</line>
+        <line>Y CON ESOS CRUELES CLAVOS</line>
+        <line>PIES Y MANOS TRASPASO</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>POR SUS LABIOS NI UNA QUEJA</line>
+        <line>CONTRA NADIE SE LE OYO</line>
+        <line>//EN EL SILENCIO DE ESE JUSTO</line>
+        <line>MI POBRE ALMA SE SALVO//</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 5">
+      <slide mainsize="50" backgroundnr="0">
+        <line>POR FIN SUS LABIOS SE MOVIERON</line>
+        <line>CON TERNURA SIN IGUAL</line>
+        <line>IMPLORANDO AL PADRE ETERNO</line>
+        <line>EL PERDÓN POR ESE MAL</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>LA OBRA QUEDO PERFECTA</line>
+        <line>POR ESO A MI ME SALVO</line>
+        <line>// HOY SOY LIMPIO POR SU SANGRE</line>
+        <line>¡QUE ALEGRIA GLORIA A DIOS! //</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Estrofa 2</item>
+    <item>Estrofa 3</item>
+    <item>Estrofa 4</item>
+    <item>Estrofa 5</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

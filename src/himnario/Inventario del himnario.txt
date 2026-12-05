@@ -1,0 +1,1706 @@
+﻿Inventario del Himnario Tabernáculo de Adoración
+===============================================
+
+Se compararon las 560 entradas numeradas con los 371 archivos de la biblioteca de HosannaPro.
+Ya disponibles en la biblioteca: 252 entradas.
+Archivos .ppl preparados: 308 entradas.
+
+El número y la letra proceden del cuerpo del PDF. El índice de Word ayudó a identificar variantes de los títulos.
+Las páginas citadas son las que muestra el visor de PDF contando la portada.
+Una entrada ya disponible puede aparecer con otro título. Los cantos con el mismo título y letras distintas se identifican por número.
+Los archivos se muestran con su nombre PascalCase y el título que aparece en HosannaPro.
+Las notas de comparación conservan los nombres originales para identificar las versiones anteriores.
+
+001  CASTILLO FUERTE  [PDF p. 15]
+     YA DISPONIBLE   CastilloFuerte.ppl  →  Castillo Fuerte
+
+002  HALLÉ UN BUEN AMIGO  [PDF p. 15]
+     YA DISPONIBLE   HalléUnBuenAmigoMiAmadoSalvador.ppl  →  Hallé Un Buen Amigo, Mi Amado Salvador
+
+003  DULCE COMUNIÓN  [PDF p. 15]
+     YA DISPONIBLE   DulceComunión.ppl  →  Dulce Comunión
+
+004  DIOS OS GUARDE  [PDF p. 15]
+     YA DISPONIBLE   DiosOsGuarde.ppl  →  Dios Os Guarde
+
+005  EN UN MONTE LEJANO  [PDF p. 16]
+     YA DISPONIBLE   EnUnMonteLejano.ppl  →  En Un Monte Lejano
+
+006  FIRMES Y ADELANTE  [PDF p. 16]
+     YA DISPONIBLE   FirmesYAdelante.ppl  →  Firmes Y Adelante
+
+007  YO QUIERO TRABAJAR  [PDF p. 16]
+     YA DISPONIBLE   YoQuieroTrabajar.ppl  →  Yo Quiero Trabajar
+
+008  EN EL SENO DE MI ALMA  [PDF p. 16]
+     YA DISPONIBLE   EnElSenoDeMiAlma.ppl  →  En El Seno De Mi Alma
+
+009  CUAN GRANDE ES EL  [PDF p. 17]
+     YA DISPONIBLE   CuanGrandeEsEl.ppl  →  Cuan Grande Es El
+
+010  CUANDO ALLA SE PASE LISTA  [PDF p. 17]
+     YA DISPONIBLE   CuandoAlláSePaseLista.ppl  →  Cuando Allá Se Pase Lista
+
+011  VICTORIA EN CRISTO  [PDF p. 17]
+     YA DISPONIBLE   VictoriaEnCristo.ppl  →  Victoria En Cristo
+
+012  EN JESUCRISTO MARTIR DE PAZ  [PDF p. 17]
+     YA DISPONIBLE   EnJesucristoMartirDePaz.ppl  →  En Jesucristo Martir De Paz
+
+013  LLEGO JESUS  [PDF p. 17]
+     YA DISPONIBLE   LlegoJesus.ppl  →  Llego Jesus
+
+014  QUE MI VIDA ENTERA ESTE  [PDF p. 18]
+     YA DISPONIBLE   QueMiVidaEnteraEste.ppl  →  Que Mi Vida Entera Este
+
+015  CUANDO DIOS LA SANGRE VE  [PDF p. 18]
+     YA DISPONIBLE   CuandoDiosLaSangreVe.ppl  →  Cuando Dios La Sangre Ve
+
+016  EL SEÑOR JESUS ESTA LLAMANDO  [PDF p. 18]
+     YA DISPONIBLE   ElSeñorJesusEstaLlamando.ppl  →  El Señor Jesus Esta Llamando
+
+017  ES COMO UN CIELO AQUI  [PDF p. 18]
+     YA DISPONIBLE   EsComoUnCieloAqui.ppl  →  Es Como Un Cielo Aqui
+
+018  SEÑOR AQUI A TUS PLANTAS  [PDF p. 19]
+     YA DISPONIBLE   SeñorAquiATusPlantas.ppl  →  Señor Aqui A Tus Plantas
+
+019  ¡OH AMOR DE DIOS!  [PDF p. 19]
+     YA DISPONIBLE   OhAmorDeDios.ppl  →  Oh Amor De Dios
+
+020  EL GRAN MEDICO  [PDF p. 19]
+     YA DISPONIBLE   ElGranMedico.ppl  →  El Gran Medico
+
+021  CONFIO EN DIOS  [PDF p. 20]
+     YA DISPONIBLE   ConfioEnDios.ppl  →  Confio En Dios
+
+022  HAZ LO QUE QUIERAS DE MI SEÑOR  [PDF p. 20]
+     YA DISPONIBLE   HazLoQueQuierasDeMiSeñor.ppl  →  Haz Lo Que Quieras De Mi Señor
+
+023  TODO A CRISTO YO ME RINDO  [PDF p. 20]
+     YA DISPONIBLE   TodoACristoYoMeRindo.ppl  →  Todo A Cristo Yo Me Rindo
+
+024  SI EN AFLICCIONES  [PDF p. 20]
+     YA DISPONIBLE   SiEnAflicciones.ppl  →  Si En Aflicciones
+
+025  LA FUENTE SANADORA  [PDF p. 20]
+     YA DISPONIBLE   LaFuenteSanadora.ppl  →  La Fuente Sanadora
+
+026  YO HE VENIDO  [PDF p. 21]
+     YA DISPONIBLE   YoHeVenido.ppl  →  Yo He Venido
+
+027  A SOLAS AL HUERTO YO VOY  [PDF p. 21]
+     YA DISPONIBLE   ASolasAlHuertoYoVoy.ppl  →  A Solas Al Huerto Yo Voy
+
+028  ¿CÓMO PODRE ESTAR TRISTE?  [PDF p. 21]
+     YA DISPONIBLE   CómoPodreEstarTriste.ppl  →  Cómo Podre Estar Triste
+
+029  HAY PODER  [PDF p. 21]
+     YA DISPONIBLE   HayPoder.ppl  →  Hay Poder
+
+030  AUNQUE EN ESTA VIDA  [PDF p. 22]
+     YA DISPONIBLE   AunqueEnEstaVida.ppl  →  Aunque En Esta Vida
+
+031  NADIE ME AMO COMO CRISTO  [PDF p. 22]
+     YA DISPONIBLE   NadieMeAmoComoCristo.ppl  →  Nadie Me Amo Como Cristo
+
+032  LA SENDA ANCHA DEJARE  [PDF p. 22]
+     YA DISPONIBLE   LaSendaAnchaDejare.ppl  →  La Senda Ancha Dejare
+
+033  EN LA GUERRA CONTRA EL PECADO  [PDF p. 22]
+     YA DISPONIBLE   EnLaGuerraContraElPecado.ppl  →  En La Guerra Contra El Pecado
+
+034  CUAN GLORIOSO ES EL CAMBIO  [PDF p. 22]
+     YA DISPONIBLE   CuanGloriosoEsElCambio.ppl  →  Cuan Glorioso Es El Cambio
+
+035  HONRA Y GLORIA  [PDF p. 23]
+     YA DISPONIBLE   HonraYGloria.ppl  →  Honra Y Gloria
+
+036  MI PASTOR ES JESUS  [PDF p. 23]
+     YA DISPONIBLE   MiPastorEsJesus.ppl  →  Mi Pastor Es Jesus
+
+037  UN SALVADOR HALLE  [PDF p. 23]
+     YA DISPONIBLE   UnSalvadorHalle.ppl  →  Un Salvador Halle
+
+038  SIGUE ADELANTE  [PDF p. 23]
+     YA DISPONIBLE   SigueAdelante.ppl  →  Sigue Adelante
+
+039  VOY FELIZ AL DULCE HOGAR  [PDF p. 23]
+     YA DISPONIBLE   VoyFelizAlDulceHogar.ppl  →  Voy Feliz Al Dulce Hogar
+
+040  TAN TRISTE Y TAN LEJOS  [PDF p. 24]
+     YA DISPONIBLE   TanTristeYTanLejos.ppl  →  Tan Triste Y Tan Lejos
+
+041  MORA EN MI  [PDF p. 24]
+     YA DISPONIBLE   MoraEnMi.ppl  →  Mora En Mi
+
+042  CON TU AMOR  [PDF p. 24]
+     YA DISPONIBLE   ConTuAmor.ppl  →  Con Tu Amor
+
+043  LA CIUDAD CELESTIAL  [PDF p. 24]
+     YA DISPONIBLE   LaCiudadCelestial.ppl  →  La Ciudad Celestial
+
+044  INDELEBLE  [PDF p. 25]
+     YA DISPONIBLE   Indeleble.ppl  →  Indeleble
+
+045  UN POCO UN POQUITO  [PDF p. 25]
+     YA DISPONIBLE   UnPocoUnPoquito.ppl  →  Un Poco Un Poquito
+
+046  SOY DE EL  [PDF p. 25]
+     CREADA          SoyDeElHimnario46.ppl  →  Soy De El (Himnario 46)
+     SOY DE EL.ppl contiene el coro. El himnario añade tres estrofas.
+
+047  ESCUCHAD EL SANTO CORO  [PDF p. 26]
+     YA DISPONIBLE   EscuchadElSantoCoro.ppl  →  Escuchad El Santo Coro
+
+048  CUAL CIUDAD SOBRE UN MONTE  [PDF p. 26]
+     YA DISPONIBLE   CualCiudadSobreUnMonte.ppl  →  Cual Ciudad Sobre Un Monte
+
+049  EN LA TIERRA SOY UN PEREGRINO  [PDF p. 26]
+     YA DISPONIBLE   EnLaTierraSoyUnPeregrino.ppl  →  En La Tierra Soy Un Peregrino
+
+050  CRISTO LA ROCA  [PDF p. 26]
+     YA DISPONIBLE   CristoLaRoca.ppl  →  Cristo La Roca
+
+051  CANTARE, CANTARE  [PDF p. 26]
+     YA DISPONIBLE   CantareCantare.ppl  →  Cantare, Cantare
+
+052  QUE BELLA HISTORIA  [PDF p. 27]
+     YA DISPONIBLE   QueBellaHistoria.ppl  →  Que Bella Historia
+
+053  LA VENIDA DE CRISTO  [PDF p. 27]
+     YA DISPONIBLE   LaVenidaDeCristo.ppl  →  La Venida De Cristo
+
+054  OH QUE GRANDE JUBILEO  [PDF p. 27]
+     YA DISPONIBLE   OhQueGrandeJubileo.ppl  →  Oh Que Grande Jubileo
+
+055  SUBLIME GRACIA  [PDF p. 27]
+     YA DISPONIBLE   SublimeGracia.ppl  →  Sublime Gracia
+
+056  EN LAS ALAS DE UNA BLANCA PALOMA  [PDF p. 28]
+     YA DISPONIBLE   EnLasAlasDeUnaPalomaBlanca.ppl  →  En Las Alas De Una Paloma Blanca
+
+057  HABRA UNA NOVIA  [PDF p. 28]
+     YA DISPONIBLE   HabraUnaNovia.ppl  →  Habra Una Novia
+
+058  ALELUYA, ALELUYA  [PDF p. 28]
+     YA DISPONIBLE   AleluyaAleluya.ppl  →  Aleluya, Aleluya
+
+059  YO ESTARE  [PDF p. 28]
+     YA DISPONIBLE   YoEstare.ppl  →  Yo Estare
+
+060  JESUCRISTO EN FORMA DE SEMILLA  [PDF p. 28]
+     YA DISPONIBLE   JesucristoEnFormaDeSemilla.ppl  →  Jesucristo En Forma De Semilla
+
+061  ANTES QUE HUBIERA  [PDF p. 29]
+     YA DISPONIBLE   AntesQueHubiera.ppl  →  Antes Que Hubiera
+
+062  VUELVO AL HOGAR  [PDF p. 29]
+     YA DISPONIBLE   VuelvoAlHogar.ppl  →  Vuelvo Al Hogar
+
+063  SOMOS MÁS QUE VENCEDORES  [PDF p. 29]
+     YA DISPONIBLE   SomosMásQueVencedores.ppl  →  Somos Más Que Vencedores
+
+064  VEN ESPIRITU  [PDF p. 29]
+     YA DISPONIBLE   VenEspiritu.ppl  →  Ven Espiritu
+
+065  GRACIAS SEÑOR  [PDF p. 29]
+     YA DISPONIBLE   PorqueNuevasSonCadaManana.ppl  →  Porque Nuevas Son Cada Manana
+
+066  SI HAY MÁS ALLA DEL RIO  [PDF p. 30]
+     YA DISPONIBLE   SiHayMasAllaDelRio.ppl  →  Si Hay Mas Alla Del Rio
+
+067  POR MI CORRIO SU SANGRE  [PDF p. 30]
+     YA DISPONIBLE   PorMiCorrioSuSangre.ppl  →  Por Mi Corrio Su Sangre
+
+068  ORACION DEL PROFETA  [PDF p. 30]
+     YA DISPONIBLE   OraciónDelProfeta.ppl  →  Oración Del Profeta
+
+069  LLUVIAS DE GRAN PODER  [PDF p. 30]
+     YA DISPONIBLE   LluviasDeGranPoder.ppl  →  Lluvias De Gran Poder
+
+070  YO VERE LA GLORIA DE JEHOVA  [PDF p. 31]
+     YA DISPONIBLE   YoVeréLaGloriaDeJehová.ppl  →  Yo Veré La Gloria De Jehová
+
+071  LAS SEÑALES CUMPLIDAS ESTAN  [PDF p. 31]
+     YA DISPONIBLE   LasSenalesCumplidasEstan.ppl  →  Las Senales Cumplidas Estan
+
+072  PERFECCION TOMANDO SU LUGAR  [PDF p. 31]
+     YA DISPONIBLE   PerfeccionTomandoSuLugar.ppl  →  Perfeccion Tomando Su Lugar
+
+073  LE ADORO  [PDF p. 31]
+     YA DISPONIBLE   LeAdoro.ppl  →  Le Adoro
+
+074  AUNQUE ESTRECHO SEA EL CAMINO  [PDF p. 32]
+     YA DISPONIBLE   AunqueEstrechoSeaElCamino.ppl  →  Aunque Estrecho Sea El Camino
+
+075  SOY REDIMIDO  [PDF p. 32]
+     YA DISPONIBLE   SoyRedimido.ppl  →  Soy Redimido
+
+076  A CASA QUIERO VOLVER  [PDF p. 32]
+     YA DISPONIBLE   ACasaQuieroVolver.ppl  →  A Casa Quiero Volver
+
+077  FUE EL GRAN AMOR DE DIOS  [PDF p. 32]
+     YA DISPONIBLE   FueElGranAmorDeDios.ppl  →  Fue El Gran Amor De Dios
+
+078  JESUS DEPENDEMOS DE TI  [PDF p. 33]
+     YA DISPONIBLE   JesusDependemosDeTi.ppl  →  Jesus Dependemos De Ti
+
+079  PREDESTINACION  [PDF p. 33]
+     YA DISPONIBLE   Predestinacion.ppl  →  Predestinacion
+
+080  TODO UN DIA TERMINARA  [PDF p. 33]
+     YA DISPONIBLE   TodoUnDíaTerminara.ppl  →  Todo Un Día Terminara
+
+081  TENGO UN HOGAR  [PDF p. 33]
+     YA DISPONIBLE   TengoUnHogarAlOtroLado.ppl  →  Tengo Un Hogar Al Otro Lado
+
+082  MAS ALLA DE ESTA VIDA  [PDF p. 33]
+     YA DISPONIBLE   MasAllaDeEstaVida.ppl  →  Mas Alla De Esta Vida
+
+083  TE AMO, TE AMO MI SEÑOR  [PDF p. 33]
+     YA DISPONIBLE   TeAmoTeAmoMiSeñor.ppl  →  Te Amo Te Amo Mi Señor
+
+084  SOY BAUTIZADO  [PDF p. 33]
+     YA DISPONIBLE   SoyBautizado.ppl  →  Soy Bautizado
+
+085  NO CODICIES VANIDADES  [PDF p. 34]
+     YA DISPONIBLE   NoCodiciesVanidades.ppl  →  No Codicies Vanidades
+
+086  COMO UN AVE QUE VUELA  [PDF p. 34]
+     YA DISPONIBLE   ComoUnAveQueVuela.ppl  →  Como Un Ave Que Vuela
+
+087  MAS ALLA DE LA CORTINA  [PDF p. 34]
+     YA DISPONIBLE   MasAlláDeLaCortinaDelTiempo.ppl  →  Mas Allá De La Cortina Del Tiempo
+
+088  MIRA QUE HORA ES  [PDF p. 34]
+     YA DISPONIBLE   MiraQuéHoraEs.ppl  →  Mira Qué Hora Es
+
+089  NO TE OLVIDES MI HERMANO  [PDF p. 35]
+     YA DISPONIBLE   NoTeOlvidesMiHermano.ppl  →  No Te Olvides Mi Hermano
+
+090  EN TIERRA SANTA PARADO ESTOY  [PDF p. 35]
+     YA DISPONIBLE   EnTierraSantaParadoEstoy.ppl  →  En Tierra Santa Parado Estoy
+
+091  ES ESTE MI TIEMPO  [PDF p. 35]
+     YA DISPONIBLE   EsEsteMiTiempo.ppl  →  Es Este Mi Tiempo
+
+092  ALELUYA, ALELUYA  [PDF p. 35]
+     YA DISPONIBLE   YoHeSidoCreadoParaLaGloriaDeDios.ppl  →  Yo He Sido Creado Para La Gloria De Dios
+
+093  CREO EN ESA TIERRA PROMETIDA  [PDF p. 35]
+     YA DISPONIBLE   CreoEnEsaTierraPrometida.ppl  →  Creo En Esa Tierra Prometida
+
+094  LLÉNAME SEÑOR  [PDF p. 36]
+     YA DISPONIBLE   LlenameSeñor.ppl  →  Llename Señor
+
+095  ESTOY CONFIANDO EN TI  [PDF p. 36]
+     YA DISPONIBLE   EstoyConfiandoEnTi.ppl  →  Estoy Confiando En Ti
+
+096  CRUZARE LA FRONTERA  [PDF p. 36]
+     YA DISPONIBLE   CruzareLaFrontera.ppl  →  Cruzare La Frontera
+
+097  COMO ENOC  [PDF p. 36]
+     YA DISPONIBLE   ComoEnoc.ppl  →  Como Enoc
+
+098  ORA POR MI  [PDF p. 36]
+     YA DISPONIBLE   OraPorMi.ppl  →  Ora Por Mi
+
+099  PADRE, AYÚDAME  [PDF p. 37]
+     YA DISPONIBLE   PadreAyúdame.ppl  →  Padre Ayúdame
+
+100  CUAN AGRADECIDO ESTOY  [PDF p. 37]
+     YA DISPONIBLE   CuanAgradecidoEstoy.ppl  →  Cuan Agradecido Estoy
+
+101  ME SIENTO BIEN EN ESTA NOCHE  [PDF p. 37]
+     YA DISPONIBLE   MeSientoBienEnEstaNoche.ppl  →  Me Siento Bien En Esta Noche
+
+102  VOLVERE AL EDEN  [PDF p. 37]
+     YA DISPONIBLE   VolvereAlEden.ppl  →  Volvere Al Eden
+
+103  SE JESUS SEÑOR DE MI  [PDF p. 37]
+     YA DISPONIBLE   SeJesusSenorDeMi.ppl  →  Se Jesus Senor De Mi
+
+104  RESUCITO  [PDF p. 38]
+     YA DISPONIBLE   Resucito.ppl  →  Resucito
+
+105  BUSQUE A JEHOVA  [PDF p. 38]
+     YA DISPONIBLE   BusqueAJehova.ppl  →  Busque A Jehova
+
+106  CAMINANDO SIEMPRE  [PDF p. 38]
+     YA DISPONIBLE   CaminandoSiempre.ppl  →  Caminando Siempre
+
+107  DIA DE VICTORIA  [PDF p. 38]
+     YA DISPONIBLE   VeoUnCordero.ppl  →  Veo Un Cordero
+
+108  JUNTO A TI SEÑOR  [PDF p. 38]
+     YA DISPONIBLE   JuntoATiSenor.ppl  →  Junto A Ti Senor
+
+109  MI CORAZON LE ALABA  [PDF p. 39]
+     YA DISPONIBLE   MiCorazonLeAlaba.ppl  →  Mi Corazon Le Alaba
+
+110  YO DORMIA  [PDF p. 39]
+     YA DISPONIBLE   YoDormia.ppl  →  Yo Dormia
+
+111  GRACIAS TE DOY SEÑOR JESUS  [PDF p. 39]
+     YA DISPONIBLE   GraciasTeDoySeñorJesus.ppl  →  Gracias Te Doy Señor Jesus
+
+112  CUANDO AQUI MI OBRA TERMINE YA  [PDF p. 39]
+     YA DISPONIBLE   CuandoAquiMiObraTermineYa.ppl  →  Cuando Aqui Mi Obra Termine Ya
+
+113  TU ESPIRITU ME SOSTENDRA  [PDF p. 39]
+     YA DISPONIBLE   TuEspírituMeSostendrá.ppl  →  Tu Espíritu Me Sostendrá
+
+114  MI CORAZON OH DIOS  [PDF p. 40]
+     YA DISPONIBLE   MiCorazonOhDios.ppl  →  Mi Corazon Oh Dios
+
+115  AMANECE LLEGA EL DIA  [PDF p. 40]
+     YA DISPONIBLE   AmaneceLlegaElDia.ppl  →  Amanece Llega El Dia
+
+116  DE REGRESO A CASA VOY  [PDF p. 40]
+     YA DISPONIBLE   DeRegresoACasaVoy.ppl  →  De Regreso A Casa Voy
+
+117  EL PILAR DE FUEGO  [PDF p. 40]
+     YA DISPONIBLE   ElPilarDeFuego.ppl  →  El Pilar De Fuego
+
+118  ES LA UNCION  [PDF p. 40]
+     YA DISPONIBLE   EsLaUncion.ppl  →  Es La Uncion
+
+119  SANTO ESPIRITU DESCIENDE  [PDF p. 41]
+     YA DISPONIBLE   SantoEspirituDesciende.ppl  →  Santo Espiritu Desciende
+
+120  MARAVILLOSO ES  [PDF p. 41]
+     YA DISPONIBLE   MaravillosoEs.ppl  →  Maravilloso Es
+
+121  ME HIRIO EL PECADO  [PDF p. 41]
+     YA DISPONIBLE   MeHirioElPecado.ppl  →  Me Hirio El Pecado
+
+122  ROCA DE LA ETERNIDAD  [PDF p. 41]
+     YA DISPONIBLE   RocaDeLaEternidadFuisteAbiertaTuPorMi.ppl  →  Roca De La Eternidad(Fuiste Abierta Tu Por Mi)
+
+123  CRISTO ESTA CONMIGO  [PDF p. 41]
+     YA DISPONIBLE   CristoEstaConmigo.ppl  →  Cristo Esta Conmigo
+
+124  TRABAJAD, TRABAJAD  [PDF p. 42]
+     YA DISPONIBLE   TrabajadTrabajad.ppl  →  Trabajad, Trabajad
+
+125  SEMBRARE LA SIMIENTE PRECIOSA  [PDF p. 42]
+     YA DISPONIBLE   SembrareLaSimientePreciosa.ppl  →  Sembrare La Simiente Preciosa
+
+126  CRECER Y VIVIR  [PDF p. 42]
+     YA DISPONIBLE   CrecerYVivir.ppl  →  Crecer Y Vivir
+
+127  NADA IMPEDIRA  [PDF p. 42]
+     YA DISPONIBLE   NadaImpedira.ppl  →  Nada Impedira
+
+128  EL AMOR DE CRISTO  [PDF p. 42]
+     YA DISPONIBLE   ElAmorDeCristo.ppl  →  El Amor De Cristo
+
+129  POR ESO ESTOY AQUI  [PDF p. 43]
+     YA DISPONIBLE   PorEsoEstoyAqui.ppl  →  Por Eso Estoy Aqui
+
+130  CERCA YA ESTA  [PDF p. 43]
+     YA DISPONIBLE   CercaYaEsta.ppl  →  Cerca Ya Esta
+
+131  A DIOS SEA LA GLORIA  [PDF p. 43]
+     YA DISPONIBLE   ADiosSeaLaGloria.ppl  →  A Dios Sea La Gloria
+
+132  GLORIA, GLORIA ALELUYA  [PDF p. 43]
+     YA DISPONIBLE   GloriaGloriaAleluya.ppl  →  Gloria Gloria Aleluya
+
+133  PARA TU GLORIA  [PDF p. 44]
+     YA DISPONIBLE   ParaTuGloria.ppl  →  Para Tu Gloria
+
+134  ANGELES  [PDF p. 44]
+     YA DISPONIBLE   Angeles.ppl  →  Angeles
+
+135  NAVIDAD  [PDF p. 44]
+     YA DISPONIBLE   Navidad.ppl  →  Navidad
+
+136  HABRA EN EL CIELO  [PDF p. 44]
+     YA DISPONIBLE   FiestaDeLosVencedores.ppl  →  Fiesta De Los Vencedores
+
+137  CARACTER NO ES UN DON  [PDF p. 44]
+     YA DISPONIBLE   CaracterNoEsUnDon.ppl  →  Caracter No Es Un Don
+
+138  ALELUYA GLORIA ALELUYA  [PDF p. 44]
+     YA DISPONIBLE   AleluyaGloriaAleluya.ppl  →  Aleluya Gloria Aleluya
+
+139  DOS OMNIPOTENCIAS  [PDF p. 45]
+     YA DISPONIBLE   DosOmnipotencias.ppl  →  Dos Omnipotencias
+
+140  TAN CERCA DE MI  [PDF p. 45]
+     YA DISPONIBLE   TanCercaDeMi.ppl  →  Tan Cerca De Mi
+
+141  AÑOS HAN PASADO YA  [PDF p. 45]
+     YA DISPONIBLE   MasAunEstoyAqui.ppl  →  Mas Aun Estoy Aqui
+
+142  HERMANO EL VALOR DE UN ALMA  [PDF p. 45]
+     YA DISPONIBLE   HermanoElValorDeUnAlma.ppl  →  Hermano El Valor De Un Alma
+
+143  TIERRA DE LIBERTAD  [PDF p. 46]
+     YA DISPONIBLE   TierraDeLibertad.ppl  →  Tierra De Libertad
+
+144  NECESITO MÁS DE TI  [PDF p. 46]
+     YA DISPONIBLE   NecesitoMásDeTi.ppl  →  Necesito Más De Ti
+
+145  TENGO MIL MOTIVOS  [PDF p. 46]
+     YA DISPONIBLE   TengoMilMotivos.ppl  →  Tengo Mil Motivos
+
+146  YO SE QUE JESUS  [PDF p. 46]
+     YA DISPONIBLE   YoSeQueJesusMeAmaDeVerdad.ppl  →  Yo Se Que Jesus Me Ama De Verdad
+
+147  DANOS TU GRACIA Y AMOR  [PDF p. 46]
+     YA DISPONIBLE   DanosTuGraciaYAmor.ppl  →  Danos Tu Gracia Y Amor
+
+148  DI LA PALABRA SEÑOR  [PDF p. 47]
+     YA DISPONIBLE   DiLaPalabraSeñor.ppl  →  Di La Palabra Señor
+
+149  COMO EL AGUILA  [PDF p. 47]
+     YA DISPONIBLE   ComoElAguila.ppl  →  Como El Aguila
+
+150  CUANDO MÁS  [PDF p. 47]
+     YA DISPONIBLE   CuandoMás.ppl  →  Cuando Más
+
+151  SU BANDERA  [PDF p. 47]
+     YA DISPONIBLE   SuBanderaNoFueEnVano.ppl  →  Su Bandera(No Fue En Vano)
+
+152  EL ÁNGEL SELLADOR  [PDF p. 48]
+     YA DISPONIBLE   ElAngelSellador.ppl  →  El Angel Sellador
+
+153  LIBRE SOY  [PDF p. 48]
+     YA DISPONIBLE   LibreSoy.ppl  →  Libre Soy
+
+154  JESUS ES MI REY SOBERANO  [PDF p. 48]
+     YA DISPONIBLE   JesusEsMiReySoberano.ppl  →  Jesus Es Mi Rey Soberano
+
+155  PECADOR SIN ESPERANZA  [PDF p. 48]
+     YA DISPONIBLE   PecadorSinEsperanza.ppl  →  Pecador Sin Esperanza
+
+156  ¡OH, TU FIDELIDAD!  [PDF p. 48]
+     YA DISPONIBLE   OhTuFidelidad.ppl  →  Oh Tu Fidelidad
+
+157  DE JESUS EL NOMBRE INVOCA  [PDF p. 49]
+     YA DISPONIBLE   DeJesusElNombreInvoca.ppl  →  De Jesus El Nombre Invoca
+
+158  MI EXPRESION FAVORITA  [PDF p. 49]
+     YA DISPONIBLE   MiExpresionFavorita.ppl  →  Mi Expresion Favorita
+
+159  UNANIMES JUNTO A LA CRUZ  [PDF p. 49]
+     YA DISPONIBLE   UnanimesJuntoALaCruz.ppl  →  Unanimes Junto A La Cruz
+
+160  PERTENEZCO A TI SEÑOR JESÚS  [PDF p. 49]
+     YA DISPONIBLE   PertenezcoATiSenorJesús.ppl  →  Pertenezco A Ti Senor Jesús
+
+161  AL CORDERO PROMETO LEALTAD  [PDF p. 50]
+     YA DISPONIBLE   AlCorderoPrometoLealtad.ppl  →  Al Cordero Prometo Lealtad
+
+162  AMADO DE MI ALMA  [PDF p. 50]
+     YA DISPONIBLE   AmadoDeMiAlma.ppl  →  Amado De Mi Alma
+
+163  CORDERO ENSANGRENTADO  [PDF p. 50]
+     YA DISPONIBLE   CorderoEnsangrentado.ppl  →  Cordero Ensangrentado
+
+164  CUANDO ESTE DRAMA TERMINE  [PDF p. 51]
+     YA DISPONIBLE   CuandoEsteDramaTermine.ppl  →  Cuando Este Drama Termine
+
+165  CUANDO LLEGUE LA ALBORADA  [PDF p. 51]
+     CREADA          CuandoLlegueLaAlborada.ppl  →  Cuando Llegue La Alborada
+
+166  FUE POR MI  [PDF p. 51]
+     CREADA          FuePorMi.ppl  →  Fue Por Mi
+
+167  SIENTO EL JALON  [PDF p. 51]
+     CREADA          SientoElJalon.ppl  →  Siento El Jalon
+
+168  MI DIA EN EL CALVARIO  [PDF p. 52]
+     YA DISPONIBLE   MiDiaEnElCalvario.ppl  →  Mi Dia En El Calvario
+
+169  LEVANTATE Y ALZATE OH JERUSALEN  [PDF p. 52]
+     CREADA          LevantateYAlzateOhJerusalen.ppl  →  Levantate Y Alzate Oh Jerusalen
+
+170  UN DIA TODO ACABARA  [PDF p. 52]
+     YA DISPONIBLE   SeñorAquíTeEsperoFiel.ppl  →  Señor Aquí Te Espero Fiel
+
+171  YO QUIERO VOLAR  [PDF p. 52]
+     CREADA          YoQuieroVolar.ppl  →  Yo Quiero Volar
+
+172  EL QUE HABITA AL ABRIGO DE DIOS  [PDF p. 53]
+     CREADA          ElQueHabitaAlAbrigoDeDios.ppl  →  El Que Habita Al Abrigo De Dios
+
+173  ENTENDEREMOS NUESTRAS ANGUSTIAS  [PDF p. 53]
+     CREADA          EntenderemosNuestrasAngustias.ppl  →  Entenderemos Nuestras Angustias
+
+174  EL PELEA POR TI  [PDF p. 53]
+     YA DISPONIBLE   ElPeleaPorMí.ppl  →  El Pelea Por Mí
+
+175  SOLO CREED  [PDF p. 53]
+     YA DISPONIBLE   SoloCreed.ppl  →  Solo Creed
+
+176  UNA MAÑANA  [PDF p. 53]
+     YA DISPONIBLE   UnaMañanaPorSuNoviaDiosVendra.ppl  →  Una Mañana Por Su Novia Dios Vendra
+
+177  OH ALELUYA  [PDF p. 53]
+     YA DISPONIBLE   SacudeElPolvo.ppl  →  Sacude El Polvo
+
+178  BRILLA EN TU LUGAR  [PDF p. 54]
+     CREADA          BrillaEnTuLugar.ppl  →  Brilla En Tu Lugar
+     BRILLA EN EL SITIO.ppl contiene el coro. El himnario añade tres estrofas.
+
+179  EL DIA DE REDENCION  [PDF p. 54]
+     CREADA          ElDiaDeRedencion.ppl  →  El Dia De Redencion
+
+180  HAZ TU PALABRA NACER  [PDF p. 54]
+     CREADA          HazTuPalabraNacerHimnario180.ppl  →  Haz Tu Palabra Nacer (Himnario 180)
+     HAZ TU PALABRA NACER.ppl contiene el coro. El himnario añade dos estrofas.
+
+181  NO ZOZOBRARA  [PDF p. 54]
+     CREADA          NoZozobrara.ppl  →  No Zozobrara
+
+182  ES NOCHE DE NAVIDAD  [PDF p. 55]
+     CREADA          EsNocheDeNavidad.ppl  →  Es Noche De Navidad
+
+183  QUE BONITO SEÑOR  [PDF p. 55]
+     CREADA          QueBonitoSeñor.ppl  →  Que Bonito Señor
+
+184  YO SE QUE MI REDENTOR VIVE  [PDF p. 55]
+     YA DISPONIBLE   YoSéQueMiRedentorVive.ppl  →  Yo Sé Que Mi Redentor Vive
+
+185  YA VIENE LA MAÑANA  [PDF p. 55]
+     YA DISPONIBLE   LaProfesiaSeHaCumplido.ppl  →  La Profesia Se Ha Cumplido
+
+186  BIENVENIDOS AL MONTE DE SION  [PDF p. 56]
+     CREADA          BienvenidosAlMonteDeSion.ppl  →  Bienvenidos Al Monte De Sion
+
+187  DAME UNA NUEVA UNCION  [PDF p. 56]
+     CREADA          DameUnaNuevaUncion.ppl  →  Dame Una Nueva Uncion
+
+188  LA NUBE  [PDF p. 56]
+     CREADA          LaNube.ppl  →  La Nube
+
+189  VOY A ADORAR AL SALVADOR  [PDF p. 56]
+     CREADA          VoyAAdorarAlSalvador.ppl  →  Voy A Adorar Al Salvador
+
+190  TOMA A DIOS EN SU PALABRA  [PDF p. 57]
+     CREADA          TomaADiosEnSuPalabra.ppl  →  Toma A Dios En Su Palabra
+
+191  REGALO DE DIOS A HATTIE WRIGHT  [PDF p. 57]
+     CREADA          RegaloDeDiosAHattieWright.ppl  →  Regalo De Dios A Hattie Wright
+
+192  JERUSALEN  [PDF p. 57]
+     CREADA          Jerusalen.ppl  →  Jerusalen
+
+193  ANHELO PRONTO IR A MI HOGAR  [PDF p. 57]
+     YA DISPONIBLE   AnheloProntoIrAMiHogar.ppl  →  Anhelo Pronto Ir A Mi Hogar
+
+194  QUIEN ES POR NOSOTROS  [PDF p. 57]
+     CREADA          QuienEsPorNosotros.ppl  →  Quien Es Por Nosotros
+
+195  A COMBATIR  [PDF p. 58]
+     CREADA          ACombatir.ppl  →  A Combatir
+
+196  MI PAZ ESTA EN DIOS  [PDF p. 58]
+     CREADA          MiPazEstaEnDios.ppl  →  Mi Paz Esta En Dios
+
+197  ME HA TOCADO  [PDF p. 58]
+     CREADA          MeHaTocado.ppl  →  Me Ha Tocado
+
+198  HUBO UN HOMBRE UNA VEZ  [PDF p. 58]
+     YA DISPONIBLE   AlfombraDeGracia.ppl  →  Alfombra De Gracia
+
+199  MI FE EN EL  [PDF p. 59]
+     YA DISPONIBLE   MiFeEnEl.ppl  →  Mi Fe En El
+
+200  MAS CERCA OH DIOS DE TI  [PDF p. 59]
+     CREADA          MasCercaOhDiosDeTi.ppl  →  Mas Cerca Oh Dios De Ti
+
+201  POR TI OH CRISTO  [PDF p. 59]
+     CREADA          PorTiOhCristo.ppl  →  Por Ti Oh Cristo
+
+202  CRISTO ES NUESTRO JEFE  [PDF p. 59]
+     CREADA          CristoEsNuestroJefe.ppl  →  Cristo Es Nuestro Jefe
+
+203  ALABARE A DIOS  [PDF p. 59]
+     CREADA          AlabareADios.ppl  →  Alabare A Dios
+
+204  TU BONDAD SEÑOR ES INFINITA  [PDF p. 60]
+     CREADA          TuBondadSeñorEsInfinita.ppl  →  Tu Bondad Señor Es Infinita
+
+205  MANEJANDO POR EL VALLE  [PDF p. 60]
+     CREADA          ManejandoPorElValle.ppl  →  Manejando Por El Valle
+     La biblioteca contiene los coros por separado. El himnario incluye estrofas propias y los tres coros en una canción.
+
+206  ALCANCE SALVACION  [PDF p. 60]
+     CREADA          AlcanceSalvacion.ppl  →  Alcance Salvacion
+
+207  QUIEN ME DIESE  [PDF p. 60]
+     CREADA          QuienMeDiese.ppl  →  Quien Me Diese
+
+208  HAY UNA SENDA  [PDF p. 61]
+     CREADA          HayUnaSenda.ppl  →  Hay Una Senda
+
+209  UN DIA ORANDO  [PDF p. 61]
+     CREADA          UnDiaOrando.ppl  →  Un Dia Orando
+
+210  LIRIO DE LOS VALLES  [PDF p. 61]
+     CREADA          LirioDeLosValles.ppl  →  Lirio De Los Valles
+
+211  HOY DIA QUE SOY CRISTIANO  [PDF p. 61]
+     CREADA          HoyDiaQueSoyCristiano.ppl  →  Hoy Dia Que Soy Cristiano
+
+212  REGOCIJATE  [PDF p. 62]
+     CREADA          Regocijate.ppl  →  Regocijate
+
+213  SI TU DELICIA ESTA EN EL  [PDF p. 62]
+     CREADA          SiTuDeliciaEstaEnEl.ppl  →  Si Tu Delicia Esta En El
+
+214  CONFIO EN TI  [PDF p. 62]
+     CREADA          ConfioEnTi.ppl  →  Confio En Ti
+
+215  CARIÑOSO SALVADOR  [PDF p. 62]
+     CREADA          CariñosoSalvador.ppl  →  Cariñoso Salvador
+
+216  CAMINARE ESTE SENDERO  [PDF p. 63]
+     YA DISPONIBLE   CaminareEsteSendero.ppl  →  Caminare Este Sendero
+
+217  QUIEN ME PUEDE DAR PERDON  [PDF p. 63]
+     YA DISPONIBLE   SoloDeJesusLaSangre.ppl  →  Solo De Jesus La Sangre
+     El mismo himno con diferencias de traducción en algunas estrofas.
+
+218  VENGO A TI SEÑOR  [PDF p. 63]
+     CREADA          VengoATiSeñor.ppl  →  Vengo A Ti Señor
+
+219  NO TENGO CUIDADO  [PDF p. 63]
+     CREADA          NoTengoCuidado.ppl  →  No Tengo Cuidado
+
+220  ANDABA YO SIN PAZ  [PDF p. 64]
+     CREADA          AndabaYoSinPaz.ppl  →  Andaba Yo Sin Paz
+
+221  FIRME ESTARE  [PDF p. 64]
+     CREADA          FirmeEstare.ppl  →  Firme Estare
+
+222  MEJOR ES MI CRISTO  [PDF p. 64]
+     CREADA          MejorEsMiCristo.ppl  →  Mejor Es Mi Cristo
+
+223  ATRÁS EN LA HISTORIA  [PDF p. 64]
+     CREADA          AtrásEnLaHistoria.ppl  →  Atrás En La Historia
+
+224  ENGRANDECIDO SEA DIOS  [PDF p. 65]
+     CREADA          EngrandecidoSeaDios.ppl  →  Engrandecido Sea Dios
+
+225  EL ANHELO ARDIENTE  [PDF p. 65]
+     CREADA          ElAnheloArdiente.ppl  →  El Anhelo Ardiente
+
+226  CAMINANDO VOY  [PDF p. 65]
+     CREADA          CaminandoVoy.ppl  →  Caminando Voy
+
+227  HABRA EN EL AIRE  [PDF p. 65]
+     CREADA          HabraEnElAire.ppl  →  Habra En El Aire
+
+228  CUANDO VEO QUE YA ES EL FIN  [PDF p. 65]
+     CREADA          CuandoVeoQueYaEsElFin.ppl  →  Cuando Veo Que Ya Es El Fin
+
+229  ME LLAMARAS  [PDF p. 66]
+     CREADA          MeLlamaras.ppl  →  Me Llamaras
+
+230  TU ERES MI REFUGIO  [PDF p. 66]
+     CREADA          TuEresMiRefugio.ppl  →  Tu Eres Mi Refugio
+
+231  HASTA EL FIN  [PDF p. 66]
+     YA DISPONIBLE   HastaElFin.ppl  →  Hasta El Fin
+
+232  FUE SU AMOR  [PDF p. 66]
+     YA DISPONIBLE   AntesQueHubieraLuz.ppl  →  Antes Que Hubiera Luz
+
+233  UN HOMBRE CAMINO  [PDF p. 67]
+     CREADA          UnHombreCamino.ppl  →  Un Hombre Camino
+
+234  SEÑOR TE ESPERO  [PDF p. 67]
+     YA DISPONIBLE   HayUnPoderEnAlgunLugar.ppl  →  Hay Un Poder En Algun Lugar
+
+235  YO LE AMO  [PDF p. 67]
+     YA DISPONIBLE   YoLeAmo.ppl  →  Yo Le Amo
+
+236  QUE DESCIENDA  [PDF p. 67]
+     CREADA          QueDescienda.ppl  →  Que Descienda
+
+237  CRISTO TE AMO  [PDF p. 67]
+     CREADA          CristoTeAmo.ppl  →  Cristo Te Amo
+
+238  DIGNO DE LOOR  [PDF p. 67]
+     YA DISPONIBLE   DignoDeLoor.ppl  →  Digno De Loor
+
+239  PARA ADORAR A DIOS  [PDF p. 67]
+     CREADA          ParaAdorarADios.ppl  →  Para Adorar A Dios
+
+240  TE AMO OH JEHOVA (SALMO 18)  [PDF p. 67]
+     YA DISPONIBLE   TeAmoOhJehova.ppl  →  Te Amo Oh Jehova
+
+241  PORQUE LOS MONTES  [PDF p. 68]
+     CREADA          PorqueLosMontes.ppl  →  Porque Los Montes
+
+242  HASTA QUE NOS ENCONTREMOS  [PDF p. 68]
+     CREADA          HastaQueNosEncontremos.ppl  →  Hasta Que Nos Encontremos
+
+243  SI HAY UN ABISMO CLAMANDO  [PDF p. 68]
+     CREADA          SiHayUnAbismoClamando.ppl  →  Si Hay Un Abismo Clamando
+
+244  GRACIAS PADRE  [PDF p. 68]
+     CREADA          GraciasPadre.ppl  →  Gracias Padre
+
+245  DIGNO EL CORDERO  [PDF p. 68]
+     CREADA          DignoElCordero.ppl  →  Digno El Cordero
+
+246  YO TE ALABARE SEÑOR  [PDF p. 68]
+     CREADA          YoTeAlabareSeñor.ppl  →  Yo Te Alabare Señor
+
+247  DAREMOS LA GLORIA A JESUS  [PDF p. 68]
+     CREADA          DaremosLaGloriaAJesus.ppl  →  Daremos La Gloria A Jesus
+
+248  ¡OH! SI ES CRISTO  [PDF p. 68]
+     CREADA          OhSiEsCristo.ppl  →  ¡Oh! Si Es Cristo
+
+249  LO IMPOSIBLE PARA DIOS  [PDF p. 68]
+     CREADA          LoImposibleParaDios.ppl  →  Lo Imposible Para Dios
+
+250  TOMADO DE LA MANO CON EL  [PDF p. 68]
+     CREADA          TomadoDeLaManoConEl.ppl  →  Tomado De La Mano Con El
+
+251  POR TODO LUGAR  [PDF p. 68]
+     CREADA          PorTodoLugar.ppl  →  Por Todo Lugar
+
+252  ES LA VIDA TRAS EL NOMBRE  [PDF p. 69]
+     CREADA          EsLaVidaTrasElNombre.ppl  →  Es La Vida Tras El Nombre
+
+253  EN SANTIDAD ADORARE  [PDF p. 69]
+     YA DISPONIBLE   EnSantidadAdorare.ppl  →  En Santidad Adorare
+
+254  TE ADORAMOS JESUCRISTO  [PDF p. 69]
+     CREADA          TeAdoramosJesucristo.ppl  →  Te Adoramos Jesucristo
+
+255  SANTO, SANTO, ERES SEÑOR  [PDF p. 69]
+     YA DISPONIBLE   SantoSantoEresSeñor.ppl  →  Santo Santo, Eres Señor
+
+256  CUAN BELLO ES EL SEÑOR  [PDF p. 69]
+     YA DISPONIBLE   CuanBelloEsEl.ppl  →  Cuan Bello Es El
+
+257  SOY UN VENCEDOR  [PDF p. 69]
+     YA DISPONIBLE   SoyUnVencedor.ppl  →  Soy Un Vencedor
+
+258  TENGO MI LIBERTAD  [PDF p. 69]
+     CREADA          TengoMiLibertad.ppl  →  Tengo Mi Libertad
+
+259  VOY A SUBIR  [PDF p. 69]
+     CREADA          VoyASubir.ppl  →  Voy A Subir
+
+260  DIOS ESTA AQUI  [PDF p. 69]
+     CREADA          DiosEstaAquiHimnario260.ppl  →  Dios Esta Aqui (Himnario 260)
+     La entrada con «qué precioso» solo contiene el título. La otra canción homónima tiene una letra distinta.
+
+261  SOY BARRO NADA,  [PDF p. 69]
+     YA DISPONIBLE   SoyBarroNadaMasSeñor.ppl  →  Soy Barro Nada Mas Señor
+
+262  CRISTO VIVE HOY  [PDF p. 70]
+     CREADA          CristoViveHoy.ppl  →  Cristo Vive Hoy
+
+263  ESTOY ALEGRE, ALEGRE  [PDF p. 70]
+     CREADA          EstoyAlegreAlegre.ppl  →  Estoy Alegre, Alegre
+
+264  ¿COMO ES POSIBLE?  [PDF p. 70]
+     CREADA          ComoEsPosible.ppl  →  ¿Como Es Posible?
+
+265  CRISTO ROMPE LAS CADENAS  [PDF p. 70]
+     CREADA          CristoRompeLasCadenas.ppl  →  Cristo Rompe Las Cadenas
+
+266  BENDITO SEA JEHOVA  [PDF p. 70]
+     CREADA          BenditoSeaJehovaHimnario266.ppl  →  Bendito Sea Jehova (Himnario 266)
+     BENDITO SEA JEHOVA.ppl solo contiene el título. Se añadió la versión con letra.
+
+267  FIELES LE SEREMOS  [PDF p. 70]
+     CREADA          FielesLeSeremos.ppl  →  Fieles Le Seremos
+
+268  YO ANHELO A CRISTO  [PDF p. 70]
+     CREADA          YoAnheloACristo.ppl  →  Yo Anhelo A Cristo
+
+269  ADOREMOS A DIOS  [PDF p. 70]
+     CREADA          AdoremosADios.ppl  →  Adoremos A Dios
+
+270  LE AMO  [PDF p. 70]
+     CREADA          LeAmo.ppl  →  Le Amo
+
+271  YO LE ALABARE  [PDF p. 70]
+     CREADA          YoLeAlabare.ppl  →  Yo Le Alabare
+
+272  TENGO UN LLAMADO ETERNO  [PDF p. 70]
+     CREADA          TengoUnLlamadoEterno.ppl  →  Tengo Un Llamado Eterno
+
+273  TE AMO SEÑOR  [PDF p. 71]
+     CREADA          TeAmoSeñor.ppl  →  Te Amo Señor
+
+274  SI LE ADORAMOS  [PDF p. 71]
+     YA DISPONIBLE   SiLeAdoramos.ppl  →  Si Le Adoramos
+
+275  GRACIAS CRISTO  [PDF p. 71]
+     CREADA          GraciasCristo.ppl  →  Gracias Cristo
+
+276  TANTO TE AMO SEÑOR  [PDF p. 71]
+     CREADA          TantoTeAmoSeñor.ppl  →  Tanto Te Amo Señor
+
+277  OH MIRA AL DULCE JESUS  [PDF p. 71]
+     YA DISPONIBLE   OhMiraAlDulceJesus.ppl  →  Oh Mira Al Dulce Jesus
+
+278  YO SOLO TENGO UN DIOS  [PDF p. 71]
+     CREADA          YoSoloTengoUnDios.ppl  →  Yo Solo Tengo Un Dios
+
+279  OH MAGNIFICA AL SEÑOR  [PDF p. 71]
+     CREADA          OhMagnificaAlSeñor.ppl  →  Oh Magnifica Al Señor
+
+280  MAS QUE TODO AQUI  [PDF p. 71]
+     CREADA          MasQueTodoAqui.ppl  →  Mas Que Todo Aqui
+
+281  HAZ TU PALABRA NACER  [PDF p. 71]
+     YA DISPONIBLE   HazTuPalabraNacer.ppl  →  Haz Tu Palabra Nacer
+
+282  ES LA VOZ DE MI AMADO  [PDF p. 71]
+     CREADA          EsLaVozDeMiAmado.ppl  →  Es La Voz De Mi Amado
+
+283  RENUÉVAME, SEÑOR JESUS  [PDF p. 71]
+     YA DISPONIBLE   RenuevameSeñorJesus.ppl  →  Renuevame Señor Jesus
+
+284  CONSÚMEME  [PDF p. 72]
+     YA DISPONIBLE   Consumeme.ppl  →  Consumeme
+
+285  ALABEMOS A NUESTRO DIOS  [PDF p. 72]
+     CREADA          AlabemosANuestroDios.ppl  →  Alabemos A Nuestro Dios
+
+286  ALELUYA, ALELUYA, ALELUYA  [PDF p. 72]
+     CREADA          AleluyaAleluyaAleluya.ppl  →  Aleluya, Aleluya, Aleluya
+
+287  SE QUE LE VERE  [PDF p. 72]
+     CREADA          SeQueLeVere.ppl  →  Se Que Le Vere
+
+288  ALABAD A NUESTRO DIOS  [PDF p. 72]
+     CREADA          AlabadANuestroDios.ppl  →  Alabad A Nuestro Dios
+
+289  CUANDO TE MIRO A TI  [PDF p. 72]
+     CREADA          CuandoTeMiroATi.ppl  →  Cuando Te Miro A Ti
+
+290  ALGUIEN CANTANDO ESTA  [PDF p. 72]
+     CREADA          AlguienCantandoEsta.ppl  →  Alguien Cantando Esta
+
+291  ARDE ESPIRITU, ARDE EN MI  [PDF p. 72]
+     CREADA          ArdeEspirituArdeEnMi.ppl  →  Arde Espiritu, Arde En Mi
+
+292  EL LIDER ESPIRITU SANTO  [PDF p. 72]
+     CREADA          ElLiderEspirituSanto.ppl  →  El Lider Espiritu Santo
+
+293  SANTO, SANTO ES EL SEÑOR  [PDF p. 72]
+     CREADA          SantoSantoEsElSeñorHimnario293.ppl  →  Santo, Santo Es El Señor (Himnario 293)
+
+294  YO VINE A ADORAR A DIOS  [PDF p. 73]
+     CREADA          YoVineAAdorarADios.ppl  →  Yo Vine A Adorar A Dios
+
+295  YO ME ALEGRE  [PDF p. 73]
+     CREADA          YoMeAlegre.ppl  →  Yo Me Alegre
+
+296  EL DIA LLEGO  [PDF p. 73]
+     CREADA          ElDiaLlego.ppl  →  El Dia Llego
+
+297  SANTO ESPIRITU LLENA MI VIDA  [PDF p. 73]
+     CREADA          SantoEspirituLlenaMiVida.ppl  →  Santo Espiritu Llena Mi Vida
+
+298  YO SOLO ANHELO SER COMO EL  [PDF p. 73]
+     CREADA          YoSoloAnheloSerComoEl.ppl  →  Yo Solo Anhelo Ser Como El
+
+299  LAS AGUAS DEL RIO DEL JORDAN  [PDF p. 73]
+     CREADA          LasAguasDelRioDelJordan.ppl  →  Las Aguas Del Rio Del Jordan
+
+300  LA PALABRA PODEROSA OBRA EN MI  [PDF p. 73]
+     CREADA          LaPalabraPoderosaObraEnMi.ppl  →  La Palabra Poderosa Obra En Mi
+
+301  CRISTO POR ADENTRO  [PDF p. 73]
+     CREADA          CristoPorAdentro.ppl  →  Cristo Por Adentro
+
+302  JESUS ES EL MISMO AYER Y HOY  [PDF p. 73]
+     CREADA          JesusEsElMismoAyerYHoy.ppl  →  Jesus Es El Mismo Ayer Y Hoy
+
+303  QUIERO CANTARLE A LA ANTIGUA  [PDF p. 73]
+     CREADA          QuieroCantarleALaAntigua.ppl  →  Quiero Cantarle A La Antigua
+
+304  LOS QUE ESPERAN EN JEHOVA  [PDF p. 73]
+     CREADA          LosQueEsperanEnJehova.ppl  →  Los Que Esperan En Jehova
+
+305  LA NUBE DE GLORIA SE MUEVE  [PDF p. 73]
+     CREADA          LaNubeDeGloriaSeMueve.ppl  →  La Nube De Gloria Se Mueve
+
+306  HEMOS VENIDO A ESTE LUGAR  [PDF p. 74]
+     CREADA          HemosVenidoAEsteLugar.ppl  →  Hemos Venido A Este Lugar
+
+307  HEME AQUI SEÑOR HEME AQUI  [PDF p. 74]
+     CREADA          HemeAquiSeñorHemeAqui.ppl  →  Heme Aqui Señor Heme Aqui
+
+308  OH GRAN MILAGRO  [PDF p. 74]
+     CREADA          OhGranMilagro.ppl  →  Oh Gran Milagro
+
+309  Y SI VIVIMOS PARA EL SEÑOR VIVIMOS  [PDF p. 74]
+     CREADA          YSiVivimosParaElSeñorVivimos.ppl  →  Y Si Vivimos Para El Señor Vivimos
+
+310  HAY PAZ, SI HAY PAZ  [PDF p. 74]
+     CREADA          HayPazSiHayPaz.ppl  →  Hay Paz, Si Hay Paz
+
+311  DIOS CUIDA DE SUS HIJOS  [PDF p. 74]
+     CREADA          DiosCuidaDeSusHijos.ppl  →  Dios Cuida De Sus Hijos
+
+312  HA LLEGADO EL TIEMPO  [PDF p. 74]
+     CREADA          HaLlegadoElTiempo.ppl  →  Ha Llegado El Tiempo
+
+313  SEÑOR PREPÁRAME  [PDF p. 74]
+     CREADA          SeñorPrepárame.ppl  →  Señor Prepárame
+
+314  HAZ DE MI VIDA UN REFLEJO DE TI  [PDF p. 74]
+     YA DISPONIBLE   HazDeMiVidaUnReflejoDeTi.ppl  →  Haz De Mi Vida Un Reflejo De Ti
+
+315  JESUS TE AMO  [PDF p. 74]
+     CREADA          JesusTeAmo.ppl  →  Jesus Te Amo
+
+316  ALABAD SU NOMBRE  [PDF p. 74]
+     CREADA          AlabadSuNombre.ppl  →  Alabad Su Nombre
+
+317  JESUS PAGO LA DEUDA TAL  [PDF p. 74]
+     CREADA          JesusPagoLaDeudaTal.ppl  →  Jesus Pago La Deuda Tal
+
+318  LOS REDIMIDOS SE JUNTAN AQUI  [PDF p. 75]
+     CREADA          LosRedimidosSeJuntanAqui.ppl  →  Los Redimidos Se Juntan Aqui
+
+319  MI DIOS PUEDE TODO HACER  [PDF p. 75]
+     CREADA          MiDiosPuedeTodoHacer.ppl  →  Mi Dios Puede Todo Hacer
+
+320  ALLA EN EL MONTE  [PDF p. 75]
+     CREADA          AllaEnElMonte.ppl  →  Alla En El Monte
+
+321  DAME UNA DOBLE PORCION  [PDF p. 75]
+     CREADA          DameUnaDoblePorcion.ppl  →  Dame Una Doble Porcion
+
+322  MI DIOS EN UN CARRUAJE  [PDF p. 75]
+     YA DISPONIBLE   MiDiosEnUnCarruaje.ppl  →  Mi Dios En Un Carruaje
+
+323  QUIERO ESTAR  [PDF p. 75]
+     CREADA          QuieroEstar.ppl  →  Quiero Estar
+
+324  CANTAD A JEHOVA CANTICO NUEVO  [PDF p. 75]
+     CREADA          CantadAJehovaCanticoNuevo.ppl  →  Cantad A Jehova Cantico Nuevo
+
+325  PODEROSO ES NUESTRO DIOS  [PDF p. 75]
+     CREADA          PoderosoEsNuestroDios.ppl  →  Poderoso Es Nuestro Dios
+
+326  EL DIA DEL RAPTO VIENE YA  [PDF p. 75]
+     CREADA          ElDiaDelRaptoVieneYa.ppl  →  El Dia Del Rapto Viene Ya
+
+327  MI ALMA DICE SI  [PDF p. 75]
+     CREADA          MiAlmaDiceSi.ppl  →  Mi Alma Dice Si
+
+328  MAS ALLA DEL PUENTE  [PDF p. 75]
+     CREADA          MasAllaDelPuente.ppl  →  Mas Alla Del Puente
+
+329  CUANDO LOS SANTOS MARCHEN YA  [PDF p. 76]
+     CREADA          CuandoLosSantosMarchenYa.ppl  →  Cuando Los Santos Marchen Ya
+
+330  UNA NUEVA CREACIÓN  [PDF p. 76]
+     CREADA          UnaNuevaCreación.ppl  →  Una Nueva Creación
+
+331  CRISTO HA TOMADO MI VIDA  [PDF p. 76]
+     CREADA          CristoHaTomadoMiVida.ppl  →  Cristo Ha Tomado Mi Vida
+
+332  ABRE NUESTROS OJOS  [PDF p. 76]
+     CREADA          AbreNuestrosOjos.ppl  →  Abre Nuestros Ojos
+
+333  PUEDO OIR TU VOZ LLAMÁNDOME  [PDF p. 76]
+     CREADA          PuedoOirTuVozLlamándome.ppl  →  Puedo Oir Tu Voz Llamándome
+
+334  TODO ES POSIBLE SI PUEDES CREER  [PDF p. 76]
+     CREADA          TodoEsPosibleSiPuedesCreer.ppl  →  Todo Es Posible Si Puedes Creer
+
+335  YO QUIERO MAS Y MAS DE CRISTO  [PDF p. 76]
+     CREADA          YoQuieroMasYMasDeCristo.ppl  →  Yo Quiero Mas Y Mas De Cristo
+
+336  OH EL ES DIOS  [PDF p. 76]
+     CREADA          OhElEsDios.ppl  →  Oh El Es Dios
+
+337  UN DIA COMO ESTE  [PDF p. 76]
+     CREADA          UnDiaComoEste.ppl  →  Un Dia Como Este
+
+338  JESUS EN MI  [PDF p. 76]
+     CREADA          JesusEnMi.ppl  →  Jesus En Mi
+
+339  YO QUIERO SER  [PDF p. 76]
+     CREADA          YoQuieroSer.ppl  →  Yo Quiero Ser
+
+340  A DIOS SEA LA GLORIA  [PDF p. 77]
+     YA DISPONIBLE   ADiosSeaLaGloria.ppl  →  A Dios Sea La Gloria
+
+341  DEJA QUE EL ROCIO DIVINO  [PDF p. 77]
+     CREADA          DejaQueElRocioDivino.ppl  →  Deja Que El Rocio Divino
+
+342  FIJA TUS OJOS EN CRISTO  [PDF p. 77]
+     CREADA          FijaTusOjosEnCristo.ppl  →  Fija Tus Ojos En Cristo
+
+343  SEÑOR TE NECESITO  [PDF p. 77]
+     CREADA          SeñorTeNecesito.ppl  →  Señor Te Necesito
+
+344  YO ESTOY CONFIANDO SEÑOR EN TI  [PDF p. 77]
+     CREADA          YoEstoyConfiandoSeñorEnTi.ppl  →  Yo Estoy Confiando Señor En Ti
+
+345  ESPIRITU SANTO  [PDF p. 77]
+     CREADA          EspirituSanto.ppl  →  Espiritu Santo
+
+346  UNA MAÑANA, EL ALETEAR  [PDF p. 77]
+     CREADA          UnaMañanaElAletear.ppl  →  Una Mañana, El Aletear
+
+347  CREEMOS SER TU PUEBLO  [PDF p. 77]
+     CREADA          CreemosSerTuPueblo.ppl  →  Creemos Ser Tu Pueblo
+
+348  EN EL NOMBRE DE JESUS  [PDF p. 77]
+     CREADA          EnElNombreDeJesus.ppl  →  En El Nombre De Jesus
+
+349  LOS HIJOS DE DIOS  [PDF p. 77]
+     CREADA          LosHijosDeDios.ppl  →  Los Hijos De Dios
+
+350  YO SE QUE DIOS  [PDF p. 77]
+     CREADA          YoSeQueDios.ppl  →  Yo Se Que Dios
+
+351  YO MARCHARE AL PASO  [PDF p. 77]
+     CREADA          YoMarchareAlPaso.ppl  →  Yo Marchare Al Paso
+
+352  GRANDE ES JEHOVA  [PDF p. 78]
+     CREADA          GrandeEsJehova.ppl  →  Grande Es Jehova
+
+353  YA SALIDO EL SOL  [PDF p. 78]
+     CREADA          YaSalidoElSolHimnario353.ppl  →  Ya Salido El Sol (Himnario 353)
+     YA SALIDO EL SOL.ppl tiene otra letra. Se conservaron las dos versiones por separado.
+
+354  MARCHO ADELANTE  [PDF p. 78]
+     CREADA          MarchoAdelante.ppl  →  Marcho Adelante
+
+355  LA PALABRA BENDITA DEL SEÑOR  [PDF p. 78]
+     CREADA          LaPalabraBenditaDelSeñor.ppl  →  La Palabra Bendita Del Señor
+
+356  CON MI JESUCRISTO  [PDF p. 78]
+     CREADA          ConMiJesucristo.ppl  →  Con Mi Jesucristo
+
+357  ALELUYA, ALELUYA  [PDF p. 78]
+     CREADA          AleluyaAleluyaHimnario357.ppl  →  Aleluya, Aleluya (Himnario 357)
+     Contiene un coro de «Aleluya, amén» diferente de las canciones homónimas de la biblioteca.
+
+358  MAS ALLA DE LAS NUBES YO IRE  [PDF p. 78]
+     CREADA          MasAllaDeLasNubesYoIre.ppl  →  Mas Alla De Las Nubes Yo Ire
+
+359  SI YO SUBIRE, OH GLORIA  [PDF p. 78]
+     CREADA          SiYoSubireOhGloria.ppl  →  Si Yo Subire, Oh Gloria
+
+360  MIRA LO QUE HIZO MI SEÑOR  [PDF p. 78]
+     CREADA          MiraLoQueHizoMiSeñor.ppl  →  Mira Lo Que Hizo Mi Señor
+
+361  YO TENGO LA VICTORIA  [PDF p. 78]
+     CREADA          YoTengoLaVictoria.ppl  →  Yo Tengo La Victoria
+
+362  GRACIA, GRACIA  [PDF p. 79]
+     CREADA          GraciaGracia.ppl  →  Gracia, Gracia
+
+363  OH, PADRE ÚNENOS  [PDF p. 79]
+     CREADA          OhPadreÚnenos.ppl  →  Oh, Padre Únenos
+
+364  CUAN HERMOSAS SON  [PDF p. 79]
+     CREADA          CuanHermosasSon.ppl  →  Cuan Hermosas Son
+
+365  SEÑOR TE ENTRONAMOS  [PDF p. 79]
+     CREADA          SeñorTeEntronamos.ppl  →  Señor Te Entronamos
+
+366  SI HAY UN RIO  [PDF p. 79]
+     CREADA          SiHayUnRio.ppl  →  Si Hay Un Rio
+
+367  SI A CRISTO TOCAR YO PUDIERA  [PDF p. 79]
+     CREADA          SiACristoTocarYoPudiera.ppl  →  Si A Cristo Tocar Yo Pudiera
+
+368  LA MEJOR ORACION ES AMAR  [PDF p. 79]
+     CREADA          LaMejorOracionEsAmar.ppl  →  La Mejor Oracion Es Amar
+
+369  TOCA A TU PUEBLO OTRA VEZ  [PDF p. 79]
+     CREADA          TocaATuPuebloOtraVez.ppl  →  Toca A Tu Pueblo Otra Vez
+
+370  OH VIENE YA  [PDF p. 79]
+     CREADA          OhVieneYa.ppl  →  Oh Viene Ya
+
+371  LLÉNAME SEÑOR, LLENA MI ALMA  [PDF p. 79]
+     CREADA          LlénameSeñorLlenaMiAlma.ppl  →  Lléname Señor, Llena Mi Alma
+
+372  SER COMO CRISTO  [PDF p. 79]
+     CREADA          SerComoCristoHimnario372.ppl  →  Ser Como Cristo (Himnario 372)
+
+373  DEJEMOS QUE EL CUMPLA  [PDF p. 79]
+     CREADA          DejemosQueElCumpla.ppl  →  Dejemos Que El Cumpla
+
+374  EL ES MI TODO AQUI  [PDF p. 79]
+     CREADA          ElEsMiTodoAqui.ppl  →  El Es Mi Todo Aqui
+
+375  SER COMO CRISTO  [PDF p. 80]
+     CREADA          SerComoCristoHimnario375.ppl  →  Ser Como Cristo (Himnario 375)
+
+376  INDIGNO TAN INDIGNO ERA YO  [PDF p. 80]
+     YA DISPONIBLE   IdignoTanIndignoEraYo.ppl  →  Idigno Tan Indigno Era Yo
+
+377  HEMOS VENIDO A ESCUCHAR A DIOS  [PDF p. 80]
+     CREADA          HemosVenidoAEscucharADios.ppl  →  Hemos Venido A Escuchar A Dios
+
+378  VOY CAMINO HACIA MI PUEBLO  [PDF p. 80]
+     YA DISPONIBLE   VoyCaminoHaciaMiPueblo.ppl  →  Voy Camino Hacia Mi Pueblo
+
+379  ESTOY MARCHANDO  [PDF p. 80]
+     YA DISPONIBLE   EstoyMarchando.ppl  →  Estoy Marchando
+
+380  EN AQUELLA GRAN CIUDAD  [PDF p. 80]
+     YA DISPONIBLE   EnAquellaGranCiudad.ppl  →  En Aquella Gran Ciudad
+
+381  MUY PRONTO YA  [PDF p. 80]
+     YA DISPONIBLE   MuyProntoYa.ppl  →  Muy Pronto Ya
+
+382  TODOS JUNTOS OTRA VEZ  [PDF p. 80]
+     YA DISPONIBLE   TodosJuntosOtraVez.ppl  →  Todos Juntos Otra Vez
+
+383  GLORIA, GLORIA, ALELUYA  [PDF p. 80]
+     YA DISPONIBLE   GloriaGloriaAleluyaVersión2.ppl  →  Gloria, Gloria, Aleluya (Versión 2)
+
+384  ES LA GRACIA  [PDF p. 80]
+     CREADA          EsLaGracia.ppl  →  Es La Gracia
+
+385  ¡OH! QUE GRANDE ES EL SEÑOR  [PDF p. 80]
+     CREADA          OhQueGrandeEsElSeñor.ppl  →  ¡Oh! Que Grande Es El Señor
+
+386  HOY YO SE VIVO ESTA  [PDF p. 81]
+     CREADA          HoyYoSeVivoEsta.ppl  →  Hoy Yo Se Vivo Esta
+
+387  USANDO LA FE  [PDF p. 81]
+     CREADA          UsandoLaFe.ppl  →  Usando La Fe
+
+388  SOMOS HIJOS DE NUESTRO PADRE  [PDF p. 81]
+     CREADA          SomosHijosDeNuestroPadre.ppl  →  Somos Hijos De Nuestro Padre
+
+389  DIOS LO PUEDE HACER  [PDF p. 81]
+     CREADA          DiosLoPuedeHacer.ppl  →  Dios Lo Puede Hacer
+
+390  CAMINARE EN LA LUZ  [PDF p. 81]
+     CREADA          CaminareEnLaLuz.ppl  →  Caminare En La Luz
+
+391  ES DIOS EN SIMPLICIDAD  [PDF p. 81]
+     CREADA          EsDiosEnSimplicidad.ppl  →  Es Dios En Simplicidad
+
+392  EL VIENTO SOPLA OTRA VEZ  [PDF p. 81]
+     CREADA          ElVientoSoplaOtraVez.ppl  →  El Viento Sopla Otra Vez
+
+393  JESUS ME AMA  [PDF p. 81]
+     CREADA          JesusMeAma.ppl  →  Jesus Me Ama
+
+394  DECIMOS AMEN, AMEN, AMEN  [PDF p. 81]
+     CREADA          DecimosAmenAmenAmen.ppl  →  Decimos Amen, Amen, Amen
+
+395  MI TIENDA YA LEVANTE  [PDF p. 81]
+     CREADA          MiTiendaYaLevante.ppl  →  Mi Tienda Ya Levante
+
+396  SON ESOS SIETE TRUENOS  [PDF p. 81]
+     CREADA          SonEsosSieteTruenos.ppl  →  Son Esos Siete Truenos
+
+397  NO SERE VENCIDO  [PDF p. 82]
+     YA DISPONIBLE   NoSereVencido.ppl  →  No Sere Vencido
+
+398  JESUS NUNCA FALLARÁ  [PDF p. 82]
+     YA DISPONIBLE   JesusNuncaFallara.ppl  →  Jesus Nunca Fallara
+
+399  YO ESPERO LA MAÑANA  [PDF p. 82]
+     YA DISPONIBLE   YoEsperoLaMañana.ppl  →  Yo Espero La Mañana
+
+400  QUIERO ESA FE DE ABRAHAM  [PDF p. 82]
+     YA DISPONIBLE   QuieroEsaFeDeAbraham.ppl  →  Quiero Esa Fe De Abraham
+
+401  ALABEMOS A JESUS  [PDF p. 82]
+     YA DISPONIBLE   AlabemosAJesus.ppl  →  Alabemos A Jesus
+
+402  SOLO A JESUCRISTO  [PDF p. 82]
+     YA DISPONIBLE   SoloAJesucristo.ppl  →  Solo A Jesucristo
+
+403  SUBE ACA, HIJO SUBE ACA  [PDF p. 82]
+     YA DISPONIBLE   SubeAcaHijoSubeAca.ppl  →  Sube Aca, Hijo Sube Aca
+
+404  DAME ESA FE ANTIGUA  [PDF p. 82]
+     YA DISPONIBLE   DameEsaFeAntigua.ppl  →  Dame Esa Fe Antigua
+
+405  YO LE AMO CADA DIA MAS  [PDF p. 83]
+     YA DISPONIBLE   YoLeAmoCadaDiaMas.ppl  →  Yo Le Amo Cada Dia Mas
+
+406  LA SANGRE ES POR MI  [PDF p. 83]
+     YA DISPONIBLE   LaSangreEsPorMi.ppl  →  La Sangre Es Por Mi
+
+407  HAY PODER, PODER  [PDF p. 83]
+     YA DISPONIBLE   HayPoderPoder.ppl  →  Hay Poder, Poder
+
+408  YO SE QUE ES LA SANGRE  [PDF p. 83]
+     YA DISPONIBLE   YoSeQueEsLaSangre.ppl  →  Yo Se Que Es La Sangre
+
+409  DIOS NO ESTA MUERTO  [PDF p. 83]
+     YA DISPONIBLE   DiosNoEstaMuerto.ppl  →  Dios No Esta Muerto
+
+410  ESTE ES EL DIA  [PDF p. 83]
+     YA DISPONIBLE   EsteEsElDia.ppl  →  Este Es El Dia
+
+411  SI PERSEVERAS HASTA EL FIN  [PDF p. 83]
+     YA DISPONIBLE   SiPerseverasHastaElFin.ppl  →  Si Perseveras Hasta El Fin
+
+412  MARAVILLOSO JESUS ES PARA MI  [PDF p. 83]
+     YA DISPONIBLE   MaravillosoJesusEsParaMi.ppl  →  Maravilloso Jesus Es Para Mi
+
+413  SOY DE EL,  [PDF p. 83]
+     YA DISPONIBLE   SoyDeEl.ppl  →  Soy De El
+
+414  SOMOS LOS HIJOS  [PDF p. 83]
+     YA DISPONIBLE   SomosLosHijos.ppl  →  Somos Los Hijos
+
+415  ESTA AQUI  [PDF p. 83]
+     YA DISPONIBLE   EstaAqui.ppl  →  Esta Aqui
+
+416  CUANDO AL CIELO LLEGUEMOS  [PDF p. 83]
+     YA DISPONIBLE   CuandoAlCieloLleguemos.ppl  →  Cuando Al Cielo Lleguemos
+
+417  DESPUES DE LA BATALLA  [PDF p. 83]
+     YA DISPONIBLE   DespuesDeLaBatalla.ppl  →  Despues De La Batalla
+
+418  ALABARE, ALABARE  [PDF p. 83]
+     CREADA          AlabareAlabare.ppl  →  Alabare, Alabare
+
+419  MANDA LA LLUVIA  [PDF p. 84]
+     CREADA          MandaLaLluvia.ppl  →  Manda La Lluvia
+
+420  ALABAD A JEHOVA  [PDF p. 84]
+     YA DISPONIBLE   AlabadAJehova.ppl  →  Alabad A Jehova
+
+421  TODO LO QUE RESPIRA  [PDF p. 84]
+     YA DISPONIBLE   TodoLoQueRespira.ppl  →  Todo Lo Que Respira
+
+422  YO PRESIENTO  [PDF p. 84]
+     YA DISPONIBLE   YoPresiento.ppl  →  Yo Presiento
+
+423  LLUVIAS CAERAN  [PDF p. 84]
+     CREADA          LluviasCaeran.ppl  →  Lluvias Caeran
+
+424  NO HAY DIOS  [PDF p. 84]
+     YA DISPONIBLE   NoHayDios.ppl  →  No Hay Dios
+
+425  CRISTO ES SIN IGUAL  [PDF p. 84]
+     CREADA          CristoEsSinIgual.ppl  →  Cristo Es Sin Igual
+
+426  EL CULTO DE HOY  [PDF p. 84]
+     CREADA          ElCultoDeHoy.ppl  →  El Culto De Hoy
+
+427  QUIERO MAS FUEGO AQUI  [PDF p. 84]
+     CREADA          QuieroMasFuegoAqui.ppl  →  Quiero Mas Fuego Aqui
+
+428  QUE GRANDE DICHA  [PDF p. 84]
+     CREADA          QueGrandeDicha.ppl  →  Que Grande Dicha
+
+429  FUEGO, FUEGO, FUEGO  [PDF p. 84]
+     CREADA          FuegoFuegoFuego.ppl  →  Fuego, Fuego, Fuego
+
+430  CIENTO VEINTE PENTECOSTES  [PDF p. 85]
+     CREADA          CientoVeintePentecostes.ppl  →  Ciento Veinte Pentecostes
+
+431  ALGO ESTA ENCENDIENDO  [PDF p. 85]
+     CREADA          AlgoEstaEncendiendo.ppl  →  Algo Esta Encendiendo
+
+432  DAME MI MONTE JOSUE  [PDF p. 85]
+     CREADA          DameMiMonteJosue.ppl  →  Dame Mi Monte Josue
+
+433  NO ME AVERGUENZO  [PDF p. 85]
+     CREADA          NoMeAverguenzo.ppl  →  No Me Averguenzo
+
+434  ESTA ALEGRIA  [PDF p. 85]
+     CREADA          EstaAlegria.ppl  →  Esta Alegria
+
+435  OH YO QUIERO VERLE  [PDF p. 85]
+     YA DISPONIBLE   VoyFelizAlDulceHogar.ppl  →  Voy Feliz Al Dulce Hogar
+
+436  MARAVILLOSO ES EL  [PDF p. 85]
+     CREADA          MaravillosoEsEl.ppl  →  Maravilloso Es El
+
+437  EN TODA MI VIDA  [PDF p. 85]
+     CREADA          EnTodaMiVida.ppl  →  En Toda Mi Vida
+
+438  PRONTO LA NOVIA  [PDF p. 85]
+     CREADA          ProntoLaNovia.ppl  →  Pronto La Novia
+
+439  PRONTO, PRONTO  [PDF p. 85]
+     CREADA          ProntoPronto.ppl  →  Pronto, Pronto
+
+440  GRITAREMOS EN LOS MONTES  [PDF p. 85]
+     CREADA          GritaremosEnLosMontes.ppl  →  Gritaremos En Los Montes
+
+441  DIOS TE ADORO CON EL ALMA  [PDF p. 85]
+     CREADA          DiosTeAdoroConElAlma.ppl  →  Dios Te Adoro Con El Alma
+
+442  ERES DIGNO  [PDF p. 86]
+     CREADA          EresDigno.ppl  →  Eres Digno
+
+443  GRACIA CAMBIO MI SER  [PDF p. 86]
+     CREADA          GraciaCambioMiSer.ppl  →  Gracia Cambio Mi Ser
+
+444  LEVANTAMOS NUESTRAS MANOS  [PDF p. 86]
+     CREADA          LevantamosNuestrasManos.ppl  →  Levantamos Nuestras Manos
+
+445  JESUS ESTA AQUI AHORA  [PDF p. 86]
+     CREADA          JesusEstaAquiAhora.ppl  →  Jesus Esta Aqui Ahora
+
+446  BENDECIDO, SOY BENDECIDO  [PDF p. 86]
+     YA DISPONIBLE   BendecidoSoyBendecido.ppl  →  Bendecido, Soy Bendecido
+
+447  DEJA ENTRAR EL SOL  [PDF p. 86]
+     YA DISPONIBLE   DejaEntrarElSol.ppl  →  Deja Entrar El Sol
+
+448  EL GOZO QUE YO TENGO  [PDF p. 86]
+     YA DISPONIBLE   ElGozoQueYoTengo.ppl  →  El Gozo Que Yo Tengo
+
+449  BRILLA EN EL SITIO  [PDF p. 86]
+     YA DISPONIBLE   BrillaEnElSitio.ppl  →  Brilla En El Sitio
+
+450  CRISTO ESTA EN LINEA  [PDF p. 86]
+     CREADA          CristoEstaEnLinea.ppl  →  Cristo Esta En Linea
+
+451  DAME UN NUEVO CORAZON SEÑOR  [PDF p. 86]
+     YA DISPONIBLE   DameUnNuevoCorazon.ppl  →  Dame Un Nuevo Corazon
+     Coinciden ambas partes con pequeñas variaciones de letra.
+
+452  EN TODAS LAS COSAS  [PDF p. 86]
+     CREADA          EnTodasLasCosas.ppl  →  En Todas Las Cosas
+
+453  HAY UN MOTIVO  [PDF p. 86]
+     YA DISPONIBLE   HayUnMotivo.ppl  →  Hay Un Motivo
+
+454  NOS VAMOS A ENCONTRAR  [PDF p. 87]
+     CREADA          NosVamosAEncontrar.ppl  →  Nos Vamos A Encontrar
+
+455  LIBERTAD  [PDF p. 87]
+     CREADA          Libertad.ppl  →  Libertad
+
+456  A FIN DE CONOCERLE  [PDF p. 87]
+     CREADA          AFinDeConocerle.ppl  →  A Fin De Conocerle
+
+457  MALAQUIAS CUATRO CINCO  [PDF p. 87]
+     CREADA          MalaquiasCuatroCinco.ppl  →  Malaquias Cuatro Cinco
+     GLORIA GLORIA ALELUYA.ppl incluye una estrofa compartida. Se creó el canto del himnario con su propio coro.
+
+458  EL PODEROSO QUE EN LA NOVIA ESTA  [PDF p. 87]
+     CREADA          ElPoderosoQueEnLaNoviaEsta.ppl  →  El Poderoso Que En La Novia Esta
+
+459  NO PUEDE ESTAR TRISTE  [PDF p. 87]
+     CREADA          NoPuedeEstarTriste.ppl  →  No Puede Estar Triste
+
+460  SIGUE SONANDO  [PDF p. 87]
+     YA DISPONIBLE   SigueSonandoLaSeptimaTrompeta.ppl  →  Sigue Sonando La Septima Trompeta
+
+461  VAMOS ESCALANDO  [PDF p. 87]
+     YA DISPONIBLE   YaVieneLaRecompensa.ppl  →  Ya Viene La Recompensa
+
+462  ESTE AVIVAMIENTO  [PDF p. 87]
+     YA DISPONIBLE   EsteAvivamientoNoLoApagaran.ppl  →  Este Avivamiento No Lo Apagaran
+
+463  EL CIELO Y LA TIERRA  [PDF p. 88]
+     YA DISPONIBLE   ElCieloYTierraPasaran.ppl  →  El Cielo Y Tierra Pasaran
+
+464  COMO LA AURORA  [PDF p. 88]
+     CREADA          ComoLaAurora.ppl  →  Como La Aurora
+
+465  JERUSALEN, QUE BONITA ERES  [PDF p. 88]
+     YA DISPONIBLE   JeruzalenQueBonitaEres.ppl  →  Jeruzalen Que Bonita Eres
+
+466  COMO EL CIERVO BRAMA  [PDF p. 88]
+     CREADA          ComoElCiervoBrama.ppl  →  Como El Ciervo Brama
+
+467  YA VISLUMBRA  [PDF p. 88]
+     CREADA          YaVislumbra.ppl  →  Ya Vislumbra
+
+468  TE EXALTARE MI DIOS, MI REY  [PDF p. 88]
+     YA DISPONIBLE   TeExaltareMiDiosMiRey.ppl  →  Te Exaltare Mi Dios, Mi Rey
+
+469  QUE MARAVILLA ES SER UNA FAMILIA  [PDF p. 88]
+     YA DISPONIBLE   QueMaravillaEsSerUnaFamilia.ppl  →  Que Maravilla Es Ser Una Familia
+
+470  HE AQUI YO PONGO EN SION  [PDF p. 88]
+     CREADA          HeAquiYoPongoEnSion.ppl  →  He Aqui Yo Pongo En Sion
+
+471  POR NADA CAMBIARA  [PDF p. 88]
+     CREADA          PorNadaCambiara.ppl  →  Por Nada Cambiara
+
+472  SI NO HUBIERA SIDO  [PDF p. 88]
+     CREADA          SiNoHubieraSido.ppl  →  Si No Hubiera Sido
+
+473  CRISTO ES LA PEÑA  [PDF p. 89]
+     YA DISPONIBLE   CristoEsLaPeña.ppl  →  Cristo Es La Peña
+
+474  CUANTAS VECES  [PDF p. 89]
+     CREADA          CuantasVeces.ppl  →  Cuantas Veces
+
+475  YO SUBIRE AL MONTE ADORAR  [PDF p. 89]
+     CREADA          YoSubireAlMonteAdorar.ppl  →  Yo Subire Al Monte Adorar
+
+476  SHALOM, SHALOM, SHALOM  [PDF p. 89]
+     CREADA          ShalomShalomShalom.ppl  →  Shalom, Shalom, Shalom
+
+477  AMÉMONOS DE CORAZON  [PDF p. 89]
+     CREADA          AmémonosDeCorazonHimnario477.ppl  →  Amémonos De Corazon (Himnario 477)
+     AMEMONOS DE CORAZON.ppl contiene la primera parte. La versión del himnario incluye los versos finales.
+
+478  DALE LA GLORIA A EL  [PDF p. 89]
+     CREADA          DaleLaGloriaAEl.ppl  →  Dale La Gloria A El
+
+479  VEO UNA NUBE EN EL CIELO  [PDF p. 89]
+     CREADA          VeoUnaNubeEnElCielo.ppl  →  Veo Una Nube En El Cielo
+
+480  TU ERES MI PROTECTOR  [PDF p. 89]
+     YA DISPONIBLE   TuEresMiProtector.ppl  →  Tu Eres Mi Protector
+
+481  VICTORIA EN JESUS  [PDF p. 89]
+     CREADA          VictoriaEnJesus.ppl  →  Victoria En Jesus
+     SOMOS LOS HIJOS.ppl comparte un fragmento. El resto de la letra del himnario es diferente.
+
+482  VOY A GRITAR MI VICTORIA  [PDF p. 89]
+     CREADA          VoyAGritarMiVictoria.ppl  →  Voy A Gritar Mi Victoria
+
+483  TE ADORARE EN MI EXISTENCIA  [PDF p. 89]
+     YA DISPONIBLE   TeAdorareEnMiExistencia.ppl  →  Te Adorare En Mi Existencia
+
+484  EL ESTA AQUI ALELUYA  [PDF p. 90]
+     CREADA          ElEstaAquiAleluya.ppl  →  El Esta Aqui Aleluya
+
+485  PIENSA EN SU AMOR  [PDF p. 90]
+     CREADA          PiensaEnSuAmor.ppl  →  Piensa En Su Amor
+
+486  EN TU REINO, OH TU REINO  [PDF p. 90]
+     YA DISPONIBLE   EnTuReino.ppl  →  En Tu Reino
+
+487  SI TU CREES  [PDF p. 90]
+     CREADA          SiTuCrees.ppl  →  Si Tu Crees
+
+488  YO SOLO QUIERO LLEGAR ALLA  [PDF p. 90]
+     CREADA          YoSoloQuieroLlegarAlla.ppl  →  Yo Solo Quiero Llegar Alla
+
+489  CON TODA MI ALMA  [PDF p. 90]
+     CREADA          ConTodaMiAlma.ppl  →  Con Toda Mi Alma
+
+490  CREA UN LIMPIO CORAZÓN  [PDF p. 90]
+     YA DISPONIBLE   CreaUnLimpioCorazonEnMiOhDios.ppl  →  Crea Un Limpio Corazon En Mi Oh Dios
+
+491  EN LA PRESENCIA DE JEHOVA  [PDF p. 90]
+     CREADA          EnLaPresenciaDeJehova.ppl  →  En La Presencia De Jehova
+
+492  VAMOS A OFRECER A DIOS  [PDF p. 90]
+     CREADA          VamosAOfrecerADios.ppl  →  Vamos A Ofrecer A Dios
+
+493  EL GRAN AMOR DEL SEÑOR  [PDF p. 90]
+     CREADA          ElGranAmorDelSeñor.ppl  →  El Gran Amor Del Señor
+
+494  DILE A JESUS  [PDF p. 90]
+     CREADA          DileAJesus.ppl  →  Dile A Jesus
+
+495  CUANDO AQUÍ LLEGUE  [PDF p. 91]
+     CREADA          CuandoAquíLlegue.ppl  →  Cuando Aquí Llegue
+
+496  HAY UN RIO DE VIDA  [PDF p. 91]
+     CREADA          HayUnRioDeVida.ppl  →  Hay Un Rio De Vida
+
+497  ESTE ES MI MANDAMIENTO  [PDF p. 91]
+     CREADA          EsteEsMiMandamiento.ppl  →  Este Es Mi Mandamiento
+
+498  ES LA PROMESA DE CRISTO  [PDF p. 91]
+     CREADA          EsLaPromesaDeCristo.ppl  →  Es La Promesa De Cristo
+
+499  SI ESE MISMO ESPIRITU  [PDF p. 91]
+     CREADA          SiEseMismoEspiritu.ppl  →  Si Ese Mismo Espiritu
+
+500  TEN FE EN DIOS  [PDF p. 91]
+     CREADA          TenFeEnDios.ppl  →  Ten Fe En Dios
+
+501  QUE GRAN DIA SERA  [PDF p. 91]
+     CREADA          QueGranDiaSera.ppl  →  Que Gran Dia Sera
+
+502  CON MIS OJOS  [PDF p. 91]
+     CREADA          ConMisOjos.ppl  →  Con Mis Ojos
+
+503  YO FUI ELEGIDO  [PDF p. 91]
+     CREADA          YoFuiElegido.ppl  →  Yo Fui Elegido
+
+504  UNA COSA HE DEMANDADO A JEHOVA  [PDF p. 91]
+     CREADA          UnaCosaHeDemandadoAJehova.ppl  →  Una Cosa He Demandado A Jehova
+
+505  VOZ DE JUBILO  [PDF p. 91]
+     CREADA          VozDeJubilo.ppl  →  Voz De Jubilo
+
+506  SEÑOR A QUIEN IREMOS  [PDF p. 92]
+     CREADA          SeñorAQuienIremos.ppl  →  Señor A Quien Iremos
+
+507  ME SIENTO BIEN  [PDF p. 92]
+     CREADA          MeSientoBien.ppl  →  Me Siento Bien
+
+508  PRONTO NO HABRA  [PDF p. 92]
+     CREADA          ProntoNoHabra.ppl  →  Pronto No Habra
+
+509  CANTARE A JEHOVA  [PDF p. 92]
+     YA DISPONIBLE   CantareAJehova.ppl  →  Cantare A Jehova
+
+510  YO VI AMOR GRACIA Y BONDAD  [PDF p. 92]
+     CREADA          YoViAmorGraciaYBondad.ppl  →  Yo Vi Amor Gracia Y Bondad
+
+511  OH MI DIOS ES REAL  [PDF p. 92]
+     YA DISPONIBLE   MiDiosEsReal.ppl  →  Mi Dios Es Real
+
+512  SI JESUS TE SATISFACE  [PDF p. 92]
+     CREADA          SiJesusTeSatisface.ppl  →  Si Jesus Te Satisface
+
+513  SU AMOR ES MAS PURO  [PDF p. 92]
+     CREADA          SuAmorEsMasPuro.ppl  →  Su Amor Es Mas Puro
+
+514  YO QUIERO ESCUCHAR  [PDF p. 92]
+     CREADA          YoQuieroEscuchar.ppl  →  Yo Quiero Escuchar
+
+515  OH MORADORA DE SION  [PDF p. 93]
+     CREADA          OhMoradoraDeSion.ppl  →  Oh Moradora De Sion
+
+516  HAY MOMENTOS  [PDF p. 93]
+     CREADA          HayMomentosHimnario516.ppl  →  Hay Momentos (Himnario 516)
+     HAY MOMENTOS.ppl tiene otra letra. Se conservaron las dos versiones por separado.
+
+517  MIRAD CUAN BUENO  [PDF p. 93]
+     CREADA          MiradCuanBueno.ppl  →  Mirad Cuan Bueno
+
+518  ME GOZARE  [PDF p. 93]
+     CREADA          MeGozare.ppl  →  Me Gozare
+
+519  TOMA POR FAVOR  [PDF p. 93]
+     CREADA          TomaPorFavor.ppl  →  Toma Por Favor
+
+520  DIOS GRANDE ES TU AMOR  [PDF p. 93]
+     CREADA          DiosGrandeEsTuAmor.ppl  →  Dios Grande Es Tu Amor
+
+521  SANTO, SANTO ES EL SEÑOR  [PDF p. 93]
+     CREADA          SantoSantoEsElSeñorHimnario521.ppl  →  Santo, Santo Es El Señor (Himnario 521)
+
+522  QUE GLORIOSO TIEMPO  [PDF p. 93]
+     CREADA          QueGloriosoTiempo.ppl  →  Que Glorioso Tiempo
+
+523  CON ALABANZAS JESUS  [PDF p. 94]
+     CREADA          ConAlabanzasJesus.ppl  →  Con Alabanzas Jesus
+
+524  MI DESEO ES EL FUEGO PURIFICADOR  [PDF p. 94]
+     CREADA          MiDeseoEsElFuegoPurificador.ppl  →  Mi Deseo Es El Fuego Purificador
+
+525  EN LA SANGRE DE JESUS  [PDF p. 94]
+     CREADA          EnLaSangreDeJesus.ppl  →  En La Sangre De Jesus
+
+526  PAZ COMO UN RIO  [PDF p. 94]
+     CREADA          PazComoUnRio.ppl  →  Paz Como Un Rio
+
+527  HOY CANTAMOS AL SALVADOR  [PDF p. 94]
+     CREADA          HoyCantamosAlSalvador.ppl  →  Hoy Cantamos Al Salvador
+
+528  EXALTAR AL CORDERO  [PDF p. 94]
+     CREADA          ExaltarAlCordero.ppl  →  Exaltar Al Cordero
+
+529  SEÑOR TU ERES  [PDF p. 94]
+     CREADA          SeñorTuEres.ppl  →  Señor Tu Eres
+
+530  AGUILAS DE ACLAMACION  [PDF p. 94]
+     CREADA          AguilasDeAclamacion.ppl  →  Aguilas De Aclamacion
+
+531  SI YO VOLARE  [PDF p. 95]
+     CREADA          SiYoVolare.ppl  →  Si Yo Volare
+
+532  VINE A ADORAR A DIOS  [PDF p. 95]
+     YA DISPONIBLE   VineAdorarADios.ppl  →  Vine Adorar A Dios
+
+533  OYE OH DIOS MI CLAMOR  [PDF p. 95]
+     CREADA          OyeOhDiosMiClamor.ppl  →  Oye Oh Dios Mi Clamor
+
+534  TODA LA GLORIA  [PDF p. 95]
+     CREADA          TodaLaGloria.ppl  →  Toda La Gloria
+
+535  CON EL ES POSIBLE LA VIDA  [PDF p. 95]
+     CREADA          ConElEsPosibleLaVida.ppl  →  Con El Es Posible La Vida
+
+536  LA SANGRE QUE CRISTO VERTIO  [PDF p. 95]
+     CREADA          LaSangreQueCristoVertio.ppl  →  La Sangre Que Cristo Vertio
+
+537  UNA MIRADA DE FE  [PDF p. 95]
+     CREADA          UnaMiradaDeFe.ppl  →  Una Mirada De Fe
+
+538  SEÑOR TU ERES PRECIOSO PARA MI  [PDF p. 95]
+     CREADA          SeñorTuEresPreciosoParaMi.ppl  →  Señor Tu Eres Precioso Para Mi
+
+539  NO ME ELEGISTEIS  [PDF p. 95]
+     CREADA          NoMeElegisteis.ppl  →  No Me Elegisteis
+
+540  LA VIDA ESTA AQUÍ  [PDF p. 96]
+     CREADA          LaVidaEstaAquí.ppl  →  La Vida Esta Aquí
+
+541  PUEBLO DE DIOS  [PDF p. 96]
+     CREADA          PuebloDeDios.ppl  →  Pueblo De Dios
+
+542  MIENTRAS TENGA YO  [PDF p. 96]
+     CREADA          MientrasTengaYo.ppl  →  Mientras Tenga Yo
+
+543  NUESTRO DIOS PODEROSO ES  [PDF p. 96]
+     CREADA          NuestroDiosPoderosoEs.ppl  →  Nuestro Dios Poderoso Es
+
+544  QUIERO CANTAR LA GLORIA  [PDF p. 96]
+     CREADA          QuieroCantarLaGloria.ppl  →  Quiero Cantar La Gloria
+
+545  CUANDO JEHOVA  [PDF p. 96]
+     CREADA          CuandoJehova.ppl  →  Cuando Jehova
+
+546  YO QUIERO MAS DE TI  [PDF p. 96]
+     YA DISPONIBLE   YoQuieroMasDeTi.ppl  →  Yo Quiero Mas De Ti
+
+547  SI HAY RIOS  [PDF p. 96]
+     CREADA          SiHayRios.ppl  →  Si Hay Rios
+
+548  ME CONSAGRO  [PDF p. 97]
+     CREADA          MeConsagro.ppl  →  Me Consagro
+
+549  EN LO ALTO GLORIA A DIOS  [PDF p. 97]
+     CREADA          EnLoAltoGloriaADios.ppl  →  En Lo Alto Gloria A Dios
+
+550  GRACIAS, GRACIAS CRISTO  [PDF p. 97]
+     YA DISPONIBLE   GraciasGraciasCristo.ppl  →  Gracias, Gracias Cristo
+
+551  ALABA OH ALMA MIA A JEHOVA  [PDF p. 97]
+     YA DISPONIBLE   AlabaOhAlmaMiaAJehova.ppl  →  Alaba Oh Alma Mia A Jehova
+
+552  JUAN VIO LA NOVIA  [PDF p. 97]
+     CREADA          JuanVioLaNovia.ppl  →  Juan Vio La Novia
+
+553  MI NOMBRE SABE EL  [PDF p. 97]
+     CREADA          MiNombreSabeEl.ppl  →  Mi Nombre Sabe El
+
+554  MIO, MIO, MIO JESUS ES MIO  [PDF p. 97]
+     CREADA          MioMioMioJesusEsMio.ppl  →  Mio, Mio, Mio Jesus Es Mio
+
+555  OH ALELUYA YO ANDO CON EL REY  [PDF p. 97]
+     CREADA          OhAleluyaYoAndoConElRey.ppl  →  Oh Aleluya Yo Ando Con El Rey
+
+556  SOMOS PEREGRINOS  [PDF p. 98]
+     CREADA          SomosPeregrinos.ppl  →  Somos Peregrinos
+
+557  ESTAMOS MARCHANDO  [PDF p. 98]
+     CREADA          EstamosMarchando.ppl  →  Estamos Marchando
+
+558  SU SANGRE GARANTIZA VICTORIA  [PDF p. 98]
+     CREADA          SuSangreGarantizaVictoria.ppl  →  Su Sangre Garantiza Victoria
+
+559  TE ALABARAN OH JEHOVA  [PDF p. 98]
+     CREADA          TeAlabaranOhJehova.ppl  →  Te Alabaran Oh Jehova
+
+560  YO QUIERO SER COMO CRISTO  [PDF p. 98]
+     CREADA          YoQuieroSerComoCristo.ppl  →  Yo Quiero Ser Como Cristo

@@ -19,6 +19,7 @@ namespace Presentador
         private ToolStripMenuItem _newSetlistMenuItem;
         private ToolStripMenuItem _saveSetlistMenuItem;
         private ToolStripMenuItem _saveSetlistAsMenuItem;
+        private SimpleButton _restoreBackgroundPanelButton;
 
         private void InitializeAppearance()
         {
@@ -90,6 +91,36 @@ namespace Presentador
                 card.BorderStyle = BorderStyle.None;
                 card.BackColor = WorkspaceStyle.Surface;
             }
+
+            var minimizeBackground = new SimpleButton
+            {
+                Name = "minimizeBackgroundPanel",
+                Text = "Minimizar fondo",
+                AccessibleName = "Minimizar el panel Fondos e imágenes",
+                AutoSize = true,
+                Padding = new Padding(6, 0, 6, 0)
+            };
+            _restoreBackgroundPanelButton = new SimpleButton
+            {
+                Name = "restoreBackgroundPanel",
+                Text = "Mostrar fondo",
+                AccessibleName = "Mostrar el panel Fondos e imágenes",
+                AutoSize = true,
+                Padding = new Padding(6, 0, 6, 0),
+                Visible = false
+            };
+            minimizeBackground.Click += (_, _) =>
+            {
+                SetWorkspacePanels(showForeground: true, showBackground: false);
+                _restoreBackgroundPanelButton.Focus();
+            };
+            _restoreBackgroundPanelButton.Click += (_, _) =>
+            {
+                SetWorkspacePanels(showForeground: true, showBackground: true);
+                minimizeBackground.Focus();
+            };
+            customGroupBox3.AddHeaderAction(minimizeBackground);
+            customGroupBox2.AddHeaderAction(_restoreBackgroundPanelButton);
 
             splitContainerLayerContent.SplitterWidth = 12;
             splitContainerLayerContent.BackColor = WorkspaceStyle.Canvas;
@@ -253,13 +284,18 @@ namespace Presentador
             _songLibraryView = WorkspaceStyle.CreateReadOnlyGrid(listViewSongs);
             _songLibraryView.OptionsSelection.EnableAppearanceFocusedCell = false;
             _songLibraryView.Columns.AddVisible(nameof(LibrarySongRow.Title), "Canción");
-            _songLibraryView.FocusedRowChanged += (_, _) => SelectLibraryRow();
+            songSearchTextBox.KeyDown += SongSearchKeyDown;
+            listViewSongs.ProcessGridKey += SongResultsKeyDown;
+            _songLibraryView.FocusedRowChanged += (_, args) => SelectLibraryRow(_songLibraryView.GetRow(args.FocusedRowHandle) as LibrarySongRow);
             _songLibraryView.RowClick += (_, args) =>
             {
-                if (args.Button == MouseButtons.Right && _songLibraryView.GetRow(args.RowHandle) is LibrarySongRow row)
+                if (_songLibraryView.GetRow(args.RowHandle) is not LibrarySongRow row)
+                    return;
+
+                if (args.Button == MouseButtons.Right)
                     AddSongToSetList(row.Key);
                 else if (args.Button == MouseButtons.Left)
-                    SelectLibraryRow();
+                    SelectLibraryRow(row);
             };
             listViewSongHistory.SelectedIndexChanged += listViewSongHistory_SelectedIndexChanged;
             var modes = new TableLayoutPanel
@@ -280,6 +316,7 @@ namespace Presentador
             library.Controls.Add(listViewSongs);
             library.Controls.Add(buttonSetListAdd);
             library.Controls.Add(modes);
+            library.Controls.Add(CreateSongFavoritesBar());
             library.Controls.Add(songSearchTextBox);
             grid.Controls.Add(library, 0, 0);
 
@@ -301,6 +338,26 @@ namespace Presentador
             grid.ClientSizeChanged += (_, _) => AdjustLibraryWidth();
             grid.DpiChangedAfterParent += (_, _) => AdjustLibraryWidth();
             AdjustLibraryWidth();
+        }
+
+        private Panel CreateSongFavoritesBar()
+        {
+            var bar = new Panel { Dock = DockStyle.Top, Height = 28, TabIndex = 3 };
+            _onlyFavoriteSongs = new CheckEdit
+            {
+                Name = "onlyFavoriteSongs", Text = "Solo favoritas", Dock = DockStyle.Fill, TabIndex = 0
+            };
+            _onlyFavoriteSongs.CheckedChanged += (_, _) => SearchSongs(songSearchTextBox.Text);
+            _toggleSongFavorite = new CheckButton
+            {
+                Name = "toggleSongFavorite", Dock = DockStyle.Right, Width = 30, TabIndex = 1, Enabled = false
+            };
+            WorkspaceStyle.StyleIconButton(_toggleSongFavorite, WorkspaceIcon.Star, "Marcar como favorita");
+            _toggleSongFavorite.ToolTip = _toggleSongFavorite.AccessibleName;
+            _toggleSongFavorite.Click += (_, _) => ToggleSelectedSongFavorite();
+            bar.Controls.Add(_onlyFavoriteSongs);
+            bar.Controls.Add(_toggleSongFavorite);
+            return bar;
         }
 
         private void ArrangeVideoControls()

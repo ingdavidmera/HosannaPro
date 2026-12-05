@@ -40,62 +40,30 @@ namespace Presentador.Forms
             _settings = settings;
 
             InitializeComponent();
-            BackColor = WorkspaceStyle.Canvas;
-            WorkspaceStyle.StyleTabs(tabControl1);
-            WorkspaceStyle.StyleTabPage(tabPage1, WorkspaceIcon.Settings);
-            WorkspaceStyle.StyleTabPage(tabPage3, WorkspaceIcon.Monitor);
-            WorkspaceStyle.StyleTabPage(tabPage5, WorkspaceIcon.Folder);
-            WorkspaceStyle.StyleButtons(this);
-            WorkspaceStyle.StyleButton(exitButton, primary: true);
             ArrangeResizableDialog();
-        }
-
-        private void ArrangeResizableDialog()
-        {
-            SuspendLayout();
-            FormBorderStyle = FormBorderStyle.Sizable;
-            MinimumSize = SizeFromClientSize(new Size(400, 300));
-            Padding = new Padding(8);
-            var actions = WorkspaceStyle.CreateCommandBar("settingsActions", DockStyle.Bottom);
-            actions.FlowDirection = FlowDirection.RightToLeft;
-            foreach (var button in new[] { exitButton, cancelButton, buttonResetFactoryDefaults })
-            {
-                WorkspaceStyle.SizeCommandButton(button);
-                actions.Controls.Add(button);
-            }
-
-            foreach (DevExpress.XtraTab.XtraTabPage page in tabControl1.TabPages)
-            {
-                page.AutoScrollMinSize = page.ClientSize;
-                page.AutoScroll = true;
-            }
-
-            tabControl1.Dock = DockStyle.Fill;
-            Controls.Add(actions);
-            tabControl1.BringToFront();
-            ResumeLayout(true);
+            WorkspaceStyle.ApplyInitialFormColors(this);
         }
 
         private void UpdateLabels()
         {
-            textBox1.Text = _settings.DataDirectory;
+            textBox1.Text = textBox1.ToolTip = _settings.DataDirectory;
 
             checkBoxUseMasterFormat.Checked = _settings.ProjectionUseMaster;
             EnableMasterFormattingGroupBoxes(_settings.ProjectionUseMaster);
 
             labelMainTextString.Text = GetFontString(_settings.ProjectionMasterFont);
-            buttonTextColor.BackColor = _settings.ProjectionMasterFontColor;
+            SetColorSample(buttonTextColor, _settings.ProjectionMasterFontColor);
 
             labelTranslationTextString.Text = GetFontString(_settings.ProjectionMasterFontTranslation);
-            buttonTranslationColor.BackColor = _settings.ProjectionMasterTranslationColor;
+            SetColorSample(buttonTranslationColor, _settings.ProjectionMasterTranslationColor);
 
             labelCopyrightTextString.Text = GetFontString(_settings.ProjectionMasterCopyrightFont);
-            buttonCopyrightColor.BackColor = _settings.ProjectionMasterCopyrightColor;
+            SetColorSample(buttonCopyrightColor, _settings.ProjectionMasterCopyrightColor);
 
             labelSourceTextString.Text = GetFontString(_settings.ProjectionMasterSourceFont);
-            buttonSourceColor.BackColor = _settings.ProjectionMasterSourceColor;
+            SetColorSample(buttonSourceColor, _settings.ProjectionMasterSourceColor);
 
-            buttonProjectionBackgroundColor.BackColor = _settings.ProjectionBackColor;
+            SetColorSample(buttonProjectionBackgroundColor, _settings.ProjectionBackColor);
 
             // Outline
             UpdateOutlineLabels();
@@ -155,14 +123,14 @@ namespace Presentador.Forms
             comboBoxProjectionBackgroundImageFit.SelectedIndex = GetIndexByProjectionBackgroundImageFit(_settings.ProjectionBackgroundImageFit);
 
             // Chroma keying color
-            buttonChromaKeyingColor.BackColor = _settings.ChromaKeyingColor;
+            SetColorSample(buttonChromaKeyingColor, _settings.ChromaKeyingColor);
         }
 
         private void UpdateOutlineLabels()
         {
             checkBoxOutlineEnabled.Checked = _settings.ProjectionMasterOutlineEnabled;
             numericUpDownOutlineSize.Value = _settings.ProjectionMasterOutlineSize;
-            buttonOutlineColor.BackColor = _settings.ProjectionMasterOutlineColor;
+            SetColorSample(buttonOutlineColor, _settings.ProjectionMasterOutlineColor);
             EnableOutlineFormElements(_settings.ProjectionMasterOutlineEnabled);
         }
 
@@ -172,7 +140,7 @@ namespace Presentador.Forms
             numericUpDownShadowDistance.Value = _settings.ProjectionMasterShadowDistance;
             numericUpDownShadowSize.Value = _settings.ProjectionMasterShadowSize;
             numericUpDownShadowDirection.Value = _settings.ProjectionMasterShadowDirection;
-            buttonShadowColor.BackColor = _settings.ProjectionMasterShadowColor;
+            SetColorSample(buttonShadowColor, _settings.ProjectionMasterShadowColor);
             EnableShadowFormElements(_settings.ProjectionMasterShadowEnabled);
         }
 
@@ -202,16 +170,22 @@ namespace Presentador.Forms
             comboBoxTranslationPosition.SelectedIndex = _settings.ProjectionMasteTranslationPosition == TranslationPosition.Block ? 1 : 0;
         }
 
-        private String GetFontString(Font font)
+        private static string GetFontString(Font font)
         {
-            return font.FontFamily.Name + ", " + font.Size + ", " + font.Style;
+            var traits = new[]
+            {
+                (font.Bold, "LayoutFontBold"), (font.Italic, "LayoutFontItalic"),
+                (font.Underline, "LayoutFontUnderline"), (font.Strikeout, "LayoutFontStrikeout")
+            }.Where(trait => trait.Item1).Select(trait => LayoutText(trait.Item2));
+            var style = string.Join(", ", traits.DefaultIfEmpty(LayoutText("LayoutFontRegular")));
+            return $"{font.FontFamily.Name}, {font.SizeInPoints:0.##} pt · {style}";
         }
 
-        private void cancelButton_Click(object sender, EventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            _settings.Reload();
-            DialogResult = DialogResult.Cancel;
-            Close();
+            base.OnFormClosing(e);
+            if (!e.Cancel && DialogResult != DialogResult.OK)
+                _settings.Reload();
         }
 
         private void exitButton_Click(object sender, EventArgs e)
@@ -242,7 +216,7 @@ namespace Presentador.Forms
 
             if (dlg.ShowDialog(this) == DialogResult.OK)
             {
-                textBox1.Text = _settings.DataDirectory = dlg.SelectedPath;
+                textBox1.Text = textBox1.ToolTip = _settings.DataDirectory = dlg.SelectedPath;
             }
         }
 
@@ -518,6 +492,7 @@ namespace Presentador.Forms
             groupBoxShadow.Enabled = enable;
             groupBoxTextOrientation.Enabled = enable;
             groupBoxAdditionalInfo.Enabled = enable;
+            _masterPreviewButton.Enabled = enable;
         }
 
         private void checkBoxShowLoadingScreen_CheckedChanged(object sender, EventArgs e)

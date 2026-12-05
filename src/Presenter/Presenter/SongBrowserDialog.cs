@@ -139,11 +139,11 @@ namespace Presentador
         private void FillList()
         {
             var results = new List<SearchResult>();
-            string searchText = textBoxSearch.Text.Trim().ToLower();
-            foreach (KeyValuePair<string, SongItem> kvp in _songManager.SongList)
+            var matches = _songManager.GetSearchResults(textBoxSearch.Text, SongSearchMode.TitleAndText);
+            foreach (var item in matches.Values)
             {
-                Song sng = kvp.Value.Song;
-                bool use = !(searchText != String.Empty && !kvp.Value.SearchText.Contains(searchText));
+                Song sng = item.Song;
+                bool use = true;
 
                 if (checkBoxHasImages.Checked && sng.GetNumberOfBackgroundImages() > 0)
                     use = false;
@@ -167,7 +167,7 @@ namespace Presentador
                 }
 
                 if (use)
-                    results.Add(new SearchResult(sng.Title, kvp.Value.Filename));
+                    results.Add(new SearchResult(sng.Title, item.Filename));
             }
             listViewItems.DataSource = results;
             _results.ClearSelection();

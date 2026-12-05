@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Cariñoso Salvador</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 215, PDF página 62.
+Tonalidad indicada en el himnario: FA.</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>CARIÑOSO SALVADOR,</line>
+        <line>HUYO DE LA TEMPESTAD</line>
+        <line>A TU SENO PROTECTOR,</line>
+        <line>FIÁNDOME DE TU BONDAD.</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>SÁLVAME, SEÑOR JESÚS,</line>
+        <line>DE LAS OLAS DEL TURBIÓN:</line>
+        <line>HASTA EL PUERTO DE SALUD,</line>
+        <line>GUÍA TÚ MI EMBARCACIÓN.</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>OTRO ASILO NO HE DE HALLAR,</line>
+        <line>INDEFENSO ACUDO A TI;</line>
+        <line>VOY EN MI NECESIDAD</line>
+        <line>PORQUE MI PELIGRO VI.</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>SOLAMENTE TÚ, SENOR,</line>
+        <line>PUEDES DAR CONSUELO Y LUZ;</line>
+        <line>A LIBRARME DEL TEMOR</line>
+        <line>CORRO A TI, MI BUEN JESÚS.</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 3">
+      <slide mainsize="50" backgroundnr="0">
+        <line>CRISTO ENCUENTRO TODO EN TI,</line>
+        <line>Y NO NECESITO MÁS;</line>
+        <line>DÉBIL, ME PUSISTE EN PIE;</line>
+        <line>TRISTE, ÁNIMO ME DAS.</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>AL ENFERMO DAS SALUD,</line>
+        <line>GUÍAS TIERNO AL QUE NO VE;</line>
+        <line>CON AMOR Y GRATITUD</line>
+        <line>TU BONDAD ENSALZARÉ. AMÉN</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Estrofa 2</item>
+    <item>Estrofa 3</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

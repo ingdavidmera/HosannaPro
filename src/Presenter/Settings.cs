@@ -26,6 +26,14 @@
         }
 
         [System.Configuration.UserScopedSetting]
+        [System.Configuration.SettingsSerializeAs(System.Configuration.SettingsSerializeAs.Xml)]
+        public string[] SongFavorites
+        {
+            get => (string[])this[nameof(SongFavorites)];
+            set => this[nameof(SongFavorites)] = value;
+        }
+
+        [System.Configuration.UserScopedSetting]
         [System.Configuration.DefaultSettingValue("Center")]
         public Projection.CaptionAlignment CaptionHorizontal
         {

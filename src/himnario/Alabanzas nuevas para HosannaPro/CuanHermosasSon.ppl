@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Cuan Hermosas Son</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 364, PDF página 79.
+Tonalidad indicada en el himnario: C/SOL.</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>CUAN HERMOSAS SON</line>
+        <line>TUS MORADAS</line>
+        <line>MI ALMA CLAMA A TI OH SEÑOR</line>
+        <line>CON TODO MI SER</line>
+        <line>CANTARE AL ETERNO DIOS</line>
+        <line>TU ERES MI DIOS Y MI REY</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>TU ERES MI DIOS</line>
+        <line>TU ERES MI DIOS</line>
+        <line>TU ERES MI DIOS</line>
+        <line>Y MI REY (BIS)</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Estrofa 2</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

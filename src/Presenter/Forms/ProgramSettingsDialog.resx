@@ -136,7 +136,7 @@
     <value>0</value>
   </data>
   <data name="exitButton.Text" xml:space="preserve">
-    <value>&amp;Aceptar</value>
+    <value>&amp;Guardar</value>
   </data>
   <data name="&gt;&gt;exitButton.Name" xml:space="preserve">
     <value>exitButton</value>
@@ -3819,4 +3819,23 @@
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="LayoutCatalogNewEntry" xml:space="preserve"><value>Nueva entrada</value></data>
+  <data name="LayoutMasterLayout" xml:space="preserve"><value>Distribución</value></data>
+  <data name="LayoutMasterEffects" xml:space="preserve"><value>Efectos</value></data>
+  <data name="LayoutMasterMetadata" xml:space="preserve"><value>Créditos</value></data>
+  <data name="LayoutTextHorizontal" xml:space="preserve"><value>Alineación de la letra</value></data>
+  <data name="LayoutTextVertical" xml:space="preserve"><value>Posición vertical de la letra</value></data>
+  <data name="LayoutChooseColor" xml:space="preserve"><value>Elegir color…</value></data>
+  <data name="LayoutFontRegular" xml:space="preserve"><value>Normal</value></data>
+  <data name="LayoutFontBold" xml:space="preserve"><value>Negrita</value></data>
+  <data name="LayoutFontItalic" xml:space="preserve"><value>Cursiva</value></data>
+  <data name="LayoutFontUnderline" xml:space="preserve"><value>Subrayada</value></data>
+  <data name="LayoutFontStrikeout" xml:space="preserve"><value>Tachada</value></data>
+  <data name="LayoutMasterPreview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="LayoutSampleHeader" xml:space="preserve"><value>Cancionero · Autor</value></data>
+  <data name="LayoutSampleFirstLine" xml:space="preserve"><value>Cantemos con alegría</value></data>
+  <data name="LayoutSampleSecondLine" xml:space="preserve"><value>Demos gracias al Señor</value></data>
+  <data name="LayoutSampleTranslation" xml:space="preserve"><value>Let us sing with joy</value></data>
+  <data name="LayoutSampleFooter" xml:space="preserve"><value>Derechos de autor · CCLI</value></data>
+  <data name="LayoutPreviewClose" xml:space="preserve"><value>Cerrar</value></data>
 </root>

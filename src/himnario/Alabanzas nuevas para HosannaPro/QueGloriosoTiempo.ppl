@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Que Glorioso Tiempo</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 522, PDF página 93.
+Tonalidad indicada en el himnario: C/MI.</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>ME DICEN QUE JAMÁS SE MANUFACTURARÁ</line>
+        <line>QUE ES MUY DIFICIL DE EXPLICAR</line>
+        <line>ESTA ETAPA SOLO LA PRODRA VIVIR</line>
+        <line>ESE PUEBLO ELEGIDO LLAMADO LA NOVIA DE DIOS</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>ESTA ETAPA EL ENEMIGO NO PODRA IMITAR</line>
+        <line>PUES EN ELLA ESTA UN MINISTERIO ESPECIAL</line>
+        <line>SE REQUIERE ESTAR PENDIENTES Y ATENTOS A SU VOZ</line>
+        <line>CUANDO EL REY NOS DIGA HIJOS MIOS SUBAN ACA</line>
+      </slide>
+    </part>
+    <part caption="Coro 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>QUE GLORIOSO TIEMPO NOS TOCO VIVIR</line>
+        <line>LA TERCERA ETAPA EL MISMO DIOS HECHO PODER</line>
+        <line>SOLO TIENES QUE CREER PARA ASI RECIBIRLO</line>
+        <line>COMO HATTIE WRITH DIJO LO CREO Y SUCEDIÓ.</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>NO ES UN MITO NI UNA HISTORIA,</line>
+        <line>ES UNA REALIDAD</line>
+        <line>TAMPOCO SENSACIONES</line>
+        <line>ES PODER DENTRO DE MÍ</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>CUANDO VENGA LA APRETURA</line>
+        <line>ELLOS SABRAN LO QUE ES PODER</line>
+        <line>CREAREMOS NUEVOS MUNDOS</line>
+        <line>LA PALABRA SEREMOS TU Y YO</line>
+      </slide>
+    </part>
+    <part caption="Coro 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>//QUE GLORIOSO TIEMPO NOS TOCO VIVIR</line>
+        <line>LA TERCERA ETAPA EL MISMO DIOS HECHO PODER</line>
+        <line>Y LA NOVIA DE CRISTO CREYENDO EN EL LO RECIBIRA//</line>
+        <line>Y LA NOVIA DE CRISTO TRANSFORMADA SERA</line>
+        <line>Y LA NOVIA DE CRISTO EL RAPTO HARA</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Coro 1</item>
+    <item>Estrofa 2</item>
+    <item>Coro 2</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

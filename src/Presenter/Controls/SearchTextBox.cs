@@ -82,6 +82,12 @@ namespace Presentador.Controls
 
         public new event TextChange TextChanged;
 
+        internal void SubmitPendingQuery()
+        {
+            if (keyStrokeTimer.Enabled)
+                RaiseQueryChanged();
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Escape && !string.IsNullOrEmpty(Text))

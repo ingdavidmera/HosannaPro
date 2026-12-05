@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Confio En Ti</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 214, PDF página 62.
+Tonalidad indicada en el himnario: RE.
+LETRA Y MUSICA: HENRY MANRIQUEZ</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>HAY PRUEBAS QUE ENTRISTECEN</line>
+        <line>MI ALMA Y MI CORAZON</line>
+        <line>MAS SABES QUE DESEO</line>
+        <line>SUPERAR MI HUMILDE SER</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>NO HAY LLANTO SIN CLAMOR</line>
+        <line>TRISTEZAS NI DOLOR</line>
+        <line>QUE HAGAN TERGIVERSAR HOY MI MIRADA</line>
+        <line>ALLA EN LA CRUZ</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>DAME FUERZAS QUE LA TENTACION</line>
+        <line>ME QUIERE DERRUMBAR</line>
+        <line>YO SOLO NO PODRIA EN LA TEMPESTAD LUCHAR</line>
+        <line>DA GOZO EN EL LLORAR</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>Y ALIENTO AL DESCANSAR</line>
+        <line>Y HAS QUE MIS PISADAS</line>
+        <line>POR TUS SENDAS ANDÉN YA</line>
+      </slide>
+    </part>
+    <part caption="Coro">
+      <slide mainsize="50" backgroundnr="0">
+        <line>CONFIO EN TI SEÑOR CONFIO EN TI</line>
+        <line>CANSADO ESTOY SOLO TU ME PUEDES DAR</line>
+        <line>TRANQUILIDAD EN LA TORMENTA</line>
+        <line>PRIMAVERA EN ESTE INVIERNO</line>
+        <line>UN SOL RADIANTE CON TU GLORIA QUIERO VER</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 3">
+      <slide mainsize="50" backgroundnr="0">
+        <line>SI SATANAS PERSISTE</line>
+        <line>EN DERROTAR TU HERMOSA FE</line>
+        <line>SI ESTA DIOS A TU LADO</line>
+        <line>EL NO TE PUEDE TOCAR</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>NO HAY MONTE AL QUE TEMER</line>
+        <line>DESIERTO SIN CRUZAR</line>
+        <line>TOMADOS DE SU MANO</line>
+        <line>APRENDEREMOS A VENCER</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 4">
+      <slide mainsize="50" backgroundnr="0">
+        <line>DAME FUERZAS QUE LA TENTACION</line>
+        <line>ME QUIERE DERRUMBAR</line>
+        <line>YO SOLO NO PODRIA EN LA TEMPESTAD LUCHAR</line>
+        <line>DA GOZO EN EL LLORAR</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>Y ALIENTO AL DESCANSAR</line>
+        <line>Y HAS QUE MIS PISADAS</line>
+        <line>POR TUS SENDAS ANDÉN YA</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Estrofa 2</item>
+    <item>Coro</item>
+    <item>Estrofa 3</item>
+    <item>Estrofa 4</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

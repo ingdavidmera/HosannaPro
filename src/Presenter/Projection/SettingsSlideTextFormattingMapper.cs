@@ -27,7 +27,7 @@ namespace Presentador.Projection
                 SubTextLineSpacing = settings.ProjectionMasterTranslationLineSpacing,
                 Orientation = new TextOrientation(settings.ProjectionMasterVerticalTextOrientation, settings.ProjectionMasterHorizontalTextOrientation),
                 HorizontalPadding = settings.ProjectionMasterHorizontalTextPadding,
-                VerticalPadding = settings.ProjectionMasterHorizontalTextPadding,
+                VerticalPadding = settings.ProjectionMasterVerticalTextPadding,
                 HorizontalSubTextOffset = settings.ProjectionMasterHorizontalTranslationTextOffset
             };
             slideFormatting.Header = new SlideTextFormatting.TextBoxFormatting()

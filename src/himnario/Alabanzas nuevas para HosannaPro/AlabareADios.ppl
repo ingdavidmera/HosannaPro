@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ppl version="3.0">
+  <general>
+    <title>Alabare A Dios</title>
+    <category>Keine Kategorie</category>
+    <language>Español</language>
+    <comment>Himnario Tabernáculo de Adoración, número 203, PDF página 59.
+Tonalidad indicada en el himnario: C/SIm.</comment>
+  </general>
+  <songtext>
+    <part caption="Estrofa 1">
+      <slide mainsize="50" backgroundnr="0">
+        <line>UNA CELDA FRIA SANGRANDO EN LA OSCURIDAD</line>
+        <line>AZOTARON SU ESPALDA</line>
+        <line>CASI INCONSCIENTE Y SIN HABLAR</line>
+        <line>OYÓ UNA VOZ LLAMAR SU NOMBRE</line>
+        <line>SU MENTE EMPEZÓ A ACLARAR</line>
+        <line>Y RESPONDIO EN LO OSCURO SILAS ESTOY AQUÍ</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>OH HERMANO SILAS COMENZÓ PABLO A DECIR</line>
+        <line>HOY PENSÉ QUE ESTARÍAMOS EN EL MÁS ALLÁ</line>
+        <line>Y CUANDO MIS OJOS ABRÍ YO BUSQUÉ, VER SU FAZ,</line>
+        <line>PERO HOY ESTAMOS JUNTOS</line>
+        <line>EN UN TENEBROSO LUGAR</line>
+      </slide>
+    </part>
+    <part caption="Coro">
+      <slide mainsize="50" backgroundnr="0">
+        <line>ALABARÉ A DIOS ALABARÉ A DIOS</line>
+        <line>NO IMPORTA QUE TRAIGA EL MAÑANA</line>
+        <line>LO QUE GUARDE PARA MÍ</line>
+        <line>YO SE QUE ALABARÉ A DIOS</line>
+      </slide>
+    </part>
+    <part caption="Estrofa 2">
+      <slide mainsize="50" backgroundnr="0">
+        <line>PUEDO ESTAR EN PRISIONES</line>
+        <line>CON CADENAS EN MI SER</line>
+        <line>AUN SOY LIBRE, LIBRE GLORIA A ÉL</line>
+        <line>Y EN TRIBULACIONES MI CORAZÓN CANTARÁ</line>
+        <line>ÉL ES EL MESÍAS Y DIGNO DE ALABAR</line>
+        <line>LOS PRISIONEROS DESPERTARON</line>
+      </slide>
+      <slide mainsize="50" backgroundnr="0">
+        <line>SÓLO CANCIONES PODÍAN OIR</line>
+        <line>UNOS MALDECIAN OTROS LLORABAN SI</line>
+        <line>DE REPENTE ALGO PASÓ, NO HUBO HERIDO ALLÍ</line>
+        <line>PABLO Y SILAS CANTABAN A DIOS</line>
+        <line>TODO SE EMPEZÓ A SACUDIR</line>
+      </slide>
+    </part>
+  </songtext>
+  <order>
+    <item>Estrofa 1</item>
+    <item>Coro</item>
+    <item>Estrofa 2</item>
+  </order>
+  <information>
+    <copyright>
+      <position>none</position>
+      <text />
+    </copyright>
+    <source>
+      <position>none</position>
+      <text>
+        <line>Himnario Tabernáculo de Adoración</line>
+      </text>
+    </source>
+  </information>
+  <formatting>
+    <font>
+      <maintext presentador-points="50.25">
+        <name>Calibri</name>
+        <size>50</size>
+        <bold>true</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </maintext>
+      <translationtext>
+        <name>Calibri</name>
+        <size>30</size>
+        <bold>false</bold>
+        <italic>true</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </translationtext>
+      <copyrighttext>
+        <name>Calibri</name>
+        <size>24</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </copyrighttext>
+      <sourcetext>
+        <name>Calibri</name>
+        <size>28</size>
+        <bold>false</bold>
+        <italic>false</italic>
+        <color>16777215</color>
+        <outline>1</outline>
+        <shadow>4</shadow>
+      </sourcetext>
+      <outline>
+        <enabled>true</enabled>
+        <color>0</color>
+      </outline>
+      <shadow>
+        <enabled>true</enabled>
+        <color>0</color>
+        <direction>135</direction>
+      </shadow>
+    </font>
+    <background>
+      <file>0</file>
+    </background>
+    <linespacing>
+      <main>30</main>
+      <translation>20</translation>
+    </linespacing>
+    <textorientation>
+      <horizontal>center</horizontal>
+      <vertical>center</vertical>
+      <transpos>inline</transpos>
+    </textorientation>
+    <borders>
+      <mainleft>32</mainleft>
+      <maintop>32</maintop>
+      <mainright>32</mainright>
+      <mainbottom>32</mainbottom>
+      <copyrightbottom>16</copyrightbottom>
+      <sourcetop>16</sourcetop>
+      <sourceright>16</sourceright>
+    </borders>
+  </formatting>
+</ppl>

@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
+using System.Text;
 using Presentador.Model.Song;
 
 namespace Presentador.Util
@@ -7,7 +9,7 @@ namespace Presentador.Util
     public static class SongSearchUtil
     {
         /// <summary>
-        ///     Gets all text for searching, including the song title
+        ///     Gets the lyrics for searching.
         /// </summary>
         public static string GetSearchableSongText(Song song)
         {
@@ -15,21 +17,34 @@ namespace Presentador.Util
         }
 
         /// <summary>
-        ///     Prepares a text so it can be searched easily
-        ///     Converts to lower case, removes additional space, newlines and punctuation marks
+        ///     Folds case and treats punctuation, symbols and whitespace as word separators.
         /// </summary>
         /// <param name="text"></param>
         /// <returns></returns>
         public static string PrepareSearchText(string text)
         {
-            text = (text ?? string.Empty).Trim().ToLower();
-            text = text.Replace(",", string.Empty);
-            text = text.Replace(".", string.Empty);
-            text = text.Replace(";", string.Empty);
-            text = text.Replace(Environment.NewLine, string.Empty);
-            text = text.Replace("  ", " ");
-            return text;
+            var words = new StringBuilder();
+            var spacePending = false;
+            foreach (var character in (text ?? string.Empty).EnumerateRunes())
+            {
+                var category = Rune.GetUnicodeCategory(character);
+                if (!Rune.IsLetter(character) && !Rune.IsNumber(character) &&
+                    category is not (UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark))
+                {
+                    spacePending = words.Length > 0;
+                    continue;
+                }
+
+                if (spacePending)
+                    words.Append(' ');
+                words.Append(Rune.ToLowerInvariant(character));
+                spacePending = false;
+            }
+            return words.ToString();
         }
+
+        internal static bool ContainsSearchText(string text, string query) =>
+            CultureInfo.InvariantCulture.CompareInfo.IndexOf(text, query, CompareOptions.IgnoreNonSpace) >= 0;
 
         /// <summary>
         ///     Gets the complete song text as one string

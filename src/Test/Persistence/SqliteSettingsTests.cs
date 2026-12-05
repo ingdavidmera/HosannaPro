@@ -50,6 +50,7 @@ public class SqliteSettingsTests
             settings.PresenterSongViewMode = SongViewMode.Sequence;
             settings.MetaDataEditorColumnWidths = [135, 210];
             settings.ImageFavorites = new ArrayList { "Fondo con tilde á.jpg" };
+            settings.SongFavorites = [@"C:\Biblioteca\Songs\Coro de júbilo.ppl"];
             settings.MainWindowSize = new Size(1180, 760);
             var captionStyle = new CaptionStyle(CaptionAlignment.Right, VerticalOrientation.Middle, 9, 13, CaptionLayout.RightColumn, 33)
             {
@@ -79,6 +80,7 @@ public class SqliteSettingsTests
             Assert.AreEqual(captionStyle, CaptionStyle.FromSettings(reopened));
             CollectionAssert.AreEqual(new[] { 135, 210 }, reopened.MetaDataEditorColumnWidths);
             CollectionAssert.AreEqual(new[] { "Fondo con tilde á.jpg" }, reopened.ImageFavorites);
+            CollectionAssert.AreEqual(new[] { @"C:\Biblioteca\Songs\Coro de júbilo.ppl" }, reopened.SongFavorites);
             Assert.AreEqual(currentXml, File.ReadAllText(current));
         }
         finally

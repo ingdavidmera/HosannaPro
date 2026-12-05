@@ -229,12 +229,10 @@ namespace Presentador
             // splitContainerLayerContent.Panel1
             // 
             this.splitContainerLayerContent.Panel1.Controls.Add(this.customGroupBox2);
-            this.splitContainerLayerContent.Panel1.ClientSizeChanged += new System.EventHandler(this.splitContainerLayerContent_Panel1_ClientSizeChanged);
             // 
             // splitContainerLayerContent.Panel2
             // 
             this.splitContainerLayerContent.Panel2.Controls.Add(this.customGroupBox3);
-            this.splitContainerLayerContent.Panel2.ClientSizeChanged += new System.EventHandler(this.splitContainerLayerContent_Panel2_ClientSizeChanged);
             // 
             // customGroupBox2
             // 

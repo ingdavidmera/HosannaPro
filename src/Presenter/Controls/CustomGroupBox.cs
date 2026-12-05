@@ -25,6 +25,13 @@ namespace Presentador.Controls
             InitializeComponent();
         }
 
+        internal void AddHeaderAction(Control action)
+        {
+            action.Dock = DockStyle.Right;
+            panelTitleBG.Controls.Add(action);
+            panelTitleBG.BringToFront();
+        }
+
         protected override void OnClientSizeChanged(EventArgs e)
         {
             base.OnClientSizeChanged(e);

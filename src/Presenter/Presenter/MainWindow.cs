@@ -28,6 +28,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraBars.Ribbon;
+using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Views.Grid;
 using DevExpress.XtraTab;
@@ -135,8 +136,7 @@ namespace Presentador
                 if (max >= split.Panel1MinSize)
                     split.SplitterDistance = Math.Clamp(Settings.Default.LayerContentSplitterPosition, split.Panel1MinSize, max);
             }
-            splitContainerLayerContent.Panel1Collapsed = !Settings.Default.MainWindowForegroundSectionShown;
-            splitContainerLayerContent.Panel2Collapsed = !Settings.Default.MainWindowBackgroundSectionShown;
+            SetWorkspacePanels(Settings.Default.MainWindowForegroundSectionShown, Settings.Default.MainWindowBackgroundSectionShown);
 
             tabControl1.SelectedTabPage = tabPage3;
             if (!_prepareLibrariesOnStartup)
@@ -283,7 +283,10 @@ namespace Presentador
         }
 
         private GridView _songLibraryView;
+        private CheckEdit _onlyFavoriteSongs;
+        private CheckButton _toggleSongFavorite;
         private bool _searchingLibrary;
+        private bool _updatingSongHistory;
         private LibrarySongRow _librarySelection;
 
         private sealed record LibrarySongRow(string Key, string Title)
@@ -294,25 +297,98 @@ namespace Presentador
         private void SearchSongs(string needle)
         {
             var songs = string.IsNullOrEmpty(needle) ? _songManager.SongList : _songManager.GetSearchResults(needle, Settings.Default.SongSearchMode);
-            var rows = songs.Select(song => new LibrarySongRow(song.Key, song.Value.Song.Title)).ToList();
+            var favorites = _onlyFavoriteSongs.Checked ? new HashSet<string>(Settings.Default.SongFavorites ?? [], StringComparer.OrdinalIgnoreCase) : null;
+            var rows = songs.Where(song => favorites == null || favorites.Contains(song.Key))
+                .Select(song => new LibrarySongRow(song.Key, song.Value.Song.Title)).ToList();
+            var selectedIndex = rows.Count == 1 ? 0 : rows.FindIndex(row => row.Key == _librarySelection?.Key);
             _searchingLibrary = true;
             try
             {
                 listViewSongs.DataSource = rows;
-                _songLibraryView.FocusedRowHandle = rows.Count == 1 ? 0 : DevExpress.XtraGrid.GridControl.InvalidRowHandle;
+                _songLibraryView.FocusedRowHandle = selectedIndex >= 0 ? _songLibraryView.GetRowHandle(selectedIndex)
+                    : DevExpress.XtraGrid.GridControl.InvalidRowHandle;
             }
             finally
             {
                 _searchingLibrary = false;
             }
-            _librarySelection = rows.Count == 1 ? rows[0] : null;
+            _librarySelection = selectedIndex >= 0 ? rows[selectedIndex] : null;
             ShowSelectedLibrarySong();
             _emptySongList.Text = _startupStatus == LoadingSongsStatus && rows.Count == 0
                 ? LoadingSongsStatus
-                : string.IsNullOrWhiteSpace(needle)
-                    ? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
-                    : "No hay resultados. Prueba con otras palabras.";
+                : _onlyFavoriteSongs.Checked
+                    ? "No hay favoritas que coincidan. Puedes desactivar el filtro."
+                    : string.IsNullOrWhiteSpace(needle)
+                        ? "Tu biblioteca está vacía. Usa «Importar» para añadir canciones."
+                        : "No hay resultados. Prueba con otras palabras.";
             _emptySongList.Visible = rows.Count == 0;
+        }
+
+        private void SongSearchKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyData is not (Keys.Down or Keys.Enter))
+                return;
+
+            songSearchTextBox.SubmitPendingQuery();
+            if (_songLibraryView.DataRowCount > 0)
+            {
+                if (_songLibraryView.GetFocusedRow() is not LibrarySongRow)
+                    _songLibraryView.FocusedRowHandle = _songLibraryView.GetVisibleRowHandle(0);
+
+                listViewSongs.Focus();
+            }
+            e.Handled = e.SuppressKeyPress = true;
+        }
+
+        private void SongResultsKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyData != Keys.Enter || _songLibraryView.GetFocusedRow() is not LibrarySongRow row)
+                return;
+
+            SelectLibraryRow(row);
+            songDetailElement.FocusFirstSlide();
+            e.Handled = e.SuppressKeyPress = true;
+        }
+
+        private void ToggleSelectedSongFavorite()
+        {
+            if (_librarySelection is not { Key: var key })
+                return;
+
+            var settings = Settings.Default;
+            var previous = settings.SongFavorites;
+            var favorites = new HashSet<string>(previous ?? [], StringComparer.OrdinalIgnoreCase);
+            if (!favorites.Add(key))
+                favorites.Remove(key);
+
+            settings.SongFavorites = favorites.ToArray();
+            try
+            {
+                settings.Save();
+            }
+            catch (Exception error)
+            {
+                settings.SongFavorites = previous;
+                UpdateSongFavoriteAction();
+                log.Error(error, "No se pudo guardar el favorito de {Archivo}", key);
+                XtraMessageBox.Show(this, "No se pudo guardar el cambio en tus favoritas.", Text,
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (_onlyFavoriteSongs.Checked)
+                SearchSongs(songSearchTextBox.Text);
+            else
+                UpdateSongFavoriteAction();
+        }
+
+        private void UpdateSongFavoriteAction()
+        {
+            _toggleSongFavorite.Enabled = _librarySelection != null;
+            _toggleSongFavorite.Checked = _librarySelection is { Key: var key } &&
+                Settings.Default.SongFavorites?.Contains(key, StringComparer.OrdinalIgnoreCase) == true;
+            _toggleSongFavorite.AccessibleName = _toggleSongFavorite.ToolTip = _toggleSongFavorite.Checked
+                ? "Quitar de favoritas" : "Marcar como favorita";
         }
 
         private void ToggleProjection(object sender, EventArgs e)
@@ -404,18 +480,19 @@ namespace Presentador
             GC.Collect();
         }
 
-        private void SelectLibraryRow()
+        private void SelectLibraryRow(LibrarySongRow row)
         {
             if (_searchingLibrary)
                 return;
 
-            _librarySelection = _songLibraryView.GetFocusedRow() as LibrarySongRow;
+            _librarySelection = row;
             ShowSelectedLibrarySong();
         }
 
         private void ShowSelectedLibrarySong()
         {
             buttonSetListAdd.Enabled = _librarySelection != null;
+            UpdateSongFavoriteAction();
             if (_librarySelection is { Key: var key } &&
                 _songManager.SongList.TryGetValue(key, out var item) &&
                 (!ReferenceEquals(_songManager.CurrentSong, item) || _emptySongDetails.Visible))
@@ -454,38 +531,50 @@ namespace Presentador
 
         internal bool TryPresentSongSlide(SlideClickEventArgs e)
         {
-            var song = _songManager.CurrentSong?.Song;
+            var item = _songManager.CurrentSong;
+            var song = item?.Song;
             if (song == null || !ReferenceEquals(song, e.Song) || e.PartNumber < 0 || e.PartNumber >= song.Parts.Count ||
                 e.SlideNumber < 0 || e.SlideNumber >= song.Parts[e.PartNumber].Slides.Count)
                 return false;
 
             try
             {
-                PresentSongSlide(e);
+                PresentSongSlide(item, e);
+                RememberPresentedSong(item);
                 log.Information("Diapositiva preparada para proyección: {Archivo}, sección {Seccion}, diapositiva {Diapositiva}",
-                    Path.GetFileName(_songManager.CurrentSong.Filename), e.PartNumber + 1, e.SlideNumber + 1);
+                    Path.GetFileName(item.Filename), e.PartNumber + 1, e.SlideNumber + 1);
                 return true;
             }
             catch (Exception error)
             {
                 log.Error(error, "No se pudo preparar la diapositiva {Diapositiva} de {Archivo}",
-                    e.SlideNumber + 1, _songManager.CurrentSong?.Filename);
+                    e.SlideNumber + 1, item.Filename);
                 MessageBox.Show(this, "No se pudo presentar la diapositiva. Consulta el registro de actividad.",
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
         }
 
-        private void PresentSongSlide(SlideClickEventArgs e)
+        private void RememberPresentedSong(SongItem item)
         {
-            var s = _songManager.CurrentSong.Song;
+            if (listViewSongHistory.Items.Count > 0 && ((LibrarySongRow)listViewSongHistory.Items[0]).Key == item.Filename)
+                return;
 
-            if (listViewSongHistory.Items.Count == 0 ||
-                ((LibrarySongRow)listViewSongHistory.Items[0]).Key != _songManager.CurrentSong.Filename)
+            _updatingSongHistory = true;
+            try
             {
-                listViewSongHistory.Items.Insert(0, new LibrarySongRow(_songManager.CurrentSong.Filename, s.Title));
+                listViewSongHistory.Items.Insert(0, new LibrarySongRow(item.Filename, item.Song.Title));
+                listViewSongHistory.SelectedIndex = -1;
             }
+            finally
+            {
+                _updatingSongHistory = false;
+            }
+        }
 
+        private void PresentSongSlide(SongItem item, SlideClickEventArgs e)
+        {
+            var s = item.Song;
             SongSlide cs = s.Parts[e.PartNumber].Slides[e.SlideNumber];
             _musicianSection = $"{s.Title} · {s.Parts[e.PartNumber].Caption}";
             _musicianLyrics = ChordLyrics.ForMusicians(cs.Lines);
@@ -527,7 +616,7 @@ namespace Presentador
             ssl.DrawBordersForDebugging = Settings.Default.DebugMode;
 
             // Set text and translation (based on translation switch state)
-            if (cs.Translated && _songManager.CurrentSong.SwitchTextAndTranlation)
+            if (cs.Translated && item.SwitchTextAndTranlation)
             {
                 ssl.MainText = ChordLyrics.WithoutChords(cs.Translation);
                 ssl.SubText = ChordLyrics.WithoutChords(cs.Lines);
@@ -1606,6 +1695,7 @@ namespace Presentador
 
         private void liedSuchenToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            SetWorkspacePanels(showForeground: true, showBackground: !splitContainerLayerContent.Panel2Collapsed);
             tabControlTextLayer.SelectedTabPage = tabPage1;
             timerElementHighlight.Tag = songSearchTextBox;
             timerElementHighlight.Start();
@@ -1662,7 +1752,8 @@ namespace Presentador
 
         private void listViewSongHistory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (listViewSongHistory.SelectedItem is LibrarySongRow row && _songManager.SongList.TryGetValue(row.Key, out var song))
+            if (!_updatingSongHistory && listViewSongHistory.SelectedItem is LibrarySongRow row &&
+                _songManager.SongList.TryGetValue(row.Key, out var song))
             {
                 _songManager.CurrentSong = song;
                 ShowCurrentSongDetails();
@@ -2379,22 +2470,23 @@ namespace Presentador
 
         private void vordergrundToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            splitContainerLayerContent.Panel1Collapsed = !splitContainerLayerContent.Panel1Collapsed;
+            var showForeground = splitContainerLayerContent.Panel1Collapsed;
+            SetWorkspacePanels(showForeground, !showForeground || !splitContainerLayerContent.Panel2Collapsed);
         }
 
         private void hintergrundToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            splitContainerLayerContent.Panel2Collapsed = !splitContainerLayerContent.Panel2Collapsed;
+            SetWorkspacePanels(!splitContainerLayerContent.Panel1Collapsed, splitContainerLayerContent.Panel2Collapsed);
         }
 
-        private void splitContainerLayerContent_Panel1_ClientSizeChanged(object sender, EventArgs e)
+        private void SetWorkspacePanels(bool showForeground, bool showBackground)
         {
-            hintergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel2Collapsed;
-        }
+            splitContainerLayerContent.Panel1Collapsed = !showForeground && showBackground;
+            splitContainerLayerContent.Panel2Collapsed = !showBackground;
 
-        private void splitContainerLayerContent_Panel2_ClientSizeChanged(object sender, EventArgs e)
-        {
             vordergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel1Collapsed;
+            hintergrundToolStripMenuItem.Checked = !splitContainerLayerContent.Panel2Collapsed;
+            _restoreBackgroundPanelButton.Visible = splitContainerLayerContent.Panel2Collapsed;
         }
 
         private void buttonSongViewModeSequence_Click(object sender, EventArgs e)

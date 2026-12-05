@@ -475,4 +475,23 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="LayoutCatalogNewEntry" xml:space="preserve"><value>New entry</value></data>
+  <data name="LayoutMasterLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="LayoutMasterEffects" xml:space="preserve"><value>Effects</value></data>
+  <data name="LayoutMasterMetadata" xml:space="preserve"><value>Credits</value></data>
+  <data name="LayoutTextHorizontal" xml:space="preserve"><value>Lyrics alignment</value></data>
+  <data name="LayoutTextVertical" xml:space="preserve"><value>Lyrics vertical position</value></data>
+  <data name="LayoutChooseColor" xml:space="preserve"><value>Choose color…</value></data>
+  <data name="LayoutFontRegular" xml:space="preserve"><value>Regular</value></data>
+  <data name="LayoutFontBold" xml:space="preserve"><value>Bold</value></data>
+  <data name="LayoutFontItalic" xml:space="preserve"><value>Italic</value></data>
+  <data name="LayoutFontUnderline" xml:space="preserve"><value>Underlined</value></data>
+  <data name="LayoutFontStrikeout" xml:space="preserve"><value>Strikethrough</value></data>
+  <data name="LayoutMasterPreview" xml:space="preserve"><value>Preview</value></data>
+  <data name="LayoutSampleHeader" xml:space="preserve"><value>Songbook · Author</value></data>
+  <data name="LayoutSampleFirstLine" xml:space="preserve"><value>Let us sing with joy</value></data>
+  <data name="LayoutSampleSecondLine" xml:space="preserve"><value>Give thanks to the Lord</value></data>
+  <data name="LayoutSampleTranslation" xml:space="preserve"><value>Cantemos con alegría</value></data>
+  <data name="LayoutSampleFooter" xml:space="preserve"><value>Copyright · CCLI</value></data>
+  <data name="LayoutPreviewClose" xml:space="preserve"><value>Close</value></data>
 </root>

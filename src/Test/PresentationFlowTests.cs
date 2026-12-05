@@ -4,6 +4,9 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using DevExpress.XtraEditors;
+using DevExpress.XtraGrid;
+using DevExpress.XtraGrid.Views.Grid;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Presentador.Controls;
 using Presentador.Editor;
@@ -43,6 +46,78 @@ public class PresentationFlowTests
         CollectionAssert.AreEqual(new[] { "A", "B", "C" }, Select(ProjectionScreenMode.All));
         CollectionAssert.AreEqual(new[] { "A", "C" }, Select(ProjectionScreenMode.Selected, "c", "a"));
         Assert.IsEmpty(Select(ProjectionScreenMode.Selected, "Desconectada"));
+    }
+
+    [STATestMethod]
+    public void ProyectarDesdeLaBibliotecaConElHistorialSeleccionadoRespetaLaCancionYLaEstrofa()
+    {
+        var directory = Directory.CreateTempSubdirectory("Presentador-seleccion-");
+        try
+        {
+            foreach (var filename in new[] { "A nuestro Padre Dios.xml", "Firmes y adelante.xml", "Santo, santo, santo.xml" })
+                File.Copy(Path.Combine(AppContext.BaseDirectory, "Himnos", filename), Path.Combine(directory.FullName, filename));
+
+            var files = new SongFiles();
+            var manager = new SongManager(directory.FullName, files);
+            manager.Reload();
+            using var projection = ProjectionManager.Instance;
+            using var window = new MainWindow(manager, new ImageManager(directory.FullName, directory.FullName),
+                new BibleManager(directory.FullName, new ZefaniaBibleFiles()), files, new FileSetlistStore(), null);
+            var history = Find<ListBoxControl>(window, "listViewSongHistory");
+            _ = history.Handle;
+            var search = Find<SearchTextBox>(window, "songSearchTextBox");
+            search.KeyStrokeDelay = 0;
+            var detail = Find<SongDetail>(window, "songDetailElement");
+            var songs = manager.SongList.Values.OrderBy(item => item.Filename).ToArray();
+
+            search.Text = songs[0].Song.Title;
+            detail.Activate(0);
+            search.Text = songs[1].Song.Title;
+            detail.Activate(0);
+            Assert.AreEqual(2, history.Items.Count);
+            history.SelectedIndex = 1;
+            Assert.AreSame(songs[0], manager.CurrentSong);
+
+            search.Text = songs[2].Song.Title;
+            var grid = Find<GridControl>(window, "listViewSongs");
+            Assert.AreEqual(1, ((GridView)grid.MainView).DataRowCount);
+            var song = songs[2].Song;
+            Assert.IsFalse(window.TryPresentSongSlide(new SlideClickEventArgs(songs[0].Song, 0, 0)));
+            SlideClickEventArgs clicked = null;
+            detail.SlideClicked += (_, e) => clicked = e;
+            detail.Activate(1);
+
+            Assert.AreSame(songs[2], manager.CurrentSong);
+            Assert.IsNotNull(clicked);
+            Assert.AreSame(song, clicked.Song);
+            Assert.AreEqual(1, clicked.PartNumber);
+            Assert.IsTrue(projection.IsShowingSong);
+            Assert.AreEqual(song.Title, history.Items[0].ToString());
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [TestMethod]
+    public void BuscaEnTitulosYLetrasConTildesSignosYSaltosDeLinea()
+    {
+        var manager = new SongManager(Path.Combine(AppContext.BaseDirectory, "Himnos"), new SongFiles());
+        manager.Reload();
+        const string title = "Santo, santo, santo";
+
+        foreach (var query in new[] { "santo santo santo", "  ¡SÁNTO!—santo,santo  " })
+            Assert.AreEqual(title, manager.GetSearchResults(query, SongSearchMode.Title).Values.Single().Song.Title);
+
+        Assert.AreEqual("Firmes y adelante", manager.GetSearchResults("adelánte firmes", SongSearchMode.Title)
+            .Values.Single().Song.Title);
+
+        foreach (var query in new[] { "senor omnipotente siempre el labio mio", "Sen\u0303or Omnipotente,\nsiempre el labio mío" })
+        {
+            Assert.IsEmpty(manager.GetSearchResults(query, SongSearchMode.Title));
+            Assert.AreEqual(title, manager.GetSearchResults(query, SongSearchMode.TitleAndText).Values.Single().Song.Title);
+        }
     }
 
     [STATestMethod]

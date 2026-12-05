@@ -12,7 +12,7 @@ internal enum WorkspaceIcon
     Play, Stop, Blackout, Monitor, Edit, Search, Folder, Settings, Import, ColorFilter,
     Translation, Check, Alert, Add, Up, Down, Save, Delete, Link, Unlink, Close, Chevron,
     HideLayer, Previous, Next, Playlist, AddSlide, Duplicate, Document, Info, Globe, Image, Clock, Chart,
-    Audio, Pause, Subtitles
+    Audio, Pause, Subtitles, Star
 }
 
 internal static class WorkspaceIcons
@@ -92,6 +92,10 @@ internal static class WorkspaceIcons
             case WorkspaceIcon.Search:
                 graphics.DrawEllipse(pen, 4, 4, 11, 11);
                 Line(new(13.5f, 13.5f), new(20, 20));
+                break;
+            case WorkspaceIcon.Star:
+                Shape(new(12, 3), new(14.8f, 9), new(21.5f, 9.8f), new(16.5f, 14.4f), new(17.8f, 21),
+                    new(12, 17.7f), new(6.2f, 21), new(7.5f, 14.4f), new(2.5f, 9.8f), new(9.2f, 9));
                 break;
             case WorkspaceIcon.Folder:
                 Shape(new(3, 6), new(9, 6), new(11, 8), new(21, 8), new(21, 19), new(3, 19));

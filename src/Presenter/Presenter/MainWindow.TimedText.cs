@@ -48,7 +48,7 @@ public partial class MainWindow
 
         void SelectAudioWorkspace()
         {
-            splitContainerLayerContent.Panel1Collapsed = false;
+            SetWorkspacePanels(showForeground: true, showBackground: !splitContainerLayerContent.Panel2Collapsed);
             tabControlTextLayer.SelectedTabPage = page;
         }
 
